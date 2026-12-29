@@ -312,61 +312,113 @@
   .oath-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
   .oath-form .btn{margin-top:1rem;width:100%;justify-content:center;border:0}
   .oath-form .feed-btn{margin-top:.8rem;width:100%}
-  /* doctoral diploma: ivory paper in both color schemes, like a real degree certificate */
+  /* True Cat Cult membership certificate: diploma gravitas, cult identity, gold foil */
   .cert{
-    position:relative;border-radius:6px;padding:10px;color:#2a2418;
-    background:repeating-linear-gradient(45deg,#c9a63f 0 2px,#0d3d38 2px 4px,#e5c86a 4px 6px,#7a1f16 6px 8px);
-    box-shadow:0 24px 50px rgba(20,40,30,.28);
+    position:relative;border-radius:6px;padding:12px;color:#2a2418;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,246,200,.55) 0 2px,transparent 2px 8px),
+      repeating-linear-gradient(-45deg,#c9a63f 0 3px,#0d3d38 3px 6px,#e5c86a 6px 9px,#7a1f16 9px 12px);
+    box-shadow:0 24px 50px rgba(20,40,30,.28),inset 0 0 0 1px rgba(255,240,180,.7);
   }
   .cert-frame{
     position:relative;overflow:hidden;text-align:center;
-    background:radial-gradient(ellipse at 50% 0%,#fffdf4 0%,#fbf3da 55%,#f3e5bd 100%);
+    background:
+      repeating-radial-gradient(circle at 50% 36%,transparent 0 30px,rgba(185,138,29,.045) 30px 31px),
+      radial-gradient(ellipse at 50% 0%,#fffdf4 0%,#fbf3da 55%,#f3e5bd 100%);
     border:2px solid #b98a1d;outline:1px solid rgba(185,138,29,.65);outline-offset:-11px;
+    box-shadow:inset 0 0 42px rgba(185,138,29,.16);
     padding:2.1rem clamp(1.2rem,4vw,2.4rem) 1.7rem;
   }
   .cert-frame::after{
     content:"🐾";position:absolute;right:-.12em;bottom:-.28em;font-size:10rem;
     opacity:.07;line-height:1;pointer-events:none;transform:rotate(-14deg);
   }
+  .cert-corner{position:absolute;color:#b98a1d;font-size:1.05rem;line-height:1;pointer-events:none;text-shadow:0 1px 0 #fff3c4}
+  .cert-corner.tl{top:16px;left:18px}.cert-corner.tr{top:16px;right:18px}
+  .cert-corner.bl{bottom:16px;left:18px}.cert-corner.br{bottom:16px;right:18px}
   .cert-crest{
-    width:78px;height:78px;margin:0 auto .65rem;border-radius:50%;
-    border:3px double #b98a1d;background:radial-gradient(circle at 38% 32%,#fff8e1,#efdcab);
-    display:grid;place-items:center;font-size:2.15rem;line-height:1;
-    box-shadow:inset 0 0 0 5px rgba(185,138,29,.18),0 4px 12px rgba(122,90,10,.25);
+    position:relative;overflow:hidden;width:82px;height:82px;margin:0 auto .65rem;border-radius:50%;
+    border:3px double #a87f14;
+    background:radial-gradient(circle at 35% 28%,#fff8d6 0%,#f3d97b 42%,#c9a63f 78%,#8a6410 100%);
+    display:grid;place-items:center;font-size:2.2rem;line-height:1;
+    box-shadow:inset 0 0 0 5px rgba(255,244,196,.5),inset 0 -10px 18px rgba(122,90,10,.35),0 5px 14px rgba(122,90,10,.3);
   }
+  .cert-crest::after{
+    content:"";position:absolute;inset:-40% -70%;
+    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.65) 50%,transparent 58%);
+    animation:foil-shine 5.5s ease-in-out infinite;
+  }
+  @keyframes foil-shine{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
   .cert-uni{
-    margin:0;font-family:var(--serif);font-weight:900;color:#0d3d38;
-    font-size:1.08rem;letter-spacing:.38em;text-indent:.38em;
+    margin:0;font-family:var(--serif);font-weight:900;color:#0d3d38;position:relative;z-index:1;
+    font-size:1.22rem;letter-spacing:.42em;text-indent:.42em;
   }
   html[lang="en"] .cert-uni,html[lang="de"] .cert-uni,html[lang="fr"] .cert-uni,html[lang="es"] .cert-uni,html[lang="pt"] .cert-uni,html[lang="ru"] .cert-uni,html[lang="ko"] .cert-uni{
-    letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;font-size:.98rem;
+    letter-spacing:.15em;text-indent:.15em;text-transform:uppercase;font-size:1rem;
+  }
+  .cert .cert-motto{
+    margin:.4rem 0 0;color:#7a5a10;font-family:var(--calli);font-weight:var(--calli-w);
+    font-size:1.14rem;letter-spacing:.14em;text-indent:.14em;line-height:1.5;
+  }
+  html[lang="en"] .cert .cert-motto,html[lang="de"] .cert .cert-motto,html[lang="fr"] .cert .cert-motto,html[lang="es"] .cert .cert-motto,html[lang="pt"] .cert .cert-motto,html[lang="ru"] .cert .cert-motto{
+    font-family:var(--serif);font-style:italic;font-weight:600;font-size:.98rem;letter-spacing:.02em;text-indent:0;
   }
   .cert h3{
-    margin:.55rem 0 0;font-family:var(--serif);font-weight:900;color:#7a1f16;
-    font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:.3em;text-indent:.3em;line-height:1.3;
+    margin:.5rem 0 0;font-family:var(--serif);font-weight:900;position:relative;z-index:1;
+    font-size:clamp(2rem,5.4vw,2.8rem);letter-spacing:.3em;text-indent:.3em;line-height:1.3;
+    background:linear-gradient(100deg,#8a6410 0%,#c9a63f 26%,#f7e08a 46%,#fff6c8 52%,#d9b23c 68%,#8a6410 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(122,90,10,.4));
+    animation:foil-pan 7s ease-in-out infinite alternate;
   }
+  @keyframes foil-pan{from{background-position:0% 0}to{background-position:100% 0}}
   html[lang="en"] .cert h3,html[lang="de"] .cert h3,html[lang="fr"] .cert h3,html[lang="es"] .cert h3,html[lang="pt"] .cert h3,html[lang="ru"] .cert h3,html[lang="ko"] .cert h3{
-    font-size:clamp(1.55rem,4.4vw,2.15rem);letter-spacing:.08em;text-indent:.08em;
+    font-size:clamp(1.5rem,4.4vw,2.1rem);letter-spacing:.07em;text-indent:.07em;
   }
   .cert .cert-sub{
-    margin:.45rem 0 0;color:#8a6a14;font-family:var(--serif);font-weight:700;
-    letter-spacing:.32em;text-indent:.32em;font-size:.92rem;
+    margin:.45rem 0 0;color:#7a1f16;font-family:var(--serif);font-weight:700;
+    letter-spacing:.3em;text-indent:.3em;font-size:.94rem;
   }
-  html[lang="en"] .cert .cert-sub,html[lang="de"] .cert .cert-sub,html[lang="fr"] .cert .cert-sub,html[lang="es"] .cert .cert-sub,html[lang="pt"] .cert .cert-sub,html[lang="ru"] .cert .cert-sub,html[lang="ko"] .cert .cert-sub{
-    letter-spacing:.22em;text-indent:.22em;font-size:.84rem;
+  html[lang="en"] .cert .cert-sub,html[lang="de"] .cert .cert-sub,html[lang="fr"] .cert .cert-sub,html[lang="es"] .cert .cert-sub,html[lang="pt"] .cert .cert-sub,html[lang="ru"] .cert .cert-sub,html[lang="ko"] .cert .cert-sub,html[lang="ja"] .cert .cert-sub{
+    letter-spacing:.14em;text-indent:.14em;font-size:.82rem;
   }
-  .cert-rule{display:flex;align-items:center;gap:.85rem;max-width:440px;margin:1.05rem auto .4rem;color:#b98a1d;font-size:.95rem}
+  .cert-rule{display:flex;align-items:center;gap:.85rem;max-width:440px;margin:1.05rem auto .4rem;color:#b98a1d;font-size:.95rem;position:relative;z-index:1}
   .cert-rule::before,.cert-rule::after{content:"";flex:1;border-top:3px double #b98a1d}
   .cert p{font-family:var(--serif);margin:.65rem 0;position:relative;z-index:1;line-height:1.9}
-  .cert .cert-body{text-align:justify;text-justify:inter-ideograph}
+  .cert .cert-body{text-align:justify;text-justify:inter-ideograph;color:#33291a}
+  html[lang="zh-CN"] .cert .cert-body,html[lang="zh-TW"] .cert .cert-body,html[lang="ja"] .cert .cert-body{text-indent:2em}
   .cert .cert-confer{font-weight:700;color:#0d3d38}
   .cert .name{
     color:#7a1f16;font-weight:900;font-size:1.45em;padding:0 .35em;white-space:nowrap;
-    border-bottom:2px dotted #b98a1d;
+    background:linear-gradient(transparent 70%,rgba(229,200,106,.5) 70%);
+    border-bottom:3px double #b98a1d;
   }
+  .cert-codebox{
+    position:relative;z-index:1;max-width:560px;margin:1.25rem auto .2rem;
+    background:linear-gradient(135deg,#0d3d38,#14453e 55%,#0a2e2a);
+    border:1px solid #c9a63f;outline:1px solid rgba(201,166,63,.45);outline-offset:-5px;
+    border-radius:10px;padding:.8rem 1rem .9rem;
+    box-shadow:inset 0 1px 0 rgba(255,240,180,.35),0 10px 22px rgba(13,61,56,.28);
+  }
+  .cert-code-caption{
+    display:block;color:#e5c86a;font-family:var(--serif);font-weight:700;
+    letter-spacing:.2em;text-indent:.2em;font-size:.78rem;margin-bottom:.35rem;
+  }
+  html[lang="en"] .cert-code-caption,html[lang="de"] .cert-code-caption,html[lang="fr"] .cert-code-caption,html[lang="es"] .cert-code-caption,html[lang="pt"] .cert-code-caption,html[lang="ru"] .cert-code-caption{
+    letter-spacing:.08em;text-indent:.08em;
+  }
+  .cert-codebox code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:#f7e8b0;font-size:clamp(.72rem,2.5vw,.88rem);letter-spacing:0;
+    word-break:break-word;text-shadow:0 0 12px rgba(229,200,106,.35);
+  }
+  .cert-codebox .tok-k{color:#e5c86a;font-weight:700}
+  .cert-codebox .tok-f{color:#9fd8c9}
+  .cert-codebox .tok-c{color:#a7b8a6;font-style:italic}
   .cert-foot{
     display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:1rem;
-    margin-top:1.9rem;position:relative;z-index:1;
+    margin-top:1.7rem;position:relative;z-index:1;
   }
   .cert-sign{text-align:center;min-width:0}
   .sig-name{
@@ -376,20 +428,47 @@
   .sig-paw{display:block;font-size:1.7rem;line-height:1.25;transform:rotate(-8deg)}
   .sig-line{border-top:1.5px solid #8a7a4a;max-width:190px;margin:.3rem auto .4rem}
   .sig-role{font-size:.8rem;color:#6b5f3d;letter-spacing:.06em;line-height:1.45;display:block}
-  .cert-meta{display:grid;justify-items:center;gap:.55rem;color:#6b5f3d;font-size:.85rem}
+  .cert-meta{display:grid;justify-items:center;gap:.38rem;color:#6b5f3d;font-size:.85rem}
   .cert-goldseal{
-    width:94px;height:94px;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;line-height:1;
-    background:radial-gradient(circle at 35% 30%,#ffeeb0,#d9b23c 55%,#a87f14);
+    position:relative;width:94px;height:94px;border-radius:50%;display:grid;place-items:center;
+    font-size:2.5rem;line-height:1;margin-bottom:30px;
+    background:radial-gradient(circle at 35% 28%,#fff3b8 0%,#f0d269 38%,#d9b23c 62%,#a87f14 100%);
     border:3px dashed rgba(122,90,10,.6);
-    box-shadow:inset 0 0 0 6px rgba(255,244,196,.45),inset 0 0 18px rgba(122,90,10,.45),0 6px 16px rgba(122,90,10,.35);
+    box-shadow:inset 0 0 0 6px rgba(255,244,196,.5),inset 0 -12px 20px rgba(122,90,10,.4),0 6px 16px rgba(122,90,10,.35);
   }
-  .cert-meta .cert-no{font-family:var(--serif);letter-spacing:.04em}
+  .cert-goldseal::before,.cert-goldseal::after{
+    content:"";position:absolute;bottom:-30px;width:27px;height:42px;z-index:-1;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+  }
+  .cert-goldseal::before{left:15px;background:linear-gradient(#93291e,#6e1a12);transform:rotate(13deg)}
+  .cert-goldseal::after{right:15px;background:linear-gradient(#14534c,#0a2e2a);transform:rotate(-13deg)}
+  .cert-code-label{
+    font-family:var(--serif);font-weight:700;color:#8a6a14;
+    letter-spacing:.24em;text-indent:.24em;font-size:.72rem;
+  }
+  html[lang="en"] .cert-code-label,html[lang="de"] .cert-code-label,html[lang="fr"] .cert-code-label,html[lang="es"] .cert-code-label,html[lang="pt"] .cert-code-label,html[lang="ru"] .cert-code-label{
+    letter-spacing:.1em;text-indent:.1em;
+  }
+  .cert-code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;
+    color:#5f4708;font-size:.88rem;letter-spacing:.05em;white-space:nowrap;
+    background:linear-gradient(100deg,#f3df9d,#fff3c4 45%,#e5c86a 75%,#f3df9d);
+    border:1px solid rgba(168,127,20,.65);border-radius:999px;padding:.2rem .7rem;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(122,90,10,.2);
+  }
+  .cert-barcode{width:150px;height:24px;opacity:.88;border-radius:2px}
   @media (max-width:560px){
+    .cert{padding:8px}
+    .cert-frame{padding:1.7rem 1rem 1.4rem}
     .cert-foot{gap:.55rem}
-    .cert-goldseal{width:68px;height:68px;font-size:1.8rem}
+    .cert-goldseal{width:68px;height:68px;font-size:1.8rem;margin-bottom:24px}
+    .cert-goldseal::before,.cert-goldseal::after{bottom:-24px;width:20px;height:33px}
     .sig-name{font-size:1.55rem}
     .sig-role{font-size:.72rem}
     .cert-meta{font-size:.76rem}
+    .cert-code{font-size:.66rem;letter-spacing:.01em;padding:.18rem .45rem}
+    .cert-barcode{width:112px;height:20px}
+    .cert-codebox{padding:.7rem .65rem .8rem}
   }
   .copy-row{margin-top:.9rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
   .copy-note{color:var(--muted);font-size:.9rem}
@@ -765,43 +844,52 @@
       <label for="believerName" data-i18n="nameLabel">你的名字（或江湖诨号）</label>
       <input id="believerName" type="text" maxlength="16" data-i18n-ph="namePlaceholder" placeholder="例如：第一信徒" autocomplete="off">
       <button class="feed-btn" id="dharmaBtn" type="button" data-i18n="dharmaBtn">🎲 没想好？摇一个法号</button>
-      <button class="btn btn-red" type="submit" data-i18n="oathBtn">宣誓入教，领取博士学位证书</button>
+      <button class="btn btn-red" type="submit" data-i18n="oathBtn">宣誓入教，领取教籍证书</button>
       <p class="hint" style="margin-top:1rem" data-i18n="oathHint">仪式流程：填名 → 宣誓 → 回家喂猫。第三步最重要，前两步是走个过场。</p>
     </form>
     <div>
       <div class="cert" id="cert">
         <div class="cert-frame">
+          <span class="cert-corner tl" aria-hidden="true">✦</span><span class="cert-corner tr" aria-hidden="true">✦</span>
+          <span class="cert-corner bl" aria-hidden="true">✦</span><span class="cert-corner br" aria-hidden="true">✦</span>
           <div class="cert-crest" aria-hidden="true">🐾</div>
-          <p class="cert-uni" data-i18n="certUni">真猫教大学</p>
-          <h3 data-i18n="certTitle">博士学位证书</h3>
-          <p class="cert-sub" data-i18n="certSub">猫学博士学位</p>
+          <p class="cert-uni" data-i18n="certUni">真猫教</p>
+          <p class="cert-motto" data-i18n="certMotto">以一生之守候，换来世之安眠。</p>
+          <h3 data-i18n="certTitle">教籍证书</h3>
+          <p class="cert-sub" data-i18n="certSub">一生守猫 · 来世为猫</p>
           <div class="cert-rule" aria-hidden="true"><span>🐾</span></div>
           <p class="cert-body"><span data-i18n="certP1a">兹证明</span> <span class="name" id="certName">＿＿＿＿</span> <span data-i18n="certP1b">自愿加入真猫教，誓愿养猫一辈子：饭点必到，不关笼子，不强迫亲近，对流浪猫留一碗饭。</span></p>
-          <p class="cert-body cert-confer" data-i18n="certConfer">经真猫教大学学位评定委员会审核，其功德与猫学造诣均已达标，特授予猫学博士学位，附带一切午睡与鸡肉肠之权利。</p>
+          <p class="cert-body cert-confer" data-i18n="certConfer">经功德堂核验，其誓愿真切、猫缘深厚，特录入真猫教教籍，赐信徒之名，并为其预留来世猫位一席；午睡、鸡肉肠与院子自由，一并附赠。</p>
           <p class="cert-body" data-i18n="certP2">待功德圆满，下辈子投胎为猫：睡整天，吃鸡肉肠，院子随便跑，不交养老金，不被世界欺骗。</p>
           <p class="cert-body" data-i18n="certP3">若中途退出，不下地狱，不遭天谴——只是下辈子还当人，自己看着办。</p>
+          <div class="cert-codebox">
+            <span class="cert-code-caption" data-i18n="certCodeCaption">教义代码 · 一生执行，来世生效</span>
+            <code><span class="tok-k">while</span> (alive) { <span class="tok-f">feed</span>(cat); } <span class="tok-c">// next_life = "cat"</span></code>
+          </div>
           <div class="cert-foot">
             <div class="cert-sign">
               <span class="sig-name" aria-hidden="true">kitty</span>
               <div class="sig-line"></div>
-              <span class="sig-role" data-i18n="certSignPresident">校长 · 教主 kitty</span>
+              <span class="sig-role" data-i18n="certSignPresident">教主 kitty</span>
             </div>
             <div class="cert-meta">
               <span class="cert-goldseal" aria-hidden="true">🐾</span>
               <span id="certDate">入教日期：待宣誓</span>
-              <span class="cert-no" id="certNo">证书编号：待宣誓后颁发</span>
+              <span class="cert-code-label" data-i18n="certCodeLabel">真猫教特色代码</span>
+              <span class="cert-code" id="certNo">TCC-····-MEOW-······-·</span>
+              <span class="cert-barcode" id="certBarcode" aria-hidden="true"></span>
             </div>
             <div class="cert-sign">
               <span class="sig-paw" aria-hidden="true">🐾</span>
               <div class="sig-line"></div>
-              <span class="sig-role" data-i18n="certSignChair">学位评定委员会主席</span>
+              <span class="sig-role" data-i18n="certSignChair">功德堂 · 守印散修</span>
             </div>
           </div>
         </div>
       </div>
       <div class="copy-row">
         <button class="feed-btn" id="copyBtn" type="button" data-i18n="copyBtn">📋 复制宣誓词</button>
-        <button class="feed-btn" id="downloadBtn" type="button" data-i18n="downloadBtn">🖼️ 下载学位证书图片</button>
+        <button class="feed-btn" id="downloadBtn" type="button" data-i18n="downloadBtn">🖼️ 下载教籍证书图片</button>
         <span class="copy-note" id="copyNote" data-i18n="copyNote">发给朋友，拉他一起下辈子当猫</span>
       </div>
     </div>
@@ -952,8 +1040,8 @@ var ZH = {
   _joinedToast:`🐾 欢迎入教，{name}！下辈子见，猫。`,
   _certDate:`入教日期：{date}`,
   _certDatePending:`入教日期：待宣誓`,
-  _certNo:`证书编号：{no}`, _certNoPending:`证书编号：待宣誓后颁发`,
-  _oathCopy:`我，{name}，今日加入真猫教。誓愿养猫一辈子：饭点必到，不关笼子，对流浪猫留一碗饭。功德圆满之日，下辈子投胎为猫——睡整天，吃鸡肉肠，院子随便跑。喵。`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`我，{name}，今日加入真猫教。誓愿养猫一辈子：饭点必到，不关笼子，对流浪猫留一碗饭。功德圆满之日，下辈子投胎为猫——睡整天，吃鸡肉肠，院子随便跑。喵。 教籍代码：{no}。`,
   _copiedNote:`已复制，去拉人入教吧 🐾`,
   _copyToast:`宣誓词已复制`,
   _statusFmt:`🕐 {time} · 教主状态：{status}`,
@@ -989,7 +1077,7 @@ var ZH = {
   _simLife_indoor:`室内君王，沙发是王座，人类是臣民`,
   _simLife_shop:`店铺监督，睡在柜台上招财`,
   _simNight:`夜里随便逛，天亮回家睡觉。不交养老金，不被世界欺骗。`,
-  _certCanvasTitle:`博士学位证书`,
+  _certCanvasTitle:`教籍证书`,
   _certCanvas1:`兹证明 {name} 自愿加入真猫教，誓愿养猫一辈子：饭点必到，不关笼子，不强迫亲近，对流浪猫留一碗饭。`,
   _certCanvas2:`待功德圆满，下辈子投胎为猫：睡整天，吃鸡肉肠，院子随便跑，不交养老金，不被世界欺骗。`,
   _certCanvas3:`若中途退出，不下地狱——只是下辈子还当人，自己看着办。`,
@@ -1073,15 +1161,15 @@ var EN = {
   joinH:`Joining ritual`, joinSub:`No approval needed; works while the leader sleeps`,
   nameLabel:`Your name (or nickname)`, namePlaceholder:`e.g. First Believer`,
   dharmaBtn:`🎲 No idea? Roll a dharma name`,
-  oathBtn:`Swear &amp; receive my doctorate`,
+  oathBtn:`Swear &amp; receive my cult certificate`,
   oathHint:`Ritual: enter name → swear → go home and feed the cat. Step three matters most.`,
-  certTitle:`Doctoral Diploma`, certSub:`DOCTOR OF CAT STUDIES`,
-  certUni:`University of the True Cat Cult`, certConfer:`Having satisfied the Degree Committee in merit and cat studies, the University hereby confers upon them the degree of Doctor of Cat Studies, with all the naps and chicken sausage pertaining thereto.`,
-  altarSeal:`TRUE<br>CAT`, certSignPresident:`President · Leader kitty`, certSignChair:`Chair, Degree Committee`,
+  certTitle:`Certificate of Membership`, certSub:`ONE LIFE OF CARE · ONE LIFE AS A CAT`, certMotto:`A lifetime of watching over a cat, exchanged for a next life of sleep.`, certCodeLabel:`True Cat Cult Code`, certCodeCaption:`Doctrine in code · run for a lifetime, takes effect next life`,
+  certUni:`The True Cat Cult`, certConfer:`Having been examined by the Merit Hall and found sincere in vow and deep in cat affinity, they are hereby entered into the register of the True Cat Cult, granted the name of believer, and reserved a place as a cat in the next life — with naps, chicken sausage, and the freedom of the yard.`,
+  altarSeal:`TRUE<br>CAT`, certSignPresident:`Leader kitty`, certSignChair:`Merit Hall · Keeper of the Seal`,
   certP1a:`This certifies that`, certP1b:`voluntarily joins the True Cat Cult and vows to care for a cat for a whole life: never miss mealtime, no cages, no forced affection, and a bowl left for strays.`,
   certP2:`When merit is complete, they shall be reborn as a cat: sleep all day, eat chicken sausage, roam the yard, pay no pension, and never be fooled by the world.`,
   certP3:`If they leave midway: no hell, no divine punishment — just human again next life. Their choice.`,
-  copyBtn:`📋 Copy the oath`, downloadBtn:`🖼️ Download diploma image`,
+  copyBtn:`📋 Copy the oath`, downloadBtn:`🖼️ Download certificate image`,
   copyNote:`Send it to a friend; recruit them for next-life cathood`,
   nextH:`Next-Life Cat Simulator`, nextSub:`Preview your rebirth treatment — more merit, better treatment`,
   simH:`Choose your cat-life preferences`, simHint:`The leader will arrange your next life based on your choices and current merit.`,
@@ -1149,8 +1237,8 @@ var EN = {
   _defaultName:`First Believer`,
   _joinedToast:`🐾 Welcome, {name}! See you next life, cat.`,
   _certDate:`Joined: {date}`, _certDatePending:`Joined: awaiting oath`,
-  _certNo:`Certificate No. {no}`, _certNoPending:`Certificate No. issued after the oath`,
-  _oathCopy:`I, {name}, join the True Cat Cult today. I vow to care for a cat a whole life: never miss mealtime, no cages, a bowl for strays. When merit is complete, I shall be reborn as a cat — sleep all day, eat chicken sausage, roam the yard. Meow.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`I, {name}, join the True Cat Cult today. I vow to care for a cat a whole life: never miss mealtime, no cages, a bowl for strays. When merit is complete, I shall be reborn as a cat — sleep all day, eat chicken sausage, roam the yard. Meow. Cult code: {no}.`,
   _copiedNote:`Copied — go recruit believers 🐾`, _copyToast:`Oath copied`,
   _statusFmt:`🕐 {time} · Leader status: {status}`,
   _status_deep:`fast asleep, do not disturb`,
@@ -1183,7 +1271,7 @@ var EN = {
   _simLife_indoor:`Indoor monarch; the sofa is the throne, humans are subjects`,
   _simLife_shop:`Shop supervisor, sleeping on the counter for luck`,
   _simNight:`Roam at night, come home at dawn to sleep. No pension, no being fooled by the world.`,
-  _certCanvasTitle:`Doctoral Diploma`,
+  _certCanvasTitle:`Certificate of Membership`,
   _certCanvas1:`This certifies that {name} voluntarily joins the True Cat Cult and vows to care for a cat a whole life: never miss mealtime, no cages, no forced affection, and a bowl left for strays.`,
   _certCanvas2:`When merit is complete, they shall be reborn as a cat: sleep all day, eat chicken sausage, roam the yard, pay no pension, and never be fooled by the world.`,
   _certCanvas3:`If they leave midway: no hell — just human again next life. Their choice.`,
@@ -1264,15 +1352,15 @@ var JA = {
   joinH:`入信の儀式`, joinSub:`審査不要。教主が寝ていても可能`,
   nameLabel:`あなたの名前（またはあだ名）`, namePlaceholder:`例：第一信者`,
   dharmaBtn:`🎲 思いつかない？法名を引く`,
-  oathBtn:`誓って博士学位を受け取る`,
+  oathBtn:`誓って教籍証書を受け取る`,
   oathHint:`儀式：名前入力 → 誓い → 家に帰って猫に餌やり。三番目が最も重要。`,
-  certTitle:`博士学位記`, certSub:`猫学博士`,
-  certUni:`真猫教大学`, certConfer:`学位審査委員会の審査により、功徳と猫学の造詣が基準に達したため、ここに猫学博士の学位を授与する。昼寝と鶏肉ソーセージの権利を添えて。`,
-  altarSeal:`真猫<br>の印`, certSignPresident:`学長 · 教主 kitty`, certSignChair:`学位審査委員会委員長`,
+  certTitle:`教籍証書`, certSub:`一生、猫を守る · 来世、猫になる`, certMotto:`一生の見守りと引き換えに、来世の安眠を。`, certCodeLabel:`真猫教 特色コード`, certCodeCaption:`コードで書かれた教義 · 一生実行し、来世に発効`,
+  certUni:`真猫教`, certConfer:`功徳堂の審査により、誓いは真摯で猫との縁も深いと認められたため、ここに真猫教の教籍に登録し、信徒の名を与え、来世の猫の席を一つ用意する。昼寝と鶏肉ソーセージ、庭の自由を添えて。`,
+  altarSeal:`真猫<br>の印`, certSignPresident:`教主 kitty`, certSignChair:`功徳堂 · 印章守り`,
   certP1a:`ここに証明する：`, certP1b:`は自ら真猫教に入り、猫を一生飼うことを誓う。食事に遅れず、檻に入れず、無理に触らず、野良猫に一皿残す。`,
   certP2:`功徳円満の暁には、来世猫に生まれ変わる。一日中眠り、鶏肉ソーセージを食べ、庭を走り、年金を払わず、世界に騙されない。`,
   certP3:`途中で去っても地獄はない——来世も人間になるだけ。自己責任。`,
-  copyBtn:`📋 誓いの言葉をコピー`, downloadBtn:`🖼️ 学位記画像をダウンロード`,
+  copyBtn:`📋 誓いの言葉をコピー`, downloadBtn:`🖼️ 教籍証書画像をダウンロード`,
   copyNote:`友達に送って、来世の猫仲間を勧誘しよう`,
   nextH:`来世猫生シミュレーター`, nextSub:`転生の待遇をプレビュー。功徳が高いほど待遇が良い`,
   simH:`猫生の好みを選ぶ`, simHint:`教主があなたの選択と現在の功徳を見て、来世を手配します。`,
@@ -1340,8 +1428,8 @@ var JA = {
   _defaultName:`第一信者`,
   _joinedToast:`🐾 ようこそ、{name}！来世で会おう、猫。`,
   _certDate:`入信日：{date}`, _certDatePending:`入信日：誓い待ち`,
-  _certNo:`証書番号：{no}`, _certNoPending:`証書番号：誓いの後に発行`,
-  _oathCopy:`私、{name} は今日真猫教に入る。猫を一生飼うことを誓う。食事に遅れず、檻に入れず、野良猫に一皿残す。功徳円満の日、来世猫に生まれ変わる——一日中眠り、鶏肉ソーセージを食べ、庭を走る。ニャー。`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`私、{name} は今日真猫教に入る。猫を一生飼うことを誓う。食事に遅れず、檻に入れず、野良猫に一皿残す。功徳円満の日、来世猫に生まれ変わる——一日中眠り、鶏肉ソーセージを食べ、庭を走る。ニャー。 教籍コード：{no}。`,
   _copiedNote:`コピー完了。信者を勧誘しよう 🐾`, _copyToast:`誓いの言葉をコピー`,
   _statusFmt:`🕐 {time} · 教主の状態：{status}`,
   _status_deep:`ぐっすり眠っている、起こすな`,
@@ -1374,7 +1462,7 @@ var JA = {
   _simLife_indoor:`室内の君主。ソファが玉座、人間は臣民`,
   _simLife_shop:`店の監督。カウンターで眠って招福`,
   _simNight:`夜は自由に歩き、明け方帰って眠る。年金なし、世界に騙されない。`,
-  _certCanvasTitle:`博士学位記`,
+  _certCanvasTitle:`教籍証書`,
   _certCanvas1:`ここに証明する：{name} は自ら真猫教に入り、猫を一生飼うことを誓う。食事に遅れず、檻に入れず、無理に触らず、野良猫に一皿残す。`,
   _certCanvas2:`功徳円満の暁には、来世猫に生まれ変わる。一日中眠り、鶏肉ソーセージを食べ、庭を走り、年金を払わず、世界に騙されない。`,
   _certCanvas3:`途中で去っても地獄はない——来世も人間になるだけ。自己責任。`,
@@ -1455,15 +1543,15 @@ var DE = {
   joinH:`Aufnahmeritual`, joinSub:`Keine Genehmigung nötig; geht auch, während die Anführerin schläft`,
   nameLabel:`Dein Name (oder Spitzname)`, namePlaceholder:`z. B. Erster Gläubiger`,
   dharmaBtn:`🎲 Keine Idee? Dharma-Namen würfeln`,
-  oathBtn:`Schwören &amp; Doktorgrad erhalten`,
+  oathBtn:`Schwören &amp; Urkunde erhalten`,
   oathHint:`Ritual: Name eingeben → schwören → nach Hause und die Katze füttern. Schritt drei zählt am meisten.`,
-  certTitle:`Doktorurkunde`, certSub:`DOKTOR DER KATZENKUNDE`,
-  certUni:`Universität der Wahren Katze`, certConfer:`Nach Prüfung durch den Promotionsausschuss werden Verdienst und Katzenkunde als ausreichend anerkannt; die Universität verleiht den Grad Doktor der Katzenkunde, samt aller zugehörigen Nickerchen und Hühnchenwürste.`,
-  altarSeal:`WAHRE<br>KATZE`, certSignPresident:`Präsidentin · Anführerin kitty`, certSignChair:`Vorsitz des Promotionsausschusses`,
+  certTitle:`Mitgliedsurkunde`, certSub:`EIN LEBEN FÜR DIE KATZE · EIN LEBEN ALS KATZE`, certMotto:`Ein Leben lang über eine Katze wachen — dafür im nächsten Leben schlafen.`, certCodeLabel:`Code der Wahren Katze`, certCodeCaption:`Lehre als Code · ein Leben lang ausführen, im nächsten wirksam`,
+  certUni:`Kirche der Wahren Katze`, certConfer:`Nach Prüfung durch die Halle der Verdienste, in Eid aufrichtig und in Katzenverbundenheit tief befunden, wird diese Person hiermit in das Register der Kirche der Wahren Katze aufgenommen, erhält den Gläubigennamen und einen reservierten Platz als Katze im nächsten Leben — samt Nickerchen, Hühnchenwurst und Freiheit des Hofes.`,
+  altarSeal:`WAHRE<br>KATZE`, certSignPresident:`Anführerin kitty`, certSignChair:`Siegelamt der Verdiensthalle`,
   certP1a:`Hiermit wird bescheinigt, dass`, certP1b:`freiwillig der Kirche der Wahren Katze beitritt und schwört, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, keine erzwungene Zuneigung und eine Schale für Streuner.`,
   certP2:`Ist der Verdienst vollständig, folgt die Wiedergeburt als Katze: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
   certP3:`Bei Austritt zwischendurch: keine Hölle, keine göttliche Strafe — nur nächstes Leben wieder Mensch. Die eigene Wahl.`,
-  copyBtn:`📋 Eid kopieren`, downloadBtn:`🖼️ Urkunde herunterladen`,
+  copyBtn:`📋 Eid kopieren`, downloadBtn:`🖼️ Urkundenbild herunterladen`,
   copyNote:`Schick es einem Freund; wirb ihn fürs nächste Katzenleben`,
   nextH:`Nächstes-Leben-Katzensimulator`, nextSub:`Vorschau deiner Wiedergeburt — mehr Verdienst, bessere Behandlung`,
   simH:`Wähle deine Katzenleben-Vorlieben`, simHint:`Die Anführerin arrangiert dein nächstes Leben nach deinen Wahlen und aktuellem Verdienst.`,
@@ -1531,8 +1619,8 @@ var DE = {
   _defaultName:`Erster Gläubiger`,
   _joinedToast:`🐾 Willkommen, {name}! Bis zum nächsten Leben, Katze.`,
   _certDate:`Beigetreten: {date}`, _certDatePending:`Beigetreten: Eid ausstehend`,
-  _certNo:`Urkundennummer: {no}`, _certNoPending:`Urkundennummer: nach dem Eid ausgestellt`,
-  _oathCopy:`Ich, {name}, trete heute der Kirche der Wahren Katze bei. Ich schwöre, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, eine Schale für Streuner. Ist der Verdienst vollständig, werde ich als Katze wiedergeboren — den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen. Miau.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`Ich, {name}, trete heute der Kirche der Wahren Katze bei. Ich schwöre, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, eine Schale für Streuner. Ist der Verdienst vollständig, werde ich als Katze wiedergeboren — den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen. Miau. Mitgliedscode: {no}.`,
   _copiedNote:`Kopiert — wirb Gläubige 🐾`, _copyToast:`Eid kopiert`,
   _statusFmt:`🕐 {time} · Status der Anführerin: {status}`,
   _status_deep:`tief schlafend, nicht stören`,
@@ -1565,7 +1653,7 @@ var DE = {
   _simLife_indoor:`Innen-Monarch; das Sofa ist der Thron, Menschen sind Untertanen`,
   _simLife_shop:`Ladenaufseher, schläft auf der Theke für Glück`,
   _simNight:`Nachts streifen, bei Dämmerung heim zum Schlafen. Keine Rente, kein Betrug durch die Welt.`,
-  _certCanvasTitle:`Doktorurkunde`,
+  _certCanvasTitle:`Mitgliedsurkunde`,
   _certCanvas1:`Hiermit wird bescheinigt, dass {name} freiwillig der Kirche der Wahren Katze beitritt und schwört, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, keine erzwungene Zuneigung und eine Schale für Streuner.`,
   _certCanvas2:`Ist der Verdienst vollständig, folgt die Wiedergeburt als Katze: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
   _certCanvas3:`Bei Austritt zwischendurch: keine Hölle — nur nächstes Leben wieder Mensch. Die eigene Wahl.`,
@@ -1646,15 +1734,15 @@ var ES = {
   joinH:`Ritual de ingreso`, joinSub:`Sin aprobación; funciona mientras la líder duerme`,
   nameLabel:`Tu nombre (o apodo)`, namePlaceholder:`ej. Primer Creyente`,
   dharmaBtn:`🎲 ¿Sin idea? Saca un nombre dharma`,
-  oathBtn:`Jurar y recibir el doctorado`,
+  oathBtn:`Jurar y recibir mi certificado`,
   oathHint:`Ritual: escribir nombre → jurar → ir a casa y alimentar al gato. El tercer paso es el que importa.`,
-  certTitle:`Diploma de Doctorado`, certSub:`DOCTOR EN ESTUDIOS FELINOS`,
-  certUni:`Universidad del Gato Verdadero`, certConfer:`Tras la revisión del comité de grado, sus méritos y estudios felinos cumplen el estándar; la universidad otorga el grado de Doctor en Estudios Felinos, con todas las siestas y salchichas de pollo correspondientes.`,
-  altarSeal:`GATO<br>VERDADERO`, certSignPresident:`Presidenta · Líder kitty`, certSignChair:`Presidente del comité de grado`,
+  certTitle:`Certificado de Membresía`, certSub:`UNA VIDA CUIDANDO · UNA VIDA COMO GATO`, certMotto:`Una vida velando por un gato, a cambio de dormir en la próxima.`, certCodeLabel:`Código del Gato Verdadero`, certCodeCaption:`Doctrina en código · se ejecuta toda la vida, rige en la próxima`,
+  certUni:`Iglesia del Gato Verdadero`, certConfer:`Tras ser examinada por el Salón del Mérito y hallada sincera en su juramento y profunda en su afinidad felina, esta persona queda inscrita en el registro de la Iglesia del Gato Verdadero, recibe el nombre de creyente y un lugar reservado como gato en la próxima vida, con siestas, salchicha de pollo y la libertad del patio.`,
+  altarSeal:`GATO<br>VERDADERO`, certSignPresident:`Líder kitty`, certSignChair:`Salón del Mérito · Guardián del sello`,
   certP1a:`Esto certifica que`, certP1b:`se une voluntariamente a la Iglesia del Gato Verdadero y jura cuidar a un gato toda la vida: nunca faltar a la comida, sin jaulas, sin cariño forzado y un cuenco para callejeros.`,
   certP2:`Cuando el mérito esté completo, renacerá como gato: dormir todo el día, comer salchicha de pollo, recorrer el patio, no pagar pensión y nunca ser engañado por el mundo.`,
   certP3:`Si se va a mitad de camino: sin infierno, sin castigo divino, solo humano otra vez en la próxima vida. Su elección.`,
-  copyBtn:`📋 Copiar el juramento`, downloadBtn:`🖼️ Descargar diploma`,
+  copyBtn:`📋 Copiar el juramento`, downloadBtn:`🖼️ Descargar imagen del certificado`,
   copyNote:`Envíalo a un amigo; reclútalo para la próxima vida gatuna`,
   nextH:`Simulador de próxima vida gatuna`, nextSub:`Vista previa de tu renacimiento: más mérito, mejor trato`,
   simH:`Elige tus preferencias de vida gatuna`, simHint:`La líder organizará tu próxima vida según tus elecciones y tu mérito actual.`,
@@ -1722,8 +1810,8 @@ var ES = {
   _defaultName:`Primer Creyente`,
   _joinedToast:`🐾 ¡Bienvenido, {name}! Hasta la próxima vida, gato.`,
   _certDate:`Ingreso: {date}`, _certDatePending:`Ingreso: esperando juramento`,
-  _certNo:`N.º de certificado: {no}`, _certNoPending:`N.º de certificado: se emite tras el juramento`,
-  _oathCopy:`Yo, {name}, me uno hoy a la Iglesia del Gato Verdadero. Juro cuidar a un gato toda la vida: nunca faltar a la comida, sin jaulas, un cuenco para callejeros. Cuando el mérito esté completo, renaceré como gato: dormir todo el día, comer salchicha de pollo, recorrer el patio. Miau.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`Yo, {name}, me uno hoy a la Iglesia del Gato Verdadero. Juro cuidar a un gato toda la vida: nunca faltar a la comida, sin jaulas, un cuenco para callejeros. Cuando el mérito esté completo, renaceré como gato: dormir todo el día, comer salchicha de pollo, recorrer el patio. Miau. Código de membresía: {no}.`,
   _copiedNote:`Copiado: recluta creyentes 🐾`, _copyToast:`Juramento copiado`,
   _statusFmt:`🕐 {time} · Estado de la líder: {status}`,
   _status_deep:`profundamente dormida, no molestar`,
@@ -1756,7 +1844,7 @@ var ES = {
   _simLife_indoor:`Monarca de interior; el sofá es el trono, los humanos súbditos`,
   _simLife_shop:`Supervisor de tienda, durmiendo en el mostrador para la suerte`,
   _simNight:`Recorrer la noche, volver al amanecer a dormir. Sin pensión, sin engaños del mundo.`,
-  _certCanvasTitle:`Diploma de Doctorado`,
+  _certCanvasTitle:`Certificado de Membresía`,
   _certCanvas1:`Esto certifica que {name} se une voluntariamente a la Iglesia del Gato Verdadero y jura cuidar a un gato toda la vida: nunca faltar a la comida, sin jaulas, sin cariño forzado y un cuenco para callejeros.`,
   _certCanvas2:`Cuando el mérito esté completo, renacerá como gato: dormir todo el día, comer salchicha de pollo, recorrer el patio, no pagar pensión y nunca ser engañado por el mundo.`,
   _certCanvas3:`Si se va a mitad de camino: sin infierno, solo humano otra vez en la próxima vida. Su elección.`,
@@ -1837,15 +1925,15 @@ var KO = {
   joinH:`입교 의식`, joinSub:`심사 없음. 교주가 자고 있어도 가능합니다`,
   nameLabel:`당신의 이름 (또는 별명)`, namePlaceholder:`예: 첫 번째 신도`,
   dharmaBtn:`🎲 떠오르지 않나요? 법명 뽑기`,
-  oathBtn:`서약하고 박사학위 받기`,
+  oathBtn:`서약하고 교적증서 받기`,
   oathHint:`의식: 이름 입력 → 서약 → 집에 가서 고양이 밥 주기. 세 번째가 가장 중요합니다.`,
-  certTitle:`박사학위증서`, certSub:`묘학 박사`,
-  certUni:`진묘교대학교`, certConfer:`학위심사위원회의 심사를 거쳐 공덕과 묘학 조예가 기준에 도달하였으므로, 낮잠과 닭고기 소시지에 대한 모든 권리와 함께 묘학 박사 학위를 수여합니다.`,
-  altarSeal:`진묘교<br>인장`, certSignPresident:`총장 · 교주 kitty`, certSignChair:`학위심사위원장`,
+  certTitle:`교적증서`, certSub:`평생 고양이를 지키고 · 다음 생에 고양이가 되다`, certMotto:`평생의 보살핌으로 다음 생의 단잠과 바꾸다.`, certCodeLabel:`진묘교 특색 코드`, certCodeCaption:`코드로 쓴 교의 · 평생 실행하고 다음 생에 발효`,
+  certUni:`진묘교`, certConfer:`공덕당의 심사를 거쳐 서약이 진실하고 고양이와의 인연이 깊다고 인정되었으므로, 이에 진묘교 교적에 등록하고 신도의 이름을 내리며 다음 생 고양이의 자리를 하나 마련합니다. 낮잠과 닭고기 소시지, 마당의 자유를 함께 드립니다.`,
+  altarSeal:`진묘교<br>인장`, certSignPresident:`교주 kitty`, certSignChair:`공덕당 · 인장 지킴이`,
   certP1a:`이에 증명합니다:`, certP1b:`은(는) 자발적으로 진묘교에 입교하여 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않고, 억지로 친해지지 않으며, 길고양이에게 한 그릇을 남깁니다.`,
   certP2:`공덕이 원만해지면 다음 생에 고양이로 태어납니다. 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다니며, 연금을 내지 않고, 세상에 속지 않습니다.`,
   certP3:`중간에 탈퇴해도 지옥은 없습니다 — 다음 생에도 인간일 뿐입니다. 본인 선택입니다.`,
-  copyBtn:`📋 서약문 복사`, downloadBtn:`🖼️ 학위증서 이미지 다운로드`,
+  copyBtn:`📋 서약문 복사`, downloadBtn:`🖼️ 교적증서 이미지 다운로드`,
   copyNote:`친구에게 보내 다음 생 고양이 동료를 모집하세요`,
   nextH:`다음 생 묘생 시뮬레이터`, nextSub:`환생 대우 미리보기. 공덕이 높을수록 대우가 좋습니다`,
   simH:`묘생 취향 고르기`, simHint:`교주가 당신의 선택과 현재 공덕을 보고 다음 생을 마련합니다.`,
@@ -1913,8 +2001,8 @@ var KO = {
   _defaultName:`첫 번째 신도`,
   _joinedToast:`🐾 환영합니다, {name}! 다음 생에 만나요, 고양이.`,
   _certDate:`입교일: {date}`, _certDatePending:`입교일: 서약 대기 중`,
-  _certNo:`증서번호: {no}`, _certNoPending:`증서번호: 서약 후 발급`,
-  _oathCopy:`저, {name}은(는) 오늘 진묘교에 입교합니다. 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않으며, 길고양이에게 한 그릇을 남깁니다. 공덕이 원만해지는 날, 다음 생에 고양이로 태어납니다 — 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다닙니다. 야옹.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`저, {name}은(는) 오늘 진묘교에 입교합니다. 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않으며, 길고양이에게 한 그릇을 남깁니다. 공덕이 원만해지는 날, 다음 생에 고양이로 태어납니다 — 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다닙니다. 야옹. 교적 코드: {no}.`,
   _copiedNote:`복사 완료. 신도를 모집하세요 🐾`, _copyToast:`서약문 복사 완료`,
   _statusFmt:`🕐 {time} · 교주 상태: {status}`,
   _status_deep:`깊이 잠듦, 깨우지 마세요`,
@@ -1947,7 +2035,7 @@ var KO = {
   _simLife_indoor:`실내 군주. 소파가 왕좌, 인간은 신하`,
   _simLife_shop:`가게 감독. 카운터에서 자며 복 부르기`,
   _simNight:`밤에는 자유롭게 돌아다니고 새벽에 돌아와 잡니다. 연금 없음, 세상에 속지 않음.`,
-  _certCanvasTitle:`박사학위증서`,
+  _certCanvasTitle:`교적증서`,
   _certCanvas1:`이에 증명합니다: {name}은(는) 자발적으로 진묘교에 입교하여 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않고, 억지로 친해지지 않으며, 길고양이에게 한 그릇을 남깁니다.`,
   _certCanvas2:`공덕이 원만해지면 다음 생에 고양이로 태어납니다. 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다니며, 연금을 내지 않고, 세상에 속지 않습니다.`,
   _certCanvas3:`중간에 탈퇴해도 지옥은 없습니다 — 다음 생에도 인간일 뿐입니다. 본인 선택입니다.`,
@@ -2028,15 +2116,15 @@ var FR = {
   joinH:`Rituel d'adhésion`, joinSub:`Aucune approbation requise ; fonctionne pendant que la cheffe dort`,
   nameLabel:`Ton nom (ou surnom)`, namePlaceholder:`ex. Premier Fidèle`,
   dharmaBtn:`🎲 Pas d'idée ? Tirer un nom de dharma`,
-  oathBtn:`Jurer et recevoir le doctorat`,
+  oathBtn:`Jurer et recevoir mon certificat`,
   oathHint:`Rituel : saisir le nom → jurer → rentrer nourrir le chat. La troisième étape compte le plus.`,
-  certTitle:`Diplôme de Doctorat`, certSub:`DOCTEUR EN ÉTUDES FÉLINES`,
-  certUni:`Université du Vrai Chat`, certConfer:`Après examen par le comité des grades, ses mérites et ses études félines atteignent le niveau requis ; l'université confère le grade de docteur en études félines, avec toutes les siestes et saucisses de poulet afférentes.`,
-  altarSeal:`VRAI<br>CHAT`, certSignPresident:`Présidente · Cheffe kitty`, certSignChair:`Président du comité des grades`,
+  certTitle:`Certificat d'adhésion`, certSub:`UNE VIE À VEILLER · UNE VIE DE CHAT`, certMotto:`Une vie à veiller sur un chat, en échange du sommeil de la prochaine.`, certCodeLabel:`Code du Vrai Chat`, certCodeCaption:`Doctrine en code · à exécuter toute une vie, effective à la prochaine`,
+  certUni:`Église du Vrai Chat`, certConfer:`Après examen par la Salle du Mérite, reconnue sincère dans son serment et profonde dans son affinité féline, cette personne est inscrite au registre de l'Église du Vrai Chat, reçoit le nom de fidèle et une place réservée de chat dans la prochaine vie, avec siestes, saucisse de poulet et liberté de la cour.`,
+  altarSeal:`VRAI<br>CHAT`, certSignPresident:`Cheffe kitty`, certSignChair:`Salle du Mérite · Gardien du sceau`,
   certP1a:`Ceci certifie que`, certP1b:`rejoint volontairement l'Église du Vrai Chat et jure de prendre soin d'un chat toute sa vie : ne jamais manquer le repas, pas de cage, pas d'affection forcée, et une gamelle pour les errants.`,
   certP2:`Quand le mérite sera accompli, la renaissance se fera en chat : dormir toute la journée, manger de la saucisse de poulet, parcourir la cour, ne payer aucune retraite et n'être jamais trompé par le monde.`,
   certP3:`En cas de départ en cours de route : pas d'enfer, pas de punition divine — juste humain à nouveau dans la prochaine vie. À chacun son choix.`,
-  copyBtn:`📋 Copier le serment`, downloadBtn:`🖼️ Télécharger le diplôme`,
+  copyBtn:`📋 Copier le serment`, downloadBtn:`🖼️ Télécharger l'image du certificat`,
   copyNote:`Envoie-le à un ami ; recrute-le pour la prochaine vie de chat`,
   nextH:`Simulateur de prochaine vie de chat`, nextSub:`Aperçu de ta renaissance — plus de mérite, meilleur traitement`,
   simH:`Choisis tes préférences de vie de chat`, simHint:`La cheffe organisera ta prochaine vie selon tes choix et ton mérite actuel.`,
@@ -2104,8 +2192,8 @@ var FR = {
   _defaultName:`Premier Fidèle`,
   _joinedToast:`🐾 Bienvenue, {name} ! À la prochaine vie, chat.`,
   _certDate:`Adhésion : {date}`, _certDatePending:`Adhésion : serment en attente`,
-  _certNo:`N° de diplôme : {no}`, _certNoPending:`N° de diplôme : délivré après le serment`,
-  _oathCopy:`Moi, {name}, je rejoins aujourd'hui l'Église du Vrai Chat. Je jure de prendre soin d'un chat toute ma vie : ne jamais manquer le repas, pas de cage, une gamelle pour les errants. Quand le mérite sera accompli, je renaîtrai en chat — dormir toute la journée, manger de la saucisse de poulet, parcourir la cour. Miaou.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`Moi, {name}, je rejoins aujourd'hui l'Église du Vrai Chat. Je jure de prendre soin d'un chat toute ma vie : ne jamais manquer le repas, pas de cage, une gamelle pour les errants. Quand le mérite sera accompli, je renaîtrai en chat — dormir toute la journée, manger de la saucisse de poulet, parcourir la cour. Miaou. Code d'adhésion : {no}.`,
   _copiedNote:`Copié — recrute des fidèles 🐾`, _copyToast:`Serment copié`,
   _statusFmt:`🕐 {time} · État de la cheffe : {status}`,
   _status_deep:`profondément endormie, ne pas déranger`,
@@ -2138,7 +2226,7 @@ var FR = {
   _simLife_indoor:`Monarque d'intérieur ; le canapé est le trône, les humains sont sujets`,
   _simLife_shop:`Superviseur de magasin, dormant sur le comptoir pour la chance`,
   _simNight:`Parcourir la nuit, rentrer à l'aube pour dormir. Pas de retraite, pas d'être trompé par le monde.`,
-  _certCanvasTitle:`Diplôme de Doctorat`,
+  _certCanvasTitle:`Certificat d'adhésion`,
   _certCanvas1:`Ceci certifie que {name} rejoint volontairement l'Église du Vrai Chat et jure de prendre soin d'un chat toute sa vie : ne jamais manquer le repas, pas de cage, pas d'affection forcée, et une gamelle pour les errants.`,
   _certCanvas2:`Quand le mérite sera accompli, la renaissance se fera en chat : dormir toute la journée, manger de la saucisse de poulet, parcourir la cour, ne payer aucune retraite et n'être jamais trompé par le monde.`,
   _certCanvas3:`En cas de départ en cours de route : pas d'enfer — juste humain à nouveau dans la prochaine vie. À chacun son choix.`,
@@ -2219,15 +2307,15 @@ var RU = {
   joinH:`Ритуал вступления`, joinSub:`Одобрение не требуется; работает, пока глава спит`,
   nameLabel:`Твоё имя (или прозвище)`, namePlaceholder:`напр. Первый Верующий`,
   dharmaBtn:`🎲 Нет идей? Вытянуть имя дхармы`,
-  oathBtn:`Присягнуть и получить докторскую степень`,
+  oathBtn:`Присягнуть и получить удостоверение`,
   oathHint:`Ритуал: ввести имя → присягнуть → пойти домой и покормить кошку. Третий шаг важнее всего.`,
-  certTitle:`Диплом доктора наук`, certSub:`ДОКТОР КОШАЧЬИХ НАУК`,
-  certUni:`Университет Истинной Кошки`, certConfer:`После проверки комиссией по степеням заслуги и познания в кошачьей науке признаны достаточными; университет присуждает степень доктора кошачьих наук со всеми полагающимися дремотами и куриными сосисками.`,
-  altarSeal:`ИСТИННАЯ<br>КОШКА`, certSignPresident:`Ректор · Глава kitty`, certSignChair:`Председатель комиссии по степеням`,
+  certTitle:`Свидетельство верующего`, certSub:`ЖИЗНЬ ЗАБОТЫ · ЖИЗНЬ КОШКОЙ`, certMotto:`Целая жизнь заботы о кошке — в обмен на сон в следующей.`, certCodeLabel:`Особый код Истинной Кошки`, certCodeCaption:`Учение в коде · исполнять всю жизнь, вступает в силу в следующей`,
+  certUni:`Церковь Истинной Кошки`, certConfer:`После проверки Залом заслуг, признанная искренней в клятве и глубокой в кошачьей привязанности, эта персона вносится в реестр Церкви Истинной Кошки, получает имя верующего и зарезервированное место кошки в следующей жизни — с дремотами, куриной сосиской и свободой двора.`,
+  altarSeal:`ИСТИННАЯ<br>КОШКА`, certSignPresident:`Глава kitty`, certSignChair:`Зал заслуг · Хранитель печати`,
   certP1a:`Настоящим удостоверяется, что`, certP1b:`добровольно вступает в Церковь Истинной Кошки и клянётся заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, без навязанной ласки и с миской для бездомных.`,
   certP2:`Когда заслуги будут полны, последует перерождение кошкой: спать весь день, есть куриную сосиску, бегать по двору, не платить пенсионные взносы и никогда не быть обманутым миром.`,
   certP3:`При уходе на полпути: никакого ада, никакого божественного наказания — просто в следующей жизни снова человек. Выбор за каждым.`,
-  copyBtn:`📋 Скопировать клятву`, downloadBtn:`🖼️ Скачать диплом`,
+  copyBtn:`📋 Скопировать клятву`, downloadBtn:`🖼️ Скачать изображение удостоверения`,
   copyNote:`Отправь другу; завербуй его в следующую кошачью жизнь`,
   nextH:`Симулятор следующей кошачьей жизни`, nextSub:`Предпросмотр перерождения — больше заслуг, лучше обращение`,
   simH:`Выбери предпочтения кошачьей жизни`, simHint:`Глава устроит твою следующую жизнь по твоему выбору и текущим заслугам.`,
@@ -2295,8 +2383,8 @@ var RU = {
   _defaultName:`Первый Верующий`,
   _joinedToast:`🐾 Добро пожаловать, {name}! До следующей жизни, кошка.`,
   _certDate:`Вступление: {date}`, _certDatePending:`Вступление: клятва ожидается`,
-  _certNo:`№ диплома: {no}`, _certNoPending:`№ диплома: выдаётся после присяги`,
-  _oathCopy:`Я, {name}, сегодня вступаю в Церковь Истинной Кошки. Клянусь заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, с миской для бездомных. Когда заслуги будут полны, я перерожусь кошкой — спать весь день, есть куриную сосиску, бегать по двору. Мяу.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`Я, {name}, сегодня вступаю в Церковь Истинной Кошки. Клянусь заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, с миской для бездомных. Когда заслуги будут полны, я перерожусь кошкой — спать весь день, есть куриную сосиску, бегать по двору. Мяу. Код верующего: {no}.`,
   _copiedNote:`Скопировано — вербуй верующих 🐾`, _copyToast:`Клятва скопирована`,
   _statusFmt:`🕐 {time} · Состояние главы: {status}`,
   _status_deep:`крепко спит, не беспокоить`,
@@ -2329,7 +2417,7 @@ var RU = {
   _simLife_indoor:`Домашний монарх; диван — трон, люди — подданные`,
   _simLife_shop:`Надзиратель магазина, спит на прилавке ради удачи`,
   _simNight:`Бродить ночью, возвращаться на рассвете спать. Без пенсионных взносов, без обмана миром.`,
-  _certCanvasTitle:`Диплом доктора наук`,
+  _certCanvasTitle:`Свидетельство верующего`,
   _certCanvas1:`Настоящим удостоверяется, что {name} добровольно вступает в Церковь Истинной Кошки и клянётся заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, без навязанной ласки и с миской для бездомных.`,
   _certCanvas2:`Когда заслуги будут полны, последует перерождение кошкой: спать весь день, есть куриную сосиску, бегать по двору, не платить пенсионные взносы и никогда не быть обманутым миром.`,
   _certCanvas3:`При уходе на полпути: никакого ада — просто в следующей жизни снова человек. Выбор за каждым.`,
@@ -2410,15 +2498,15 @@ var PT = {
   joinH:`Ritual de entrada`, joinSub:`Sem aprovação; funciona enquanto a líder dorme`,
   nameLabel:`Seu nome (ou apelido)`, namePlaceholder:`ex. Primeiro Fiel`,
   dharmaBtn:`🎲 Sem ideia? Tirar um nome dharma`,
-  oathBtn:`Jurar e receber o doutorado`,
+  oathBtn:`Jurar e receber meu certificado`,
   oathHint:`Ritual: digitar o nome → jurar → ir para casa alimentar o gato. O terceiro passo é o que importa.`,
-  certTitle:`Diploma de Doutorado`, certSub:`DOUTOR EM ESTUDOS FELINOS`,
-  certUni:`Universidade do Gato Verdadeiro`, certConfer:`Após revisão do comitê de grau, seus méritos e estudos felinos atingem o padrão; a universidade confere o grau de Doutor em Estudos Felinos, com todas as sonecas e salsichas de frango correspondentes.`,
-  altarSeal:`GATO<br>VERDADEIRO`, certSignPresident:`Presidente · Líder kitty`, certSignChair:`Presidente do comitê de grau`,
+  certTitle:`Certificado de Membresia`, certSub:`UMA VIDA DE CUIDADO · UMA VIDA DE GATO`, certMotto:`Uma vida velando por um gato, em troca do sono da próxima.`, certCodeLabel:`Código do Gato Verdadeiro`, certCodeCaption:`Doutrina em código · executar por toda a vida, vale na próxima`,
+  certUni:`Igreja do Gato Verdadeiro`, certConfer:`Após exame pelo Salão do Mérito, reconhecida sincera no juramento e profunda na afinidade felina, esta pessoa é inscrita no registro da Igreja do Gato Verdadeiro, recebe o nome de crente e um lugar reservado como gato na próxima vida, com sonecas, salsicha de frango e a liberdade do quintal.`,
+  altarSeal:`GATO<br>VERDADEIRO`, certSignPresident:`Líder kitty`, certSignChair:`Salão do Mérito · Guardião do selo`,
   certP1a:`Isto certifica que`, certP1b:`entra voluntariamente para a Igreja do Gato Verdadeiro e jura cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, sem carinho forçado e com uma tigela para os gatos de rua.`,
   certP2:`Quando o mérito estiver completo, o renascimento será como gato: dormir o dia todo, comer salsicha de frango, correr pelo quintal, não pagar aposentadoria e nunca ser enganado pelo mundo.`,
   certP3:`Se sair no meio do caminho: sem inferno, sem punição divina — só humano de novo na próxima vida. A escolha é de cada um.`,
-  copyBtn:`📋 Copiar o juramento`, downloadBtn:`🖼️ Baixar diploma`,
+  copyBtn:`📋 Copiar o juramento`, downloadBtn:`🖼️ Baixar imagem do certificado`,
   copyNote:`Envie para um amigo; recrute-o para a próxima vida de gato`,
   nextH:`Simulador da próxima vida de gato`, nextSub:`Prévia do seu renascimento — mais mérito, melhor tratamento`,
   simH:`Escolha suas preferências de vida de gato`, simHint:`A líder organizará sua próxima vida conforme suas escolhas e seu mérito atual.`,
@@ -2486,8 +2574,8 @@ var PT = {
   _defaultName:`Primeiro Fiel`,
   _joinedToast:`🐾 Bem-vindo, {name}! Até a próxima vida, gato.`,
   _certDate:`Entrada: {date}`, _certDatePending:`Entrada: aguardando juramento`,
-  _certNo:`N.º do diploma: {no}`, _certNoPending:`N.º do diploma: emitido após o juramento`,
-  _oathCopy:`Eu, {name}, entro hoje para a Igreja do Gato Verdadeiro. Juro cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, uma tigela para os gatos de rua. Quando o mérito estiver completo, renascerei como gato — dormir o dia todo, comer salsicha de frango, correr pelo quintal. Miau.`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`Eu, {name}, entro hoje para a Igreja do Gato Verdadeiro. Juro cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, uma tigela para os gatos de rua. Quando o mérito estiver completo, renascerei como gato — dormir o dia todo, comer salsicha de frango, correr pelo quintal. Miau. Código de membresia: {no}.`,
   _copiedNote:`Copiado — recrute fiéis 🐾`, _copyToast:`Juramento copiado`,
   _statusFmt:`🕐 {time} · Estado da líder: {status}`,
   _status_deep:`dormindo profundamente, não perturbe`,
@@ -2520,7 +2608,7 @@ var PT = {
   _simLife_indoor:`Monarca de interior; o sofá é o trono, os humanos são súditos`,
   _simLife_shop:`Supervisor de loja, dormindo no balcão para dar sorte`,
   _simNight:`Percorrer a noite, voltar ao amanhecer para dormir. Sem aposentadoria, sem ser enganado pelo mundo.`,
-  _certCanvasTitle:`Diploma de Doutorado`,
+  _certCanvasTitle:`Certificado de Membresia`,
   _certCanvas1:`Isto certifica que {name} entra voluntariamente para a Igreja do Gato Verdadeiro e jura cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, sem carinho forçado e com uma tigela para os gatos de rua.`,
   _certCanvas2:`Quando o mérito estiver completo, o renascimento será como gato: dormir o dia todo, comer salsicha de frango, correr pelo quintal, não pagar aposentadoria e nunca ser enganado pelo mundo.`,
   _certCanvas3:`Se sair no meio do caminho: sem inferno — só humano de novo na próxima vida. A escolha é de cada um.`,
@@ -2601,15 +2689,15 @@ var TW = {
   joinH:`入教儀式`, joinSub:`無需審核，教主睡著也能辦`,
   nameLabel:`你的名字（或江湖綽號）`, namePlaceholder:`例如：第一信徒`,
   dharmaBtn:`🎲 沒想好？搖一個法號`,
-  oathBtn:`宣誓入教，領取博士學位證書`,
+  oathBtn:`宣誓入教，領取教籍證書`,
   oathHint:`儀式流程：填名 → 宣誓 → 回家餵貓。第三步最重要，前兩步是走個過場。`,
-  certTitle:`博士學位證書`, certSub:`貓學博士`,
-  certUni:`真貓教大學`, certConfer:`經真貓教大學學位評定委員會審核，其功德與貓學造詣均已達標，特授予貓學博士學位，附帶一切午睡與雞肉腸之權利。`,
-  altarSeal:`真貓<br>之印`, certSignPresident:`校長 · 教主 kitty`, certSignChair:`學位評定委員會主席`,
+  certTitle:`教籍證書`, certSub:`一生守貓 · 來世為貓`, certMotto:`以一生之守候，換來世之安眠。`, certCodeLabel:`真貓教特色代碼`, certCodeCaption:`教義代碼 · 一生執行，來世生效`,
+  certUni:`真貓教`, certConfer:`經功德堂核驗，其誓願真切、貓緣深厚，特錄入真貓教教籍，賜信徒之名，並為其預留來世貓位一席；午睡、雞肉腸與院子自由，一併附贈。`,
+  altarSeal:`真貓<br>之印`, certSignPresident:`教主 kitty`, certSignChair:`功德堂 · 守印散修`,
   certP1a:`茲證明`, certP1b:`自願加入真貓教，誓願養貓一輩子：飯點必到，不關籠子，不強迫親近，對流浪貓留一碗飯。`,
   certP2:`待功德圓滿，下輩子投胎為貓：睡整天，吃雞肉腸，院子隨便跑，不交養老金，不被世界欺騙。`,
   certP3:`若中途退出，不下地獄，不遭天譴——只是下輩子還當人，自己看著辦。`,
-  copyBtn:`📋 複製宣誓詞`, downloadBtn:`🖼️ 下載學位證書圖片`,
+  copyBtn:`📋 複製宣誓詞`, downloadBtn:`🖼️ 下載教籍證書圖片`,
   copyNote:`發給朋友，拉他一起下輩子當貓`,
   nextH:`下輩子貓生模擬器`, nextSub:`提前預覽你的投胎待遇，功德越高待遇越好`,
   simH:`選你的貓生偏好`, simHint:`教主會參考你的選擇和當前功德，親自安排下輩子。`,
@@ -2677,8 +2765,8 @@ var TW = {
   _defaultName:`第一信徒`,
   _joinedToast:`🐾 歡迎入教，{name}！下輩子見，貓。`,
   _certDate:`入教日期：{date}`, _certDatePending:`入教日期：待宣誓`,
-  _certNo:`證書編號：{no}`, _certNoPending:`證書編號：待宣誓後頒發`,
-  _oathCopy:`我，{name}，今日加入真貓教。誓願養貓一輩子：飯點必到，不關籠子，對流浪貓留一碗飯。功德圓滿之日，下輩子投胎為貓——睡整天，吃雞肉腸，院子隨便跑。喵。`,
+  _certNo:`{no}`, _certNoPending:`TCC-····-MEOW-······-·`,
+  _oathCopy:`我，{name}，今日加入真貓教。誓願養貓一輩子：飯點必到，不關籠子，對流浪貓留一碗飯。功德圓滿之日，下輩子投胎為貓——睡整天，吃雞肉腸，院子隨便跑。喵。 教籍代碼：{no}。`,
   _copiedNote:`已複製，去拉人入教吧 🐾`, _copyToast:`宣誓詞已複製`,
   _statusFmt:`🕐 {time} · 教主狀態：{status}`,
   _status_deep:`睡得正香，勿擾`,
@@ -2711,7 +2799,7 @@ var TW = {
   _simLife_indoor:`室內君王，沙發是王座，人類是臣民`,
   _simLife_shop:`店鋪監督，睡在櫃檯上招財`,
   _simNight:`夜裡隨便逛，天亮回家睡覺。不交養老金，不被世界欺騙。`,
-  _certCanvasTitle:`博士學位證書`,
+  _certCanvasTitle:`教籍證書`,
   _certCanvas1:`茲證明 {name} 自願加入真貓教，誓願養貓一輩子：飯點必到，不關籠子，不強迫親近，對流浪貓留一碗飯。`,
   _certCanvas2:`待功德圓滿，下輩子投胎為貓：睡整天，吃雞肉腸，院子隨便跑，不交養老金，不被世界欺騙。`,
   _certCanvas3:`若中途退出，不下地獄——只是下輩子還當人，自己看著辦。`,
@@ -3192,19 +3280,36 @@ $("believerName").value = name;
 showToast(fmt(t("_dharmaToast"), {name: name}));
 if (!dharmaDone){ dharmaDone = true; addMerit(1, "_feed_dharma", this);}
 });
+/* distinctive cult code: TCC-year-MEOW-XXXXXX-check, derived from name + oath date */
 function certNumber(name, date){
 var h = 5381, s = name + "|" + date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
 for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
-var digits = ("000000" + (h % 1000000)).slice(-6);
-return "TCC-" + date.getFullYear() + "-" + digits;
+var alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = "", x = h;
+for (var j = 0; j < 6; j++){ code += alphabet.charAt(x % alphabet.length); x = Math.floor(x / alphabet.length) + h % 97 + j * 13;}
+var check = alphabet.charAt((h + code.length * 7) % alphabet.length);
+return "TCC-" + date.getFullYear() + "-MEOW-" + code + "-" + check;
+}
+function renderBarcode(code){
+var el = $("certBarcode");
+if (!el) return;
+var stops = [], pos = 0;
+for (var i = 0; i < code.length; i++){
+var w = (1 + (code.charCodeAt(i) % 3)) * 2;
+stops.push((i % 2? "rgba(95,71,8,.92)": "rgba(168,127,20,.92)") + " " + pos + "px " + (pos + w) + "px");
+pos += w + 2;
+stops.push("transparent " + pos + "px " + (pos + 2) + "px");
+pos += 2;
+}
+el.style.backgroundImage = "linear-gradient(90deg," + stops.join(",") + ")";
+el.style.backgroundRepeat = "repeat-x";
 }
 function renderCertDate(){
 $("certDate").textContent = joinedDate
 ? fmt(t("_certDate"), {date: joinedDate.toLocaleDateString(LOCALES[cur], {year: "numeric", month: "long", day: "numeric"})})
 : t("_certDatePending");
-$("certNo").textContent = joinedCertNo
-? fmt(t("_certNo"), {no: joinedCertNo})
-: t("_certNoPending");
+var code = joinedCertNo || t("_certNoPending");
+$("certNo").textContent = fmt(t("_certNo"), {no: code});
+renderBarcode(code);
 }
 $("oathForm").addEventListener("submit", function(e){
 e.preventDefault();
@@ -3221,7 +3326,7 @@ $("cert").scrollIntoView({behavior: "smooth", block: "center"});
 });
 $("copyBtn").addEventListener("click", function(){
 var name = joinedName || $("believerName").value.trim() || t("_defaultName");
-copyText(fmt(t("_oathCopy"), {name: name}), function(){
+copyText(fmt(t("_oathCopy"), {name: name, no: joinedCertNo || certNumber(name, joinedDate || new Date())}), function(){
 $("copyNote").textContent = t("_copiedNote");
 showToast(t("_copyToast"));
 });
@@ -3249,6 +3354,7 @@ return lines;
 $("downloadBtn").addEventListener("click", function(){
 var name = joinedName || $("believerName").value.trim() || t("_defaultName");
 var date = (joinedDate || new Date()).toLocaleDateString(LOCALES[cur], {year: "numeric", month: "long", day: "numeric"});
+var no = joinedCertNo || certNumber(name, joinedDate || new Date());
 var serifStack = cur === "ja"? "'Noto Serif JP', serif"
 : cur === "ko"? "'Noto Serif KR', serif"
 : cur === "zh-TW"? "'Noto Serif TC', 'Noto Serif SC', serif"
@@ -3258,74 +3364,142 @@ var sansStack = cur === "ja"? "'Noto Sans JP', sans-serif"
 : cur === "zh-TW"? "'Noto Sans TC', sans-serif"
 : (cur === "zh-CN"? "'Noto Sans SC', sans-serif": "'Noto Sans', sans-serif");
 var canvas = document.createElement("canvas");
-canvas.width = 1600; canvas.height = 1131;
+canvas.width = 1600; canvas.height = 1280;
 var ctx = canvas.getContext("2d");
-/* ivory diploma paper with a woven gold/teal/burgundy border */
-var paper = ctx.createRadialGradient(800, 0, 100, 800, 565, 1100);
+function fitFont(text, weight, size, family, maxWidth){
+while (size > 18){
+ctx.font = weight + " " + size + "px " + family;
+if (ctx.measureText(text).width <= maxWidth) break;
+size -= 2;
+}
+return size;
+}
+/* ivory certificate paper with a woven gold/teal/burgundy border */
+var paper = ctx.createRadialGradient(800, 0, 100, 800, 640, 1150);
 paper.addColorStop(0, "#fffdf4"); paper.addColorStop(0.55, "#fbf3da"); paper.addColorStop(1, "#f3e5bd");
-ctx.fillStyle = paper; ctx.fillRect(0, 0, 1600, 1131);
+ctx.fillStyle = paper; ctx.fillRect(0, 0, 1600, 1280);
 var stripes = ["#c9a63f", "#0d3d38", "#e5c86a", "#7a1f16"];
 for (var si = 0; si < 4; si++){
 ctx.strokeStyle = stripes[si]; ctx.lineWidth = 5;
-ctx.strokeRect(14 + si * 5, 14 + si * 5, 1600 - 28 - si * 10, 1131 - 28 - si * 10);
+ctx.strokeRect(14 + si * 5, 14 + si * 5, 1600 - 28 - si * 10, 1280 - 28 - si * 10);
 }
-ctx.strokeStyle = "#b98a1d"; ctx.lineWidth = 2.5; ctx.strokeRect(52, 52, 1496, 1027);
-ctx.strokeStyle = "rgba(185,138,29,.65)"; ctx.lineWidth = 1.2; ctx.strokeRect(64, 64, 1472, 1003);
+ctx.strokeStyle = "#b98a1d"; ctx.lineWidth = 2.5; ctx.strokeRect(52, 52, 1496, 1176);
+ctx.strokeStyle = "rgba(185,138,29,.65)"; ctx.lineWidth = 1.2; ctx.strokeRect(64, 64, 1472, 1152);
 ctx.fillStyle = "rgba(183,55,42,0.07)";
 ctx.font = "420px serif"; ctx.textAlign = "right";
-ctx.fillText("🐾", 1560, 1090);
-/* crest */
-ctx.beginPath(); ctx.arc(800, 150, 58, 0, Math.PI * 2);
-var crest = ctx.createRadialGradient(780, 128, 8, 800, 150, 60);
-crest.addColorStop(0, "#fff8e1"); crest.addColorStop(1, "#efdcab");
+ctx.fillText("🐾", 1560, 1240);
+ctx.fillStyle = "#b98a1d"; ctx.font = "34px serif"; ctx.textAlign = "center";
+[[96,116],[1504,116],[96,1200],[1504,1200]].forEach(function(pt){ ctx.fillText("✦", pt[0], pt[1]);});
+/* gold-foil crest */
+ctx.beginPath(); ctx.arc(800, 140, 58, 0, Math.PI * 2);
+var crest = ctx.createRadialGradient(778, 116, 8, 800, 140, 62);
+crest.addColorStop(0, "#fff8d6"); crest.addColorStop(0.42, "#f3d97b");
+crest.addColorStop(0.78, "#c9a63f"); crest.addColorStop(1, "#8a6410");
 ctx.fillStyle = crest; ctx.fill();
-ctx.strokeStyle = "#b98a1d"; ctx.lineWidth = 4; ctx.stroke();
-ctx.beginPath(); ctx.arc(800, 150, 48, 0, Math.PI * 2);
-ctx.lineWidth = 1.5; ctx.stroke();
-ctx.textAlign = "center"; ctx.font = "54px serif";
-ctx.fillText("🐾", 800, 170);
-ctx.fillStyle = "#0d3d38"; ctx.font = "900 40px " + serifStack;
-ctx.fillText(tStatic("certUni"), 800, 262);
-ctx.fillStyle = "#7a1f16"; ctx.font = "900 76px " + serifStack;
-wrapText(ctx, t("_certCanvasTitle"), 1380).forEach(function(line, i){ ctx.fillText(line, 800, 348 + i * 84);});
-ctx.fillStyle = "#8a6a14"; ctx.font = "700 34px " + serifStack;
-ctx.fillText(tStatic("certSub"), 800, 412);
+ctx.strokeStyle = "#a87f14"; ctx.lineWidth = 4; ctx.stroke();
+ctx.save(); ctx.beginPath(); ctx.arc(800, 140, 56, 0, Math.PI * 2); ctx.clip();
+ctx.fillStyle = "rgba(255,255,255,.4)";
+ctx.beginPath(); ctx.moveTo(748, 196); ctx.lineTo(812, 84); ctx.lineTo(846, 84); ctx.lineTo(782, 196); ctx.closePath(); ctx.fill();
+ctx.restore();
+ctx.beginPath(); ctx.arc(800, 140, 48, 0, Math.PI * 2);
+ctx.strokeStyle = "#a87f14"; ctx.lineWidth = 1.5; ctx.stroke();
+ctx.font = "54px serif"; ctx.fillText("🐾", 800, 160);
+ctx.fillStyle = "#0d3d38";
+fitFont(tStatic("certUni"), "900", 42, serifStack, 1280);
+ctx.fillText(tStatic("certUni"), 800, 246);
+ctx.fillStyle = "#7a5a10";
+if (cur === "zh-CN" || cur === "zh-TW") fitFont(tStatic("certMotto"), "400", 40, "'Ma Shan Zheng', serif", 1250);
+else fitFont(tStatic("certMotto"), "italic 600", 32, serifStack, 1250);
+ctx.fillText(tStatic("certMotto"), 800, 292);
+/* gold-foil title */
+var foil = ctx.createLinearGradient(320, 320, 1280, 380);
+foil.addColorStop(0, "#8a6410"); foil.addColorStop(0.28, "#c9a63f");
+foil.addColorStop(0.48, "#f7e08a"); foil.addColorStop(0.54, "#fff6c8");
+foil.addColorStop(0.7, "#d9b23c"); foil.addColorStop(1, "#8a6410");
+ctx.fillStyle = foil;
+ctx.shadowColor = "rgba(122,90,10,.4)"; ctx.shadowOffsetY = 2; ctx.shadowBlur = 0;
+fitFont(t("_certCanvasTitle"), "900", 78, serifStack, 1360);
+ctx.fillText(t("_certCanvasTitle"), 800, 366);
+ctx.shadowOffsetY = 0;
+ctx.fillStyle = "#7a1f16";
+fitFont(tStatic("certSub"), "700", 34, serifStack, 1340);
+ctx.fillText(tStatic("certSub"), 800, 422);
 ctx.strokeStyle = "#b98a1d"; ctx.lineWidth = 2;
-ctx.beginPath(); ctx.moveTo(430, 448); ctx.lineTo(740, 448); ctx.moveTo(860, 448); ctx.lineTo(1170, 448); ctx.stroke();
-ctx.font = "30px serif"; ctx.fillText("🐾", 800, 459);
-ctx.textAlign = "left"; ctx.fillStyle = "#2a2418";
-ctx.font = "35px " + serifStack;
-var y = 528;
-[fmt(t("_certCanvas1"), {name: name}), tStatic("certConfer"), t("_certCanvas2"), t("_certCanvas3")].forEach(function(para, pi){
-if (pi === 1) ctx.fillStyle = "#0d3d38"; else ctx.fillStyle = "#2a2418";
-wrapText(ctx, para, 1330).forEach(function(line){ ctx.fillText(line, 135, y); y += 52;});
-y += 16;
+ctx.beginPath(); ctx.moveTo(430, 454); ctx.lineTo(740, 454); ctx.moveTo(860, 454); ctx.lineTo(1170, 454); ctx.stroke();
+ctx.font = "30px serif"; ctx.fillText("🐾", 800, 465);
+/* body, sized to fit every language */
+var paras = [fmt(t("_certCanvas1"), {name: name}), tStatic("certConfer"), t("_certCanvas2"), t("_certCanvas3")];
+var bodySize = 33, wrapped = null;
+while (bodySize >= 26){
+ctx.font = bodySize + "px " + serifStack;
+wrapped = paras.map(function(para){ return wrapText(ctx, para, 1330);});
+var totalH = wrapped.reduce(function(sum, lines){ return sum + lines.length * (bodySize + 15);}, 0) + 42;
+if (totalH <= 322 || bodySize === 26) break;
+bodySize -= 1;
+}
+ctx.textAlign = "left";
+var y = 522;
+wrapped.forEach(function(lines, pi){
+ctx.fillStyle = pi === 1? "#0d3d38": "#33291a";
+ctx.font = (pi === 1? "700 ": "") + bodySize + "px " + serifStack;
+lines.forEach(function(line){ ctx.fillText(line, 135, y); y += bodySize + 15;});
+y += 14;
 });
-/* signatures + embossed gold seal */
-var no = joinedCertNo || certNumber(name, joinedDate || new Date());
-ctx.textAlign = "center";
-ctx.save(); ctx.translate(330, 952); ctx.rotate(-0.05);
+/* doctrine-in-code plaque */
+var boxY = 864;
+ctx.fillStyle = "#0d3d38";
+if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(300, boxY, 1000, 88, 14); ctx.fill();}
+else ctx.fillRect(300, boxY, 1000, 88);
+ctx.strokeStyle = "#c9a63f"; ctx.lineWidth = 2;
+if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(300, boxY, 1000, 88, 14); ctx.stroke();}
+else ctx.strokeRect(300, boxY, 1000, 88);
+ctx.textAlign = "center"; ctx.fillStyle = "#e5c86a";
+fitFont(tStatic("certCodeCaption"), "700", 25, serifStack, 940);
+ctx.fillText(tStatic("certCodeCaption"), 800, boxY + 34);
+ctx.fillStyle = "#f7e8b0";
+var codeLine = 'while (alive) { feed(cat); } // next_life = "cat"';
+fitFont(codeLine, "400", 31, "ui-monospace, Menlo, Consolas, monospace", 940);
+ctx.fillText(codeLine, 800, boxY + 72);
+/* signatures, ribbons and embossed gold seal */
+ctx.save(); ctx.translate(330, 1108); ctx.rotate(-0.05);
 ctx.fillStyle = "#243b6b"; ctx.font = "72px 'Great Vibes', cursive";
 ctx.fillText("kitty", 0, 0); ctx.restore();
-ctx.font = "52px serif"; ctx.fillText("🐾", 1270, 950);
+ctx.font = "52px serif"; ctx.fillText("🐾", 1270, 1106);
 ctx.strokeStyle = "#8a7a4a"; ctx.lineWidth = 2;
-ctx.beginPath(); ctx.moveTo(170, 978); ctx.lineTo(490, 978); ctx.moveTo(1110, 978); ctx.lineTo(1430, 978); ctx.stroke();
-ctx.fillStyle = "#6b5f3d"; ctx.font = "27px " + sansStack;
-ctx.fillText(tStatic("certSignPresident"), 330, 1018);
-ctx.fillText(tStatic("certSignChair"), 1270, 1018);
-var seal = ctx.createRadialGradient(772, 872, 10, 800, 900, 78);
-seal.addColorStop(0, "#ffeeb0"); seal.addColorStop(0.55, "#d9b23c"); seal.addColorStop(1, "#a87f14");
-ctx.beginPath(); ctx.arc(800, 900, 74, 0, Math.PI * 2);
+ctx.beginPath(); ctx.moveTo(170, 1134); ctx.lineTo(490, 1134); ctx.moveTo(1110, 1134); ctx.lineTo(1430, 1134); ctx.stroke();
+ctx.fillStyle = "#6b5f3d";
+fitFont(tStatic("certSignPresident"), "400", 27, sansStack, 400);
+ctx.fillText(tStatic("certSignPresident"), 330, 1174);
+fitFont(tStatic("certSignChair"), "400", 27, sansStack, 400);
+ctx.fillText(tStatic("certSignChair"), 1270, 1174);
+ctx.fillStyle = "#7a1f16";
+ctx.beginPath(); ctx.moveTo(758, 1108); ctx.lineTo(792, 1096); ctx.lineTo(806, 1178); ctx.lineTo(784, 1158); ctx.lineTo(764, 1178); ctx.closePath(); ctx.fill();
+ctx.fillStyle = "#0d3d38";
+ctx.beginPath(); ctx.moveTo(842, 1108); ctx.lineTo(808, 1096); ctx.lineTo(794, 1178); ctx.lineTo(816, 1158); ctx.lineTo(836, 1178); ctx.closePath(); ctx.fill();
+var seal = ctx.createRadialGradient(772, 1022, 10, 800, 1052, 78);
+seal.addColorStop(0, "#fff3b8"); seal.addColorStop(0.4, "#f0d269");
+seal.addColorStop(0.65, "#d9b23c"); seal.addColorStop(1, "#a87f14");
+ctx.beginPath(); ctx.arc(800, 1052, 74, 0, Math.PI * 2);
 ctx.fillStyle = seal; ctx.fill();
 ctx.setLineDash([7, 6]); ctx.strokeStyle = "rgba(122,90,10,.65)"; ctx.lineWidth = 3; ctx.stroke();
 ctx.setLineDash([]);
-ctx.font = "66px serif"; ctx.fillText("🐾", 800, 924);
-ctx.fillStyle = "#6b5f3d"; ctx.font = "27px " + sansStack;
-ctx.fillText(fmt(t("_certDate"), {date: date}) + "  ·  " + fmt(t("_certNo"), {no: no}), 800, 1032);
+ctx.font = "66px serif"; ctx.fillText("🐾", 800, 1076);
+ctx.fillStyle = "#6b5f3d";
+var metaLine = fmt(t("_certDate"), {date: date}) + "  ·  " + tStatic("certCodeLabel") + " " + no;
+fitFont(metaLine, "400", 27, sansStack, 1080);
+ctx.fillText(metaLine, 800, 1196);
+/* barcode strip derived from the cult code */
+var bx = 690;
+for (var bi = 0; bi < no.length; bi++){
+var bw = (1 + (no.charCodeAt(bi) % 3)) * 3;
+ctx.fillStyle = bi % 2? "rgba(95,71,8,.92)": "rgba(168,127,20,.92)";
+ctx.fillRect(bx, 1208, bw, 20);
+bx += bw + 4;
+}
 canvas.toBlob(function(blob){
 var a = document.createElement("a");
 a.href = URL.createObjectURL(blob);
-a.download = "true-cat-doctoral-diploma.png";
+a.download = "true-cat-cult-certificate.png";
 document.body.appendChild(a); a.click();
 setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 400);
 }, "image/png");
