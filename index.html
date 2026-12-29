@@ -457,6 +457,63 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(122,90,10,.2);
   }
   .cert-barcode{width:150px;height:24px;opacity:.88;border-radius:2px}
+  /* certificate ceremony effect: reveal, foil sweep, seal stamp, paw sparks, holo tilt */
+  .oath-wrap>div{perspective:1300px}
+  .cert{
+    overflow:hidden;
+    transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:transform .35s ease;will-change:transform;
+  }
+  .cert.tilting{transition:transform .08s linear}
+  .cert-frame::before{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    opacity:var(--glare,0);transition:opacity .3s ease;mix-blend-mode:screen;
+    background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(255,244,190,.55),rgba(229,200,106,.16) 42%,transparent 68%);
+  }
+  .cert::after{
+    content:"";position:absolute;inset:-20% -60%;z-index:3;pointer-events:none;opacity:0;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,248,205,.78) 50%,rgba(229,200,106,.38) 55%,transparent 63%);
+    transform:translateX(-70%);
+  }
+  .cert.ceremony{animation:cert-reveal 1.15s cubic-bezier(.2,.9,.25,1.12) both}
+  .cert.ceremony::after{animation:cert-sweep 1.5s ease .15s both}
+  @keyframes cert-reveal{
+    0%{opacity:0;transform:translateY(36px) rotateX(22deg) scale(.93)}
+    55%{opacity:1}
+    100%{opacity:1;transform:translateY(0) rotateX(0deg) scale(1)}
+  }
+  @keyframes cert-sweep{
+    0%{opacity:0;transform:translateX(-70%)}
+    25%{opacity:1}
+    100%{opacity:0;transform:translateX(70%)}
+  }
+  .cert.ceremony .cert-goldseal{animation:seal-stamp .85s cubic-bezier(.2,1.4,.4,1) .6s both}
+  @keyframes seal-stamp{
+    0%{transform:scale(2.7) rotate(-20deg);opacity:0;filter:blur(2px)}
+    55%{transform:scale(.92) rotate(3deg);opacity:1;filter:none}
+    75%{transform:scale(1.07) rotate(-1deg)}
+    100%{transform:scale(1) rotate(0deg)}
+  }
+  .cert.ceremony .cert-crest{animation:crest-pop .7s cubic-bezier(.2,1.6,.4,1) .25s both}
+  @keyframes crest-pop{
+    0%{transform:scale(.4) rotate(-16deg);opacity:0}
+    100%{transform:scale(1) rotate(0deg);opacity:1}
+  }
+  .cert.ceremony .name{animation:name-ink 1s ease .45s both}
+  @keyframes name-ink{
+    0%{opacity:0;letter-spacing:.35em}
+    100%{opacity:1;letter-spacing:normal}
+  }
+  .cert-spark{
+    position:absolute;top:-4%;z-index:4;pointer-events:none;line-height:1;
+    text-shadow:0 1px 6px rgba(185,138,29,.55);
+    animation:spark-fall var(--dur,2.2s) cubic-bezier(.2,.7,.4,1) var(--delay,0s) both;
+  }
+  @keyframes spark-fall{
+    0%{opacity:0;transform:translate(0,-6%) rotate(0deg)}
+    12%{opacity:1}
+    100%{opacity:0;transform:translate(var(--dx,0px),var(--fall,640px)) rotate(var(--rot,240deg))}
+  }
   @media (max-width:560px){
     .cert{padding:8px}
     .cert-frame{padding:1.7rem 1rem 1.4rem}
@@ -888,6 +945,7 @@
         </div>
       </div>
       <div class="copy-row">
+        <button class="feed-btn" id="previewBtn" type="button" data-i18n="previewBtn">✨ 预览颁证特效</button>
         <button class="feed-btn" id="copyBtn" type="button" data-i18n="copyBtn">📋 复制宣誓词</button>
         <button class="feed-btn" id="downloadBtn" type="button" data-i18n="downloadBtn">🖼️ 下载教籍证书图片</button>
         <span class="copy-note" id="copyNote" data-i18n="copyNote">发给朋友，拉他一起下辈子当猫</span>
@@ -1169,7 +1227,7 @@ var EN = {
   certP1a:`This certifies that`, certP1b:`voluntarily joins the True Cat Cult and vows to care for a cat for a whole life: never miss mealtime, no cages, no forced affection, and a bowl left for strays.`,
   certP2:`When merit is complete, they shall be reborn as a cat: sleep all day, eat chicken sausage, roam the yard, pay no pension, and never be fooled by the world.`,
   certP3:`If they leave midway: no hell, no divine punishment — just human again next life. Their choice.`,
-  copyBtn:`📋 Copy the oath`, downloadBtn:`🖼️ Download certificate image`,
+  copyBtn:`📋 Copy the oath`, downloadBtn:`🖼️ Download certificate image`, previewBtn:`✨ Preview award effect`,
   copyNote:`Send it to a friend; recruit them for next-life cathood`,
   nextH:`Next-Life Cat Simulator`, nextSub:`Preview your rebirth treatment — more merit, better treatment`,
   simH:`Choose your cat-life preferences`, simHint:`The leader will arrange your next life based on your choices and current merit.`,
@@ -1360,7 +1418,7 @@ var JA = {
   certP1a:`ここに証明する：`, certP1b:`は自ら真猫教に入り、猫を一生飼うことを誓う。食事に遅れず、檻に入れず、無理に触らず、野良猫に一皿残す。`,
   certP2:`功徳円満の暁には、来世猫に生まれ変わる。一日中眠り、鶏肉ソーセージを食べ、庭を走り、年金を払わず、世界に騙されない。`,
   certP3:`途中で去っても地獄はない——来世も人間になるだけ。自己責任。`,
-  copyBtn:`📋 誓いの言葉をコピー`, downloadBtn:`🖼️ 教籍証書画像をダウンロード`,
+  copyBtn:`📋 誓いの言葉をコピー`, downloadBtn:`🖼️ 教籍証書画像をダウンロード`, previewBtn:`✨ 授与エフェクトを見る`,
   copyNote:`友達に送って、来世の猫仲間を勧誘しよう`,
   nextH:`来世猫生シミュレーター`, nextSub:`転生の待遇をプレビュー。功徳が高いほど待遇が良い`,
   simH:`猫生の好みを選ぶ`, simHint:`教主があなたの選択と現在の功徳を見て、来世を手配します。`,
@@ -1551,7 +1609,7 @@ var DE = {
   certP1a:`Hiermit wird bescheinigt, dass`, certP1b:`freiwillig der Kirche der Wahren Katze beitritt und schwört, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, keine erzwungene Zuneigung und eine Schale für Streuner.`,
   certP2:`Ist der Verdienst vollständig, folgt die Wiedergeburt als Katze: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
   certP3:`Bei Austritt zwischendurch: keine Hölle, keine göttliche Strafe — nur nächstes Leben wieder Mensch. Die eigene Wahl.`,
-  copyBtn:`📋 Eid kopieren`, downloadBtn:`🖼️ Urkundenbild herunterladen`,
+  copyBtn:`📋 Eid kopieren`, downloadBtn:`🖼️ Urkundenbild herunterladen`, previewBtn:`✨ Verleihungs-Effekt ansehen`,
   copyNote:`Schick es einem Freund; wirb ihn fürs nächste Katzenleben`,
   nextH:`Nächstes-Leben-Katzensimulator`, nextSub:`Vorschau deiner Wiedergeburt — mehr Verdienst, bessere Behandlung`,
   simH:`Wähle deine Katzenleben-Vorlieben`, simHint:`Die Anführerin arrangiert dein nächstes Leben nach deinen Wahlen und aktuellem Verdienst.`,
@@ -1742,7 +1800,7 @@ var ES = {
   certP1a:`Esto certifica que`, certP1b:`se une voluntariamente a la Iglesia del Gato Verdadero y jura cuidar a un gato toda la vida: nunca faltar a la comida, sin jaulas, sin cariño forzado y un cuenco para callejeros.`,
   certP2:`Cuando el mérito esté completo, renacerá como gato: dormir todo el día, comer salchicha de pollo, recorrer el patio, no pagar pensión y nunca ser engañado por el mundo.`,
   certP3:`Si se va a mitad de camino: sin infierno, sin castigo divino, solo humano otra vez en la próxima vida. Su elección.`,
-  copyBtn:`📋 Copiar el juramento`, downloadBtn:`🖼️ Descargar imagen del certificado`,
+  copyBtn:`📋 Copiar el juramento`, downloadBtn:`🖼️ Descargar imagen del certificado`, previewBtn:`✨ Ver efecto de entrega`,
   copyNote:`Envíalo a un amigo; reclútalo para la próxima vida gatuna`,
   nextH:`Simulador de próxima vida gatuna`, nextSub:`Vista previa de tu renacimiento: más mérito, mejor trato`,
   simH:`Elige tus preferencias de vida gatuna`, simHint:`La líder organizará tu próxima vida según tus elecciones y tu mérito actual.`,
@@ -1933,7 +1991,7 @@ var KO = {
   certP1a:`이에 증명합니다:`, certP1b:`은(는) 자발적으로 진묘교에 입교하여 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않고, 억지로 친해지지 않으며, 길고양이에게 한 그릇을 남깁니다.`,
   certP2:`공덕이 원만해지면 다음 생에 고양이로 태어납니다. 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다니며, 연금을 내지 않고, 세상에 속지 않습니다.`,
   certP3:`중간에 탈퇴해도 지옥은 없습니다 — 다음 생에도 인간일 뿐입니다. 본인 선택입니다.`,
-  copyBtn:`📋 서약문 복사`, downloadBtn:`🖼️ 교적증서 이미지 다운로드`,
+  copyBtn:`📋 서약문 복사`, downloadBtn:`🖼️ 교적증서 이미지 다운로드`, previewBtn:`✨ 수여 효과 미리보기`,
   copyNote:`친구에게 보내 다음 생 고양이 동료를 모집하세요`,
   nextH:`다음 생 묘생 시뮬레이터`, nextSub:`환생 대우 미리보기. 공덕이 높을수록 대우가 좋습니다`,
   simH:`묘생 취향 고르기`, simHint:`교주가 당신의 선택과 현재 공덕을 보고 다음 생을 마련합니다.`,
@@ -2124,7 +2182,7 @@ var FR = {
   certP1a:`Ceci certifie que`, certP1b:`rejoint volontairement l'Église du Vrai Chat et jure de prendre soin d'un chat toute sa vie : ne jamais manquer le repas, pas de cage, pas d'affection forcée, et une gamelle pour les errants.`,
   certP2:`Quand le mérite sera accompli, la renaissance se fera en chat : dormir toute la journée, manger de la saucisse de poulet, parcourir la cour, ne payer aucune retraite et n'être jamais trompé par le monde.`,
   certP3:`En cas de départ en cours de route : pas d'enfer, pas de punition divine — juste humain à nouveau dans la prochaine vie. À chacun son choix.`,
-  copyBtn:`📋 Copier le serment`, downloadBtn:`🖼️ Télécharger l'image du certificat`,
+  copyBtn:`📋 Copier le serment`, downloadBtn:`🖼️ Télécharger l'image du certificat`, previewBtn:`✨ Aperçu de l'effet de remise`,
   copyNote:`Envoie-le à un ami ; recrute-le pour la prochaine vie de chat`,
   nextH:`Simulateur de prochaine vie de chat`, nextSub:`Aperçu de ta renaissance — plus de mérite, meilleur traitement`,
   simH:`Choisis tes préférences de vie de chat`, simHint:`La cheffe organisera ta prochaine vie selon tes choix et ton mérite actuel.`,
@@ -2315,7 +2373,7 @@ var RU = {
   certP1a:`Настоящим удостоверяется, что`, certP1b:`добровольно вступает в Церковь Истинной Кошки и клянётся заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, без навязанной ласки и с миской для бездомных.`,
   certP2:`Когда заслуги будут полны, последует перерождение кошкой: спать весь день, есть куриную сосиску, бегать по двору, не платить пенсионные взносы и никогда не быть обманутым миром.`,
   certP3:`При уходе на полпути: никакого ада, никакого божественного наказания — просто в следующей жизни снова человек. Выбор за каждым.`,
-  copyBtn:`📋 Скопировать клятву`, downloadBtn:`🖼️ Скачать изображение удостоверения`,
+  copyBtn:`📋 Скопировать клятву`, downloadBtn:`🖼️ Скачать изображение удостоверения`, previewBtn:`✨ Эффект вручения`,
   copyNote:`Отправь другу; завербуй его в следующую кошачью жизнь`,
   nextH:`Симулятор следующей кошачьей жизни`, nextSub:`Предпросмотр перерождения — больше заслуг, лучше обращение`,
   simH:`Выбери предпочтения кошачьей жизни`, simHint:`Глава устроит твою следующую жизнь по твоему выбору и текущим заслугам.`,
@@ -2506,7 +2564,7 @@ var PT = {
   certP1a:`Isto certifica que`, certP1b:`entra voluntariamente para a Igreja do Gato Verdadeiro e jura cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, sem carinho forçado e com uma tigela para os gatos de rua.`,
   certP2:`Quando o mérito estiver completo, o renascimento será como gato: dormir o dia todo, comer salsicha de frango, correr pelo quintal, não pagar aposentadoria e nunca ser enganado pelo mundo.`,
   certP3:`Se sair no meio do caminho: sem inferno, sem punição divina — só humano de novo na próxima vida. A escolha é de cada um.`,
-  copyBtn:`📋 Copiar o juramento`, downloadBtn:`🖼️ Baixar imagem do certificado`,
+  copyBtn:`📋 Copiar o juramento`, downloadBtn:`🖼️ Baixar imagem do certificado`, previewBtn:`✨ Pré-visualizar efeito de entrega`,
   copyNote:`Envie para um amigo; recrute-o para a próxima vida de gato`,
   nextH:`Simulador da próxima vida de gato`, nextSub:`Prévia do seu renascimento — mais mérito, melhor tratamento`,
   simH:`Escolha suas preferências de vida de gato`, simHint:`A líder organizará sua próxima vida conforme suas escolhas e seu mérito atual.`,
@@ -2697,7 +2755,7 @@ var TW = {
   certP1a:`茲證明`, certP1b:`自願加入真貓教，誓願養貓一輩子：飯點必到，不關籠子，不強迫親近，對流浪貓留一碗飯。`,
   certP2:`待功德圓滿，下輩子投胎為貓：睡整天，吃雞肉腸，院子隨便跑，不交養老金，不被世界欺騙。`,
   certP3:`若中途退出，不下地獄，不遭天譴——只是下輩子還當人，自己看著辦。`,
-  copyBtn:`📋 複製宣誓詞`, downloadBtn:`🖼️ 下載教籍證書圖片`,
+  copyBtn:`📋 複製宣誓詞`, downloadBtn:`🖼️ 下載教籍證書圖片`, previewBtn:`✨ 預覽頒證特效`,
   copyNote:`發給朋友，拉他一起下輩子當貓`,
   nextH:`下輩子貓生模擬器`, nextSub:`提前預覽你的投胎待遇，功德越高待遇越好`,
   simH:`選你的貓生偏好`, simHint:`教主會參考你的選擇和當前功德，親自安排下輩子。`,
@@ -3311,6 +3369,60 @@ var code = joinedCertNo || t("_certNoPending");
 $("certNo").textContent = fmt(t("_certNo"), {no: code});
 renderBarcode(code);
 }
+/* ---- certificate ceremony effect ---- */
+var certEl = $("cert"), certFxTimer = null;
+var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function spawnCertSparks(){
+if (reduceMotion) return;
+var glyphs = ["🐾", "✦", "✨", "🐾", "✧"];
+for (var i = 0; i < 30; i++){
+var s = document.createElement("span");
+s.className = "cert-spark";
+s.setAttribute("aria-hidden", "true");
+s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+s.style.left = (3 + Math.random() * 94) + "%";
+s.style.fontSize = (13 + Math.random() * 20) + "px";
+s.style.color = Math.random() < .5? "#b98a1d": "#e5c86a";
+s.style.setProperty("--dx", ((Math.random() - .5) * 130) + "px");
+s.style.setProperty("--rot", ((Math.random() - .5) * 520) + "deg");
+s.style.setProperty("--fall", (certEl.offsetHeight + 60) + "px");
+s.style.setProperty("--dur", (1.7 + Math.random() * 1.3) + "s");
+s.style.setProperty("--delay", (Math.random() * .55) + "s");
+certEl.appendChild(s);
+(function(el){ setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el);}, 3600);})(s);
+}
+}
+function playCertEffect(){
+certEl.classList.remove("ceremony");
+void certEl.offsetWidth;
+certEl.classList.add("ceremony");
+spawnCertSparks();
+clearTimeout(certFxTimer);
+certFxTimer = setTimeout(function(){ certEl.classList.remove("ceremony");}, 2400);
+}
+$("previewBtn").addEventListener("click", function(){
+certEl.scrollIntoView({behavior: reduceMotion? "auto": "smooth", block: "center"});
+setTimeout(playCertEffect, reduceMotion? 0: 380);
+});
+/* holographic gold-foil tilt following the pointer */
+if (window.matchMedia && window.matchMedia("(pointer: fine)").matches && !reduceMotion){
+certEl.addEventListener("pointermove", function(e){
+var r = certEl.getBoundingClientRect();
+var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+certEl.classList.add("tilting");
+certEl.style.setProperty("--ry", ((px - .5) * 7) + "deg");
+certEl.style.setProperty("--rx", ((.5 - py) * 6) + "deg");
+certEl.style.setProperty("--mx", (px * 100) + "%");
+certEl.style.setProperty("--my", (py * 100) + "%");
+certEl.style.setProperty("--glare", "1");
+});
+certEl.addEventListener("pointerleave", function(){
+certEl.classList.remove("tilting");
+certEl.style.setProperty("--rx", "0deg");
+certEl.style.setProperty("--ry", "0deg");
+certEl.style.setProperty("--glare", "0");
+});
+}
 $("oathForm").addEventListener("submit", function(e){
 e.preventDefault();
 var name = $("believerName").value.trim() || t("_defaultName");
@@ -3322,7 +3434,8 @@ renderCertDate();
 unlockBadge("oath");
 addMerit(10, "_feed_oath", this.querySelector('button[type="submit"]'));
 showToast(fmt(t("_joinedToast"), {name: name}));
-$("cert").scrollIntoView({behavior: "smooth", block: "center"});
+$("cert").scrollIntoView({behavior: reduceMotion? "auto": "smooth", block: "center"});
+setTimeout(playCertEffect, reduceMotion? 0: 420);
 });
 $("copyBtn").addEventListener("click", function(){
 var name = joinedName || $("believerName").value.trim() || t("_defaultName");
