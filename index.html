@@ -7,15 +7,34 @@
 <link rel="icon" href="data:,">
 <title>真猫教 · 养猫一辈子，下辈子当猫</title>
 <meta name="description" content="真猫教：只要养猫养一辈子，下辈子就可以当一只猫。教主 kitty，入教仪式是喂一根鸡肉肠。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="真猫教 · 养猫一辈子，下辈子当猫">
+<meta property="og:description" content="真猫教：只要养猫养一辈子，下辈子就可以当一只猫。教主 kitty，入教仪式是喂一根鸡肉肠。">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="zh-CN" href="?lang=zh-CN">
+<link rel="alternate" hreflang="zh-TW" href="?lang=zh-TW">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="ja" href="?lang=ja">
+<link rel="alternate" hreflang="ko" href="?lang=ko">
+<link rel="alternate" hreflang="de" href="?lang=de">
+<link rel="alternate" hreflang="fr" href="?lang=fr">
+<link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="alternate" hreflang="pt" href="?lang=pt">
+<link rel="alternate" hreflang="ru" href="?lang=ru">
+<link rel="alternate" hreflang="x-default" href="?lang=en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@600;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@600;900&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif:wght@400;600;900&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#e9efe4; --bg2:#dde8d8; --card:#f4f7ee; --ink:#1c2a23; --muted:#55665c;
     --teal:#14534c; --teal-deep:#0d3d38; --red:#b7372a; --red-deep:#93291e;
     --gold:#b98a1d; --gold-soft:#e5c86a; --line:#c3d2bd; --seal:#b7372a;
     --shadow:0 18px 44px rgba(20,60,50,.16);
+    --sans:"Noto Sans SC",system-ui,sans-serif;
+    --serif:"Noto Serif SC","Songti SC",serif;
+    --calli:"Ma Shan Zheng","Noto Serif SC",serif;
+    --calli-w:400;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -30,13 +49,17 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
   body{
     margin:0;overflow-x:hidden; background:var(--bg); color:var(--ink);
-    font-family:"Noto Sans SC",system-ui,sans-serif; line-height:1.75;
+    font-family:var(--sans); line-height:1.75;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  html[lang="zh-TW"] body{font-family:"Noto Sans TC","Noto Sans SC",system-ui,sans-serif}
-  html[lang="ja"] body{font-family:"Noto Sans JP","Noto Sans SC",system-ui,sans-serif}
-  .serif{font-family:"Noto Serif SC",serif}
-  .calli{font-family:"Ma Shan Zheng","Noto Serif SC",serif}
+  html[lang="zh-TW"]{--sans:"Noto Sans TC","Noto Sans SC",system-ui,sans-serif;--serif:"Noto Serif TC","Noto Serif SC",serif}
+  html[lang="ja"]{--sans:"Noto Sans JP",system-ui,sans-serif;--serif:"Noto Serif JP",serif;--calli:"Noto Serif JP",serif;--calli-w:900}
+  html[lang="ko"]{--sans:"Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR",serif;--calli:"Noto Serif KR",serif;--calli-w:900}
+  html[lang="en"],html[lang="de"],html[lang="fr"],html[lang="es"],html[lang="pt"],html[lang="ru"]{
+    --sans:"Noto Sans",system-ui,sans-serif;--serif:"Noto Serif",Georgia,serif;--calli:"Noto Serif",Georgia,serif;--calli-w:900;
+  }
+  .serif{font-family:var(--serif)}
+  .calli{font-family:var(--calli);font-weight:var(--calli-w)}
   img{max-width:100%;display:block}
   button,input,textarea{font:inherit}
   button{min-height:44px;cursor:pointer}
@@ -67,17 +90,17 @@
   }
   .hero-kicker{color:var(--red);font-weight:700;letter-spacing:.3em;font-size:.86rem;margin:0 0 .4rem}
   h1{
-    font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;
+    font-family:var(--calli);font-weight:var(--calli-w);
     font-size:clamp(4.6rem,13vw,8.2rem);line-height:1.04;margin:0;color:var(--teal-deep);
     letter-spacing:.04em;
   }
-  html[lang="en"] h1,html[lang="de"] h1,html[lang="es"] h1{
-    font-family:"Noto Serif SC",Georgia,serif;font-weight:900;letter-spacing:0;
+  html[lang="en"] h1,html[lang="de"] h1,html[lang="fr"] h1,html[lang="es"] h1,html[lang="pt"] h1,html[lang="ru"] h1,html[lang="ko"] h1{
+    font-family:var(--serif);font-weight:900;letter-spacing:0;
     font-size:clamp(2.7rem,7.5vw,4.9rem);line-height:1.12;
   }
   h1 .cat{color:var(--red)}
   .doctrine{
-    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-family:var(--serif);font-weight:900;
     font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.55;margin:1.1rem 0 .6rem;
   }
   .doctrine em{font-style:normal;color:var(--red);border-bottom:3px solid var(--gold-soft);padding-bottom:1px}
@@ -94,7 +117,7 @@
   .btn-ghost{border-color:var(--teal);color:var(--teal);background:transparent}
   .btn-ghost:hover{background:var(--bg2)}
   .hero-facts{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.7rem;color:var(--muted);font-size:.95rem}
-  .hero-facts b{color:var(--ink);font-family:"Noto Serif SC",serif;font-size:1.12rem}
+  .hero-facts b{color:var(--ink);font-family:var(--serif);font-size:1.12rem}
   .status-pill{
     display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;
     background:var(--card);border:1.5px dashed var(--gold);border-radius:999px;
@@ -111,7 +134,7 @@
     border:3px solid var(--gold-soft); box-shadow:var(--shadow);
   }
   .seal{
-    position:absolute;right:10px;bottom:26px;width:74px;height:74px;
+    position:absolute;right:10px;bottom:92px;width:74px;height:74px;
     background:var(--seal);color:#fdf3e0;border-radius:10px;
     display:grid;place-items:center;text-align:center;line-height:1.25;
     font-family:"Ma Shan Zheng",serif;font-size:1.28rem;letter-spacing:.08em;
@@ -128,14 +151,14 @@
     font-family:"Ma Shan Zheng",serif;color:var(--red);font-size:1.5rem;
     border:2px solid var(--red);border-radius:8px;padding:0 .45rem;line-height:1.5;transform:rotate(-3deg);
   }
-  h2{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0;line-height:1.3}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0;line-height:1.3}
   .sec-head p{margin:0;color:var(--muted)}
 
   .promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
   .promise{
     background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.35rem;
   }
-  .promise .big{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.32rem;margin:0 0 .45rem;color:var(--teal-deep)}
+  .promise .big{font-family:var(--serif);font-weight:900;font-size:1.32rem;margin:0 0 .45rem;color:var(--teal-deep)}
   .promise p{margin:0;color:var(--muted);font-size:.98rem}
   .promise .paw{font-size:1.5rem;line-height:1}
 
@@ -149,14 +172,14 @@
   .leader .sec-head .no{color:var(--gold-soft);border-color:var(--gold-soft)}
   .leader p{color:#cfd8bd;margin:.5rem 0}
   .leader .quote{
-    font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.5;color:#fff6d8;margin:1rem 0 0;
+    font-family:var(--calli);font-weight:var(--calli-w);font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.5;color:#fff6d8;margin:1rem 0 0;
   }
   .leader ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;align-content:center}
   .leader li{
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
     border-radius:14px;padding:.8rem 1.05rem;display:flex;gap:.8rem;align-items:baseline;
   }
-  .leader li b{color:var(--gold-soft);white-space:nowrap;font-family:"Noto Serif SC",serif}
+  .leader li b{color:var(--gold-soft);white-space:nowrap;font-family:var(--serif)}
   .leader li span{color:#dde4c8;font-size:.97rem}
 
   /* ---------- rules ---------- */
@@ -171,15 +194,18 @@
     display:grid;place-items:center;border-radius:50%;
     background:var(--red);color:#fff7e8;font-family:"Ma Shan Zheng",serif;font-size:1.25rem;
   }
-  .rules h3{margin:0 0 .3rem;font-family:"Noto Serif SC",serif;font-size:1.18rem}
+  html[lang="en"] .rules li::before,html[lang="de"] .rules li::before,html[lang="fr"] .rules li::before,html[lang="es"] .rules li::before,html[lang="pt"] .rules li::before,html[lang="ru"] .rules li::before,html[lang="ko"] .rules li::before{
+    content:counter(rule);font-family:var(--serif);font-weight:900;font-size:1.15rem;
+  }
+  .rules h3{margin:0 0 .3rem;font-family:var(--serif);font-size:1.18rem}
   .rules p{margin:0;color:var(--muted);font-size:.97rem}
 
   /* ---------- interactive hall ---------- */
   .hall{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.6rem;min-width:0}
-  .panel h3{margin:0 0 .35rem;font-family:"Noto Serif SC",serif;font-size:1.4rem}
+  .panel h3{margin:0 0 .35rem;font-family:var(--serif);font-size:1.4rem}
   .panel .hint{color:var(--muted);font-size:.94rem;margin:0 0 1.1rem}
-  .merit-num{font-family:"Noto Serif SC",serif;font-weight:900;font-size:3rem;line-height:1;color:var(--red)}
+  .merit-num{font-family:var(--serif);font-weight:900;font-size:3rem;line-height:1;color:var(--red)}
   .merit-num small{font-size:1rem;color:var(--muted);font-weight:600}
   .rank{font-weight:700;color:var(--teal);margin:.35rem 0 .8rem}
   .bar{height:14px;border-radius:999px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}
@@ -209,13 +235,13 @@
     border:2px dashed var(--gold);border-radius:16px;padding:1.2rem 1.25rem;min-height:150px;
     display:flex;flex-direction:column;justify-content:center;background:var(--bg);
   }
-  .fortune .grade{font-family:"Ma Shan Zheng","Noto Serif SC",serif;color:var(--red);font-size:1.7rem;line-height:1.3}
-  .fortune p{margin:.35rem 0 0;font-family:"Noto Serif SC",serif;font-size:1.08rem}
-  .fortune .plain{color:var(--muted);font-family:"Noto Sans SC",sans-serif;font-size:.94rem}
+  .fortune .grade{font-family:var(--calli);font-weight:var(--calli-w);color:var(--red);font-size:1.7rem;line-height:1.3}
+  .fortune p{margin:.35rem 0 0;font-family:var(--serif);font-size:1.08rem}
+  .fortune .plain{color:var(--muted);font-family:var(--sans);font-size:.94rem}
   .draw-btn{margin-top:1rem;width:100%;justify-content:center;border:0}
 
   /* ---------- daily practice + meow translator ---------- */
-  .task-progress{font-weight:900;font-family:"Noto Serif SC",serif;color:var(--teal);margin:0 0 .8rem;font-size:1.08rem}
+  .task-progress{font-weight:900;font-family:var(--serif);color:var(--teal);margin:0 0 .8rem;font-size:1.08rem}
   .task-list{display:grid;gap:.55rem}
   .task-btn{
     display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;
@@ -237,7 +263,7 @@
   .meow-input:focus{outline:2px solid var(--gold);outline-offset:1px}
   .meow-out{
     margin-top:1rem;border:2px dashed var(--gold);border-radius:16px;background:var(--bg);
-    padding:1rem 1.15rem;min-height:86px;font-family:"Noto Serif SC",serif;font-size:1.12rem;
+    padding:1rem 1.15rem;min-height:86px;font-family:var(--serif);font-size:1.12rem;
     word-break:break-word;line-height:1.7;
   }
   .meow-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
@@ -262,10 +288,10 @@
     content:"猫";position:absolute;right:-.15em;bottom:-.32em;
     font-family:"Ma Shan Zheng",serif;font-size:9rem;color:var(--red);opacity:.09;line-height:1;pointer-events:none;
   }
-  .cert h3{margin:0;text-align:center;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:2rem;color:var(--teal-deep);letter-spacing:.14em}
-  html[lang="en"] .cert h3,html[lang="de"] .cert h3,html[lang="es"] .cert h3{font-size:1.55rem;letter-spacing:.02em;font-weight:900}
+  .cert h3{margin:0;text-align:center;font-family:var(--calli);font-weight:var(--calli-w);font-size:2rem;color:var(--teal-deep);letter-spacing:.14em}
+  html[lang="en"] .cert h3,html[lang="de"] .cert h3,html[lang="fr"] .cert h3,html[lang="es"] .cert h3,html[lang="pt"] .cert h3,html[lang="ru"] .cert h3,html[lang="ko"] .cert h3{font-size:1.5rem;letter-spacing:.02em;font-weight:900;line-height:1.35}
   .cert .cert-sub{text-align:center;color:var(--muted);letter-spacing:.3em;font-size:.82rem;margin:.2rem 0 1.1rem}
-  .cert p{font-family:"Noto Serif SC",serif;margin:.55rem 0;position:relative;z-index:1}
+  .cert p{font-family:var(--serif);margin:.55rem 0;position:relative;z-index:1}
   .cert .name{color:var(--red);font-weight:900;font-size:1.15em}
   .cert .sign{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:1.4rem;color:var(--muted);font-size:.92rem;position:relative;z-index:1}
   .cert .mini-seal{
@@ -277,7 +303,7 @@
 
   /* ---------- next-life simulator ---------- */
   .choice-group{margin-bottom:1.15rem}
-  .choice-group .g-label{font-weight:900;font-family:"Noto Serif SC",serif;margin:0 0 .5rem}
+  .choice-group .g-label{font-weight:900;font-family:var(--serif);margin:0 0 .5rem}
   .choices{display:flex;flex-wrap:wrap;gap:.5rem}
   .choice{
     border:2px solid var(--line);background:var(--bg);color:var(--ink);
@@ -291,13 +317,13 @@
     border:2px dashed var(--gold);border-radius:16px;background:var(--bg);
     padding:1.25rem 1.3rem;min-height:240px;
   }
-  .sim-result .sim-title{font-family:"Ma Shan Zheng","Noto Serif SC",serif;color:var(--red);font-size:1.9rem;line-height:1.35;margin:0}
+  .sim-result .sim-title{font-family:var(--calli);font-weight:var(--calli-w);color:var(--red);font-size:1.9rem;line-height:1.35;margin:0}
   .sim-result dl{margin:.9rem 0;display:grid;gap:.45rem}
   .sim-result dt{font-weight:700;color:var(--muted);font-size:.84rem;letter-spacing:.12em}
-  .sim-result dd{margin:0;font-family:"Noto Serif SC",serif;font-size:1.06rem}
+  .sim-result dd{margin:0;font-family:var(--serif);font-size:1.06rem}
   .sim-result ul{margin:.6rem 0 0;padding-left:1.2rem;color:var(--muted)}
   .sim-result li{margin:.25rem 0}
-  .sim-result .sim-empty{color:var(--muted);font-family:"Noto Serif SC",serif;font-size:1.08rem;margin:0}
+  .sim-result .sim-empty{color:var(--muted);font-family:var(--serif);font-size:1.08rem;margin:0}
 
   /* ---------- history ---------- */
   .timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:3px solid var(--line);display:grid;gap:1.5rem}
@@ -306,31 +332,34 @@
     content:"";position:absolute;left:calc(-1.4rem - 9px);top:.45rem;width:15px;height:15px;
     border-radius:50%;background:var(--gold-soft);border:3px solid var(--red);
   }
-  .timeline .when{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--red)}
-  .timeline h3{margin:.1rem 0 .25rem;font-family:"Noto Serif SC",serif;font-size:1.18rem}
+  .timeline .when{font-family:var(--serif);font-weight:900;color:var(--red)}
+  .timeline h3{margin:.1rem 0 .25rem;font-family:var(--serif);font-size:1.18rem}
   .timeline p{margin:0;color:var(--muted);max-width:44em}
 
   /* ---------- compare ---------- */
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   .compare .col{border-radius:20px;padding:1.5rem;border:1px solid var(--line);background:var(--card);min-width:0}
   .compare .col.us{border:2px solid var(--gold);background:var(--bg2)}
-  .compare h3{margin:0 0 1rem;font-family:"Noto Serif SC",serif;font-size:1.3rem}
+  .compare h3{margin:0 0 1rem;font-family:var(--serif);font-size:1.3rem}
   .compare dl{margin:0;display:grid;gap:.85rem}
   .compare dt{font-weight:700;color:var(--muted);font-size:.86rem;letter-spacing:.12em}
-  .compare dd{margin:.1rem 0 0;font-family:"Noto Serif SC",serif;font-size:1.05rem}
+  .compare dd{margin:.1rem 0 0;font-family:var(--serif);font-size:1.05rem}
 
   /* ---------- faq ---------- */
   details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.4rem 1.3rem;margin-bottom:.7rem}
   summary{
-    cursor:pointer;font-family:"Noto Serif SC",serif;font-weight:700;font-size:1.08rem;
+    cursor:pointer;font-family:var(--serif);font-weight:700;font-size:1.08rem;
     padding:.75rem 0;min-height:44px;display:flex;align-items:center;list-style:none;gap:.6rem;
   }
   summary::-webkit-details-marker{display:none}
   summary::before{content:"问";color:#fff7e8;background:var(--teal);border-radius:6px;padding:.05rem .42rem;font-size:.9rem;flex:none}
   html[lang="zh-TW"] summary::before{content:"問"}
   html[lang="ja"] summary::before{content:"問"}
-  html[lang="en"] summary::before{content:"Q"}
+  html[lang="en"] summary::before,html[lang="fr"] summary::before{content:"Q"}
   html[lang="de"] summary::before,html[lang="es"] summary::before{content:"?"}
+  html[lang="pt"] summary::before{content:"P"}
+  html[lang="ru"] summary::before{content:"В"}
+  html[lang="ko"] summary::before{content:"문"}
   details p{margin:0 0 1rem;color:var(--muted);padding-left:2.3rem}
 
   footer{
@@ -339,7 +368,7 @@
   }
   @media (prefers-color-scheme: dark){ footer{background:#07120f} }
   footer .calli{font-size:2.4rem;color:#fff6d8;line-height:1.4}
-  html[lang="en"] footer .calli,html[lang="de"] footer .calli,html[lang="es"] footer .calli{font-family:"Noto Serif SC",Georgia,serif;font-weight:900;font-size:1.9rem}
+  html[lang="en"] footer .calli,html[lang="de"] footer .calli,html[lang="fr"] footer .calli,html[lang="es"] footer .calli,html[lang="pt"] footer .calli,html[lang="ru"] footer .calli,html[lang="ko"] footer .calli,html[lang="ja"] footer .calli{font-weight:900;font-size:1.9rem;line-height:1.45}
   footer p{margin:.4rem auto;max-width:38em;font-size:.95rem}
   footer .tiny{opacity:.65;font-size:.84rem;margin-top:1.2rem}
 
@@ -360,7 +389,7 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .float-plus{
     position:fixed;z-index:35;pointer-events:none;font-weight:900;color:var(--red);
-    font-family:"Noto Serif SC",serif;font-size:1.15rem;text-shadow:0 1px 0 var(--bg);
+    font-family:var(--serif);font-size:1.15rem;text-shadow:0 1px 0 var(--bg);
     animation:rise 1s ease-out forwards;
   }
   @keyframes rise{0%{opacity:0;transform:translate(-50%,0)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-64px)}}
@@ -387,11 +416,12 @@
   .slider-row{margin-top:1rem}
   .slider-row label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.3rem}
   .slider-row input[type="range"]{width:100%;min-height:36px;accent-color:var(--red)}
-  .eat-score{font-family:"Noto Serif SC",serif;font-weight:900;font-size:3rem;line-height:1;color:var(--red)}
+  .eat-score{font-family:var(--serif);font-weight:900;font-size:3rem;line-height:1;color:var(--red)}
   .eat-score small{font-size:1rem;color:var(--muted);font-weight:600}
-  .score-row{display:grid;grid-template-columns:6.5em 1fr 2.6em;align-items:center;gap:.7rem;margin:.55rem 0;font-size:.94rem}
+  .score-row{display:grid;grid-template-columns:minmax(5.5em,8.5em) minmax(0,1fr) 2.6em;align-items:center;gap:.7rem;margin:.55rem 0;font-size:.94rem}
+  .score-row span:first-child{overflow-wrap:break-word;line-height:1.35}
   .score-row .bar{height:11px}
-  .score-row b{text-align:right;font-family:"Noto Serif SC",serif}
+  .score-row b{text-align:right;font-family:var(--serif)}
   .eat-delta{font-weight:900;font-size:1.15rem;margin:.9rem 0 0}
   .eat-delta.plus{color:var(--teal)}
   .eat-delta.minus{color:var(--red)}
@@ -400,11 +430,12 @@
   .eat-history b{color:var(--ink)}
 
   @media (max-width:820px){
-    .strip{justify-content:center;text-align:center}
+    .strip{position:static;justify-content:center;text-align:center;padding:.45rem .6rem;font-size:.84rem;gap:.4rem .8rem}
+    .lang-btn{min-height:32px;padding:.18rem .6rem;font-size:.82rem}
     .hero{grid-template-columns:1fr;padding-top:1.8rem;gap:1.8rem}
     .altar{order:-1;width:min(340px,88vw)}
     h1{font-size:clamp(4.2rem,20vw,6rem)}
-    html[lang="en"] h1,html[lang="de"] h1,html[lang="es"] h1{font-size:clamp(2.5rem,11vw,3.6rem)}
+    html[lang="en"] h1,html[lang="de"] h1,html[lang="fr"] h1,html[lang="es"] h1,html[lang="pt"] h1,html[lang="ru"] h1,html[lang="ko"] h1{font-size:clamp(2.4rem,10.5vw,3.6rem)}
     .promise-grid,.hall,.oath-wrap,.compare,.rules{grid-template-columns:1fr}
     .leader{grid-template-columns:1fr}
     section{padding:1.9rem 1.1rem}
@@ -415,13 +446,17 @@
 
 <div class="strip">
   <span data-i18n="strip">本教不收十一税 · 不下地狱 · <b>退出惩罚：下辈子还当人</b></span>
-  <nav class="lang-bar" aria-label="语言 / Language">
+  <nav class="lang-bar" id="langNav" aria-label="语言 / Language">
     <button class="lang-btn active" type="button" data-lang="zh-CN" aria-pressed="true">简体</button>
     <button class="lang-btn" type="button" data-lang="zh-TW" aria-pressed="false">繁體</button>
     <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
     <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false">日本語</button>
     <button class="lang-btn" type="button" data-lang="de" aria-pressed="false">Deutsch</button>
     <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">Español</button>
+    <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">Français</button>
+    <button class="lang-btn" type="button" data-lang="pt" aria-pressed="false">Português</button>
+    <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false">Русский</button>
   </nav>
 </div>
 
@@ -452,7 +487,7 @@
 </header>
 
 <section aria-labelledby="promise-h">
-  <div class="sec-head"><span class="no">壹</span><h2 id="promise-h" data-i18n="promiseH">本教的三个承诺</h2><p data-i18n="promiseSub">不画饼，饼是猫粮味的</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">壹</span><h2 id="promise-h" data-i18n="promiseH">本教的三个承诺</h2><p data-i18n="promiseSub">不画饼，饼是猫粮味的</p></div>
   <div class="promise-grid">
     <div class="promise">
       <div class="paw" aria-hidden="true">😴</div>
@@ -472,7 +507,7 @@
 <section aria-labelledby="leader-h">
   <div class="leader">
     <div>
-      <div class="sec-head"><span class="no">贰</span><h2 id="leader-h" data-i18n="leaderH">教主 kitty</h2></div>
+      <div class="sec-head"><span class="no" aria-hidden="true">贰</span><h2 id="leader-h" data-i18n="leaderH">教主 kitty</h2></div>
       <div data-i18n="leaderBody">
         <p>白银色毛发，一双大大的黄绿眼睛，嘴边一块与众不同的花纹。她不住神庙，住在院子里；不接受朝拜，只在饭点出现——这正是真神的样子：你找她的时候她在睡觉，她找你的时候你必须在。</p>
         <p>她从不布道。她用一整天的睡眠告诉你：当猫有多爽。</p>
@@ -490,7 +525,7 @@
 </section>
 
 <section aria-labelledby="rules-h">
-  <div class="sec-head"><span class="no">叁</span><h2 id="rules-h" data-i18n="rulesH">真猫教五戒</h2><p data-i18n="rulesSub">戒律不多，因为猫不喜欢规矩</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">叁</span><h2 id="rules-h" data-i18n="rulesH">真猫教五戒</h2><p data-i18n="rulesSub">戒律不多，因为猫不喜欢规矩</p></div>
   <ol class="rules">
     <li data-i18n="rule1"><h3>不关笼子</h3><p>猫是自由的。给她院子、阳台或一整间屋，唯独不给她一座牢。信徒这辈子给的自由，下辈子都会还回来。</p></li>
     <li data-i18n="rule2"><h3>饭点必到</h3><p>猫可以迟到，铲屎官不可以。粮碗常满，水常清，鸡肉肠常备——这是每日的功课，比念经实在。</p></li>
@@ -501,7 +536,7 @@
 </section>
 
 <section id="hall" aria-labelledby="hall-h">
-  <div class="sec-head"><span class="no">肆</span><h2 id="hall-h" data-i18n="hallH">功德堂</h2><p data-i18n="hallSub">先练练手，正式功德从喂自家猫算起</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">肆</span><h2 id="hall-h" data-i18n="hallH">功德堂</h2><p data-i18n="hallSub">先练练手，正式功德从喂自家猫算起</p></div>
   <div class="hall">
     <div class="panel">
       <h3 data-i18n="meritH">供奉教主，积攒功德</h3>
@@ -542,7 +577,7 @@
 </section>
 
 <section id="eating" aria-labelledby="eating-h">
-  <div class="sec-head"><span class="no">伍</span><h2 id="eating-h" data-i18n="eatH">猫咪吃饭功德分析</h2><p data-i18n="eatSub">拍下主子干饭的样子，功德当场结算</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">伍</span><h2 id="eating-h" data-i18n="eatH">猫咪吃饭功德分析</h2><p data-i18n="eatSub">拍下主子干饭的样子，功德当场结算</p></div>
   <div class="hall">
     <div class="panel">
       <h3 data-i18n="eatPanelH">上传干饭现场</h3>
@@ -594,7 +629,7 @@
 </section>
 
 <section id="practice" aria-labelledby="practice-h">
-  <div class="sec-head"><span class="no">陆</span><h2 id="practice-h" data-i18n="practiceH">每日修行</h2><p data-i18n="practiceSub">做完一项点一项，功德当场到账</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">陆</span><h2 id="practice-h" data-i18n="practiceH">每日修行</h2><p data-i18n="practiceSub">做完一项点一项，功德当场到账</p></div>
   <div class="hall">
     <div class="panel">
       <h3 data-i18n="tasksH">今日功课</h3>
@@ -622,7 +657,7 @@
 </section>
 
 <section id="join" aria-labelledby="join-h">
-  <div class="sec-head"><span class="no">柒</span><h2 id="join-h" data-i18n="joinH">入教仪式</h2><p data-i18n="joinSub">无需审核，教主睡着也能办</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">柒</span><h2 id="join-h" data-i18n="joinH">入教仪式</h2><p data-i18n="joinSub">无需审核，教主睡着也能办</p></div>
   <div class="oath-wrap">
     <form class="oath-form" id="oathForm">
       <label for="believerName" data-i18n="nameLabel">你的名字（或江湖诨号）</label>
@@ -634,13 +669,13 @@
     <div>
       <div class="cert" id="cert">
         <h3 data-i18n="certTitle">真猫教教籍</h3>
-        <p class="cert-sub">CERTIFICATE OF CAT</p>
+        <p class="cert-sub" data-i18n="certSub">CERTIFICATE OF CAT</p>
         <p><span data-i18n="certP1a">兹证明</span> <span class="name" id="certName">＿＿＿＿</span> <span data-i18n="certP1b">自愿加入真猫教，誓愿养猫一辈子：饭点必到，不关笼子，不强迫亲近，对流浪猫留一碗饭。</span></p>
         <p data-i18n="certP2">待功德圆满，下辈子投胎为猫：睡整天，吃鸡肉肠，院子随便跑，不交养老金，不被世界欺骗。</p>
         <p data-i18n="certP3">若中途退出，不下地狱，不遭天谴——只是下辈子还当人，自己看着办。</p>
         <div class="sign">
           <span id="certDate">入教日期：待宣誓</span>
-          <span class="mini-seal">教主<br>亲爪</span>
+          <span class="mini-seal" aria-hidden="true">教主<br>亲爪</span>
         </div>
       </div>
       <div class="copy-row">
@@ -653,7 +688,7 @@
 </section>
 
 <section id="nextlife" aria-labelledby="nextlife-h">
-  <div class="sec-head"><span class="no">捌</span><h2 id="nextlife-h" data-i18n="nextH">下辈子猫生模拟器</h2><p data-i18n="nextSub">提前预览你的投胎待遇，功德越高待遇越好</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">捌</span><h2 id="nextlife-h" data-i18n="nextH">下辈子猫生模拟器</h2><p data-i18n="nextSub">提前预览你的投胎待遇，功德越高待遇越好</p></div>
   <div class="hall">
     <div class="panel">
       <h3 data-i18n="simH">选你的猫生偏好</h3>
@@ -695,7 +730,7 @@
 </section>
 
 <section aria-labelledby="history-h">
-  <div class="sec-head"><span class="no">玖</span><h2 id="history-h" data-i18n="historyH">教史</h2><p data-i18n="historySub">源远流长，今夜成教</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">玖</span><h2 id="history-h" data-i18n="historyH">教史</h2><p data-i18n="historySub">源远流长，今夜成教</p></div>
   <ol class="timeline">
     <li data-i18n="hist1"><span class="when">约公元前 3000 年 · 古埃及</span><h3>巴斯特女神，猫的第一次封神</h3><p>埃及人把猫供为女神巴斯特的化身，养猫就是敬神，猫去世全家剃眉毛哀悼，猫木乃伊献进神庙。朝圣节时几十万人涌向神庙——人类早就知道谁是主子，只是教义还没说透。</p></li>
     <li data-i18n="hist2"><span class="when">此后数千年 · 全世界</span><h3>散修时代</h3><p>没有教名，没有教籍，亿万铲屎官默默供奉自家主子：买粮、铲屎、让出半张床。他们不知道自己在修行，只知道猫一叫就得起床。</p></li>
@@ -705,7 +740,7 @@
 </section>
 
 <section aria-labelledby="compare-h">
-  <div class="sec-head"><span class="no">拾</span><h2 id="compare-h" data-i18n="compareH">为什么选真猫教</h2><p data-i18n="compareSub">货比三家，猫胜</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">拾</span><h2 id="compare-h" data-i18n="compareH">为什么选真猫教</h2><p data-i18n="compareSub">货比三家，猫胜</p></div>
   <div class="compare">
     <div class="col" data-i18n="compareOther">
       <h3>某些教</h3>
@@ -731,7 +766,7 @@
 </section>
 
 <section aria-labelledby="faq-h">
-  <div class="sec-head"><span class="no">拾壹</span><h2 id="faq-h" data-i18n="faqH">信徒答疑</h2><p data-i18n="faqSub">教主不答，教义代答</p></div>
+  <div class="sec-head"><span class="no" aria-hidden="true">拾壹</span><h2 id="faq-h" data-i18n="faqH">信徒答疑</h2><p data-i18n="faqSub">教主不答，教义代答</p></div>
   <details data-i18n="faq1"><summary>我现在没猫，能入教吗？</summary><p>能。先领养一只，或者先从喂流浪猫开始攒功德。教义只说「养猫一辈子」，没说从哪天开始算——从今天开始，正好。</p></details>
   <details data-i18n="faq2"><summary>我是狗派，会被排斥吗？</summary><p>不会。狗派信徒下辈子大概率当狗，忠诚热情，也不错。只是本教不保证鸡肉肠的供应，狗那边自己谈。</p></details>
   <details data-i18n="faq3"><summary>猫不亲我，是不是我功德不够？</summary><p>不是。猫不亲人是天性，不是惩罚。她愿意在你家院子里睡觉、饭点准时出现，就已经是最高级别的认可了。继续喂，功德照记。</p></details>
@@ -758,6 +793,7 @@ var ZH = {
   _title:`真猫教 · 养猫一辈子，下辈子当猫`,
   _desc:`真猫教：只要养猫养一辈子，下辈子就可以当一只猫。教主 kitty，入教仪式是喂一根鸡肉肠。`,
   _pawAria:`摸摸教主，功德加一`,
+  _langNavLabel:`选择语言`, _meritBarLabel:`功德进度`,
   _rankLabel:`当前果位：`,
   _ranks:[`普通人类`,`见习信徒`,`铲屎官`,`资深猫奴`,`半猫（开始怕水、爱晒太阳）`,`真猫（下辈子稳了）`],
   _meritGain:`功德 +{n}。`,
@@ -871,7 +907,7 @@ var EN = {
   leaderH:`Leader kitty`,
   leaderBody:`<p>Silver-white fur, big yellow-green eyes, and a distinctive patch beside her mouth. She lives not in a temple but in the yard. She accepts no worship and appears only at mealtimes — exactly how a true god behaves: when you look for her she is asleep; when she looks for you, you had better be there.</p><p>She never preaches. She shows you, with a whole day of sleep, how good being a cat is.</p>`,
   leaderQuote:`“Meow.”<br><span style="font-size:.55em;opacity:.75">— the leader's complete teaching; interpret it yourself</span>`,
-  leaderList:`<li><b>Loves</b><span>Chicken sausage. The official joining offering</span></li><li><b>Dislikes</b><span>Cat treat sticks and eggs. No punishment, she just walks away</span></li><li><b>Habits</b><span>Sleeps all day, appears at meals, eats a lot, stays slim</span></li><li><b>Holy land</b><span>The yard and furniture shop; a nest in winter, shade in summer</span></li><li><b>Miracle</b><span>Once ate two goldfish. Doctrine says: that was liberation</span></li>`,
+  leaderList:`<li><b>Loves</b><span>Chicken sausage. The official joining offering</span></li><li><b>Dislikes</b><span>Lickable cat treats and eggs. No punishment, she just walks away</span></li><li><b>Habits</b><span>Sleeps all day, appears at meals, eats a lot, stays slim</span></li><li><b>Holy land</b><span>The yard and furniture shop; a nest in winter, shade in summer</span></li><li><b>Miracle</b><span>Once ate two goldfish. Doctrine says: that was liberation</span></li>`,
   rulesH:`The Five Precepts`, rulesSub:`Few rules, because cats dislike rules`,
   rule1:`<h3>No cages</h3><p>A cat is free. Give her a yard, a balcony, a whole room — never a prison. The freedom you give this life returns to you next life.</p>`,
   rule2:`<h3>Never miss mealtime</h3><p>The cat may be late; the human may not. Bowl full, water clean, chicken sausage ready — the daily practice, more real than chanting.</p>`,
@@ -884,7 +920,7 @@ var EN = {
   barLabels:`<span>Human</span><span>Servant</span><span>Cat slave</span><span>Half-cat</span><span>True cat</span>`,
   feedSausage:`🍗 Chicken sausage`, feedFood:`🥣 Refill bowl`, feedPet:`✋ Pat her head`, feedStray:`🌙 Feed a stray at night`,
   badgesLabel:`Achievement badges`,
-  badgeFirst:`🐾 First heard the cat`, badgeSausage:`🍗 Sausage offerer`, badgeStray:`🌙 Night feeder of strays`,
+  badgeFirst:`🐾 First heard the cat's name`, badgeSausage:`🍗 Sausage offerer`, badgeStray:`🌙 Night feeder of strays`,
   badgeFortune:`🎋 Asked the cat`, badgeEat:`📸 Eating analyst`, badgeClean:`✨ Clean-plate envoy`,
   badgeOath:`📜 Sworn believer`, badgeFull:`😴 Merit complete`,
   fortuneH:`Cat fortune · today`, fortuneHint:`Sincere or not, it works. The cat does not care.`,
@@ -917,7 +953,7 @@ var EN = {
   dharmaBtn:`🎲 No idea? Roll a dharma name`,
   oathBtn:`Swear &amp; receive membership`,
   oathHint:`Ritual: enter name → swear → go home and feed the cat. Step three matters most.`,
-  certTitle:`True Cat Church Membership`,
+  certTitle:`True Cat Church Membership`, certSub:`CERTIFICATE OF CAT`,
   certP1a:`This certifies that`, certP1b:`voluntarily joins the True Cat Church and vows to care for a cat for a whole life: never miss mealtime, no cages, no forced affection, and a bowl left for strays.`,
   certP2:`When merit is complete, they shall be reborn as a cat: sleep all day, eat chicken sausage, roam the yard, pay no pension, and never be fooled by the world.`,
   certP3:`If they leave midway: no hell, no divine punishment — just human again next life. Their choice.`,
@@ -953,6 +989,7 @@ var EN = {
   _title:`True Cat Church · Care for a cat a whole life, be a cat next life`,
   _desc:`True Cat Church: care for a cat your whole life and next life you get to be a cat. Leader kitty; joining ritual: one chicken sausage.`,
   _pawAria:`Pat the leader, merit +1`,
+  _langNavLabel:`Choose language`, _meritBarLabel:`Merit progress`,
   _rankLabel:`Current rank: `,
   _ranks:[`Ordinary human`,`Novice believer`,`Cat servant`,`Senior cat slave`,`Half-cat (fears water, loves sun)`,`True cat (next life secured)`],
   _meritGain:`Merit +{n}. `, _meritLoss:`Merit {n}. `,
@@ -976,11 +1013,11 @@ var EN = {
     [`Great fortune`,`Sleep until you wake naturally; someone calls you for meals.`,`Today: lie flat. Avoid: arguing with the world.`],
     [`Good fortune`,`Chicken sausage will come, and the wishlist will rise.`,`Good things are in the bowl and on the road. Slowly.`],
     [`Good fortune`,`Every cat you fed remembers you.`,`Kindness echoes; a cat's echo is just slow.`],
-    [`Fair-good`,`Sunbathe; half your troubles evaporate.`,`The other half vanish after a nap. Learn from the leader.`],
+    [`Fairly good`,`Sunbathe; half your troubles evaporate.`,`The other half vanish after a nap. Learn from the leader.`],
     [`Fair`,`If the world fools you, curse once, then eat.`,`After cursing, feed the cat. Merit must not break.`],
     [`Fair`,`The poorer you are, the steadier: draw free lottery tickets daily.`,`Luck is zero if you never act.`],
     [`Great fortune`,`Your next-life cushion is reserved, by the window.`,`Just care for the cat well this life; leave the rest to rebirth.`],
-    [`Fair-good`,`The cat is sleeping, so the home is at peace.`,`Peace is the blessing. Do not stir things up.`],
+    [`Fairly good`,`The cat is sleeping, so the home is at peace.`,`Peace is the blessing. Do not stir things up.`],
     [`Good fortune`,`Do as you like; the yard holds up the sky.`,`Freedom is not a slogan, it is daily life.`],
     [`Fair`,`Today avoid cages; open a can instead.`,`Be kind to the cat, and to yourself.`]
   ],
@@ -1072,11 +1109,11 @@ var JA = {
   feedSausage:`🍗 鶏肉ソーセージ`, feedFood:`🥣 餌を補充`, feedPet:`✋ 頭を撫でる`, feedStray:`🌙 夜に野良猫へ餌やり`,
   badgesLabel:`実績バッジ`,
   badgeFirst:`🐾 初めて猫の名を聞く`, badgeSausage:`🍗 ソーセージ供養者`, badgeStray:`🌙 夜の放浪者への餌やり`,
-  badgeFortune:`🎋 猫に籤を引く`, badgeEat:`📸 食事分析士`, badgeClean:`✨ 完食の使者`,
+  badgeFortune:`🎋 猫におみくじを引く`, badgeEat:`📸 食事分析士`, badgeClean:`✨ 完食の使者`,
   badgeOath:`📜 誓いの信者`, badgeFull:`😴 功徳円満`,
-  fortuneH:`猫籤 · 今日の運勢`, fortuneHint:`誠実でも不誠実でも効く。猫は気にしない。`,
-  fortuneInitial:`<div class="grade">籤筒はこちら</div><p>悩みを念じて、一本引いてみよう。</p><p class="plain">解釈の原則：眠れるなら眠り、食べられるなら食べる。</p>`,
-  drawBtn:`🐾 籤を引く`,
+  fortuneH:`猫おみくじ · 今日の運勢`, fortuneHint:`誠実でも不誠実でも効く。猫は気にしない。`,
+  fortuneInitial:`<div class="grade">おみくじ筒はこちら</div><p>悩みを念じて、一本引いてみよう。</p><p class="plain">解釈の原則：眠れるなら眠り、食べられるなら食べる。</p>`,
+  drawBtn:`🐾 おみくじを引く`,
   eatH:`猫の食事功徳分析`, eatSub:`主の食事を撮れば、功徳はその場で決済`,
   eatPanelH:`食事シーンをアップロード`,
   eatHint:`遊びのプロトタイプ：選んだ状態と写真情報からの推定で、実際の画像認識はしません。写真はこのページでのみ表示され、アップロードされません。`,
@@ -1104,7 +1141,7 @@ var JA = {
   dharmaBtn:`🎲 思いつかない？法名を引く`,
   oathBtn:`誓って教籍を受け取る`,
   oathHint:`儀式：名前入力 → 誓い → 家に帰って猫に餌やり。三番目が最も重要。`,
-  certTitle:`真猫教教籍`,
+  certTitle:`真猫教教籍`, certSub:`猫の証明書`,
   certP1a:`ここに証明する：`, certP1b:`は自ら真猫教に入り、猫を一生飼うことを誓う。食事に遅れず、檻に入れず、無理に触らず、野良猫に一皿残す。`,
   certP2:`功徳円満の暁には、来世猫に生まれ変わる。一日中眠り、鶏肉ソーセージを食べ、庭を走り、年金を払わず、世界に騙されない。`,
   certP3:`途中で去っても地獄はない——来世も人間になるだけ。自己責任。`,
@@ -1140,6 +1177,7 @@ var JA = {
   _title:`真猫教 · 猫を一生飼えば、来世は猫`,
   _desc:`真猫教：猫を一生飼えば、来世は猫になれる。教主 kitty、入信儀式は鶏肉ソーセージ一本。`,
   _pawAria:`教主を撫でる、功徳+1`,
+  _langNavLabel:`言語を選択`, _meritBarLabel:`功徳の進捗`,
   _rankLabel:`現在の果位：`,
   _ranks:[`普通の人間`,`見習い信者`,`下僕`,`ベテラン猫奴隷`,`半猫（水を怖がり、日なたが好き）`,`真猫（来世確定）`],
   _meritGain:`功徳 +{n}。`, _meritLoss:`功徳 {n}。`,
@@ -1230,7 +1268,7 @@ var JA = {
 /* ================= Deutsch ================= */
 var DE = {
   strip:`Kein Zehnter · Keine Hölle · <b>Strafe fürs Austreten: nächstes Leben wieder Mensch</b>`,
-  heroKicker:`Eines späten Nachts gegründet · Heiliges Land: der Hof`,
+  heroKicker:`In einer späten Nacht gegründet · Heiliges Land: der Hof`,
   heroTitle:`Kirche der <span class="cat">Wahren Katze</span>`,
   doctrine:`Nur eine Lehre:<br>Versorge eine Katze dein ganzes Leben, <em>und im nächsten Leben darfst du eine Katze sein.</em>`,
   heroSub:`Der Himmel ist kein Aufstieg nach dem Tod. Er ist: im nächsten Leben den ganzen Tag schlafen, gefüttert werden, wenn du hungrig bist, im Hof umherstreifen, keine Rente zahlen und nie von der Welt betrogen werden. Das Aufnahmeritual ist eine Hühnerwurst. Der Zehnte ist Katzenfutter — für deine eigene Katze.`,
@@ -1258,7 +1296,7 @@ var DE = {
   barLabels:`<span>Mensch</span><span>Diener</span><span>Katzensklave</span><span>Halbkatze</span><span>Wahre Katze</span>`,
   feedSausage:`🍗 Hühnerwurst`, feedFood:`🥣 Napf auffüllen`, feedPet:`✋ Kopf streicheln`, feedStray:`🌙 Nachts Streuner füttern`,
   badgesLabel:`Erfolgsabzeichen`,
-  badgeFirst:`🐾 Zuerst die Katze gehört`, badgeSausage:`🍗 Wurst-Opferer`, badgeStray:`🌙 Nachtfütterer der Streuner`,
+  badgeFirst:`🐾 Katzenname erstmals gehört`, badgeSausage:`🍗 Wurst gespendet`, badgeStray:`🌙 Nachtfütterer der Streuner`,
   badgeFortune:`🎋 Die Katze gefragt`, badgeEat:`📸 Fress-Analyst`, badgeClean:`✨ Leer-Teller-Bote`,
   badgeOath:`📜 Vereidigter Gläubiger`, badgeFull:`😴 Verdienst vollständig`,
   fortuneH:`Katzenorakel · heute`, fortuneHint:`Aufrichtig oder nicht, es wirkt. Der Katze ist es egal.`,
@@ -1291,10 +1329,10 @@ var DE = {
   dharmaBtn:`🎲 Keine Idee? Dharma-Namen würfeln`,
   oathBtn:`Schwören &amp; Mitgliedschaft erhalten`,
   oathHint:`Ritual: Name eingeben → schwören → nach Hause und die Katze füttern. Schritt drei zählt am meisten.`,
-  certTitle:`Mitgliedschaft Kirche der Wahren Katze`,
+  certTitle:`Mitgliedschaft Kirche der Wahren Katze`, certSub:`URKUNDE DER KATZE`,
   certP1a:`Hiermit wird bescheinigt, dass`, certP1b:`freiwillig der Kirche der Wahren Katze beitritt und schwört, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, keine erzwungene Zuneigung und eine Schale für Streuner.`,
-  certP2:`Ist der Verdienst vollständig, wird er/sie als Katze wiedergeboren: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
-  certP3:`Bei Austritt zwischendurch: keine Hölle, keine göttliche Strafe — nur nächstes Leben wieder Mensch. Seine/ihre Wahl.`,
+  certP2:`Ist der Verdienst vollständig, folgt die Wiedergeburt als Katze: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
+  certP3:`Bei Austritt zwischendurch: keine Hölle, keine göttliche Strafe — nur nächstes Leben wieder Mensch. Die eigene Wahl.`,
   copyBtn:`📋 Eid kopieren`, downloadBtn:`🖼️ Urkundenbild herunterladen`,
   copyNote:`Schick es einem Freund; wirb ihn fürs nächste Katzenleben`,
   nextH:`Nächstes-Leben-Katzensimulator`, nextSub:`Vorschau deiner Wiedergeburt — mehr Verdienst, bessere Behandlung`,
@@ -1327,6 +1365,7 @@ var DE = {
   _title:`Kirche der Wahren Katze · Versorge eine Katze ein ganzes Leben, sei im nächsten eine Katze`,
   _desc:`Kirche der Wahren Katze: Versorge eine Katze dein ganzes Leben, und im nächsten darfst du eine Katze sein. Anführerin kitty; Aufnahmeritual: eine Hühnerwurst.`,
   _pawAria:`Die Anführerin streicheln, Verdienst +1`,
+  _langNavLabel:`Sprache wählen`, _meritBarLabel:`Verdienst-Fortschritt`,
   _rankLabel:`Aktueller Rang: `,
   _ranks:[`Gewöhnlicher Mensch`,`Novizen-Gläubiger`,`Katzendiener`,`Senior-Katzensklave`,`Halbkatze (fürchtet Wasser, liebt Sonne)`,`Wahre Katze (nächstes Leben gesichert)`],
   _meritGain:`Verdienst +{n}. `, _meritLoss:`Verdienst {n}. `,
@@ -1350,13 +1389,13 @@ var DE = {
     [`Großes Glück`,`Schlaf, bis du natürlich aufwachst; jemand ruft dich zum Essen.`,`Heute: flach liegen. Meide: Streit mit der Welt.`],
     [`Gutes Glück`,`Hühnerwurst wird kommen, und die Wunschliste wird steigen.`,`Gute Dinge sind im Napf und auf dem Weg. Langsam.`],
     [`Gutes Glück`,`Jede Katze, die du gefüttert hast, erinnert sich an dich.`,`Freundlichkeit hallt nach; das Echo einer Katze ist nur langsam.`],
-    [`Fair-gut`,`Sonnenbaden; die Hälfte deiner Sorgen verdunstet.`,`Die andere Hälfte verschwindet nach einem Nickerchen. Lerne von der Anführerin.`],
-    [`Fair`,`Betrügt dich die Welt, fluche einmal, dann iss.`,`Nach dem Fluchen die Katze füttern. Verdienst darf nicht brechen.`],
-    [`Fair`,`Je ärmer, desto ruhiger: Ziehe täglich kostenlose Lotterielose.`,`Glück ist null, wenn du nie handelst.`],
+    [`Mittel-gut`,`Sonnenbaden; die Hälfte deiner Sorgen verdunstet.`,`Die andere Hälfte verschwindet nach einem Nickerchen. Lerne von der Anführerin.`],
+    [`Mittel`,`Betrügt dich die Welt, fluche einmal, dann iss.`,`Nach dem Fluchen die Katze füttern. Verdienst darf nicht brechen.`],
+    [`Mittel`,`Je ärmer, desto ruhiger: Ziehe täglich kostenlose Lotterielose.`,`Glück ist null, wenn du nie handelst.`],
     [`Großes Glück`,`Dein Kissen fürs nächste Leben ist reserviert, am Fenster.`,`Versorge die Katze in diesem Leben gut; überlass den Rest der Wiedergeburt.`],
-    [`Fair-gut`,`Die Katze schläft, also ist das Zuhause in Frieden.`,`Frieden ist der Segen. Rühre nichts auf.`],
+    [`Mittel-gut`,`Die Katze schläft, also ist das Zuhause in Frieden.`,`Frieden ist der Segen. Rühre nichts auf.`],
     [`Gutes Glück`,`Tu, was du willst; der Hof hält den Himmel.`,`Freiheit ist kein Slogan, sie ist Alltag.`],
-    [`Fair`,`Meide heute Käfige; öffne stattdessen eine Dose.`,`Sei freundlich zur Katze und zu dir selbst.`]
+    [`Mittel`,`Meide heute Käfige; öffne stattdessen eine Dose.`,`Sei freundlich zur Katze und zu dir selbst.`]
   ],
   _fortunePlain:`Deutung: `,
   _defaultName:`Erster Gläubiger`,
@@ -1397,8 +1436,8 @@ var DE = {
   _simNight:`Nachts streifen, bei Dämmerung heim zum Schlafen. Keine Rente, kein Betrug durch die Welt.`,
   _certCanvasTitle:`Mitgliedschaft Kirche der Wahren Katze`,
   _certCanvas1:`Hiermit wird bescheinigt, dass {name} freiwillig der Kirche der Wahren Katze beitritt und schwört, eine Katze ein ganzes Leben zu versorgen: nie die Mahlzeit verpassen, keine Käfige, keine erzwungene Zuneigung und eine Schale für Streuner.`,
-  _certCanvas2:`Ist der Verdienst vollständig, wird er/sie als Katze wiedergeboren: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
-  _certCanvas3:`Bei Austritt zwischendurch: keine Hölle — nur nächstes Leben wieder Mensch. Seine/ihre Wahl.`,
+  _certCanvas2:`Ist der Verdienst vollständig, folgt die Wiedergeburt als Katze: den ganzen Tag schlafen, Hühnerwurst fressen, im Hof streifen, keine Rente zahlen und nie von der Welt betrogen werden.`,
+  _certCanvas3:`Bei Austritt zwischendurch: keine Hölle — nur nächstes Leben wieder Mensch. Die eigene Wahl.`,
   _eatSteps:[`Napf und Katze identifizieren…`,`Kaurythmus und Appetit analysieren…`,`Leeren Teller bewerten…`,`Anführerin prüft; Verdienst abrechnen…`],
   _eatScoreLabel:`Fresspunktzahl`,
   _eatVerdicts:[`Opfergabe abgelehnt; die Katze geht weg`,`Ein paar widerwillige Bissen; Menü wechseln`,`Frisst gut; der Diener besteht`,`Frisst eifrig; die Anführerin nickt`,`Leer-Teller-Leistung; Verdienst steigt stark`,`Wurst-Level-Ekstase; der eigene Stil der Anführerin`],
@@ -1417,7 +1456,7 @@ var DE = {
 /* ================= Español ================= */
 var ES = {
   strip:`Sin diezmo · Sin infierno · <b>Castigo por salir: humano otra vez en la próxima vida</b>`,
-  heroKicker:`Fundada una noche tarde · Tierra santa: el patio`,
+  heroKicker:`Fundada en una noche de insomnio · Tierra santa: el patio`,
   heroTitle:`Iglesia del <span class="cat">Gato Verdadero</span>`,
   doctrine:`Una sola doctrina:<br>cuida a un gato toda tu vida, <em>y en la próxima vida podrás ser un gato.</em>`,
   heroSub:`El cielo no es subir después de morir. Es dormir todo el día en tu próxima vida, que te alimenten cuando tengas hambre, recorrer el patio, no pagar pensión y nunca ser engañado por el mundo. El ritual de ingreso es una salchicha de pollo. El diezmo es comida para gatos — para tu propio gato.`,
@@ -1445,7 +1484,7 @@ var ES = {
   barLabels:`<span>Humano</span><span>Sirviente</span><span>Esclavo del gato</span><span>Medio gato</span><span>Gato verdadero</span>`,
   feedSausage:`🍗 Salchicha de pollo`, feedFood:`🥣 Rellenar cuenco`, feedPet:`✋ Acariciar su cabeza`, feedStray:`🌙 Alimentar un callejero de noche`,
   badgesLabel:`Insignias de logro`,
-  badgeFirst:`🐾 Primera vez oyendo al gato`, badgeSausage:`🍗 Ofrendante de salchicha`, badgeStray:`🌙 Alimentador nocturno de callejeros`,
+  badgeFirst:`🐾 Primera vez oyendo al gato`, badgeSausage:`🍗 Donante de salchicha`, badgeStray:`🌙 Alimentador nocturno de callejeros`,
   badgeFortune:`🎋 Preguntó al gato`, badgeEat:`📸 Analista de comida`, badgeClean:`✨ Enviado del plato limpio`,
   badgeOath:`📜 Creyente juramentado`, badgeFull:`😴 Mérito completo`,
   fortuneH:`Fortuna gatuna · hoy`, fortuneHint:`Sincero o no, funciona. Al gato no le importa.`,
@@ -1458,7 +1497,7 @@ var ES = {
   uploadHint:`Funciona sin foto; con prueba, puntos extra`,
   eatRemove:`Cambiar foto`,
   eatStateLabel:`¿Qué está haciendo tu gato ahora?`,
-  stateFeast:`🍚 Comiendo con ganas`, stateSlow:`🍽️ Masticando despacio`, statePicky:`🤔 Exigente y dudoso`,
+  stateFeast:`🍚 Comiendo con ganas`, stateSlow:`🍽️ Masticando despacio`, statePicky:`🤔 Exigente y dudosa`,
   stateClean:`✨ Plato limpio`, stateSausage:`🍗 Éxtasis de salchicha`, stateWash:`🐱 Lavándose la cara después`,
   appetiteLabel:`Apetito`, cleanLabel:`Plato terminado`,
   eatAnalyzeBtn:`🔍 Analizar y liquidar mérito`,
@@ -1478,7 +1517,7 @@ var ES = {
   dharmaBtn:`🎲 ¿Sin idea? Saca un nombre dharma`,
   oathBtn:`Jurar y recibir membresía`,
   oathHint:`Ritual: escribir nombre → jurar → ir a casa y alimentar al gato. El tercer paso es el que importa.`,
-  certTitle:`Membresía Iglesia del Gato Verdadero`,
+  certTitle:`Membresía Iglesia del Gato Verdadero`, certSub:`CERTIFICADO DEL GATO`,
   certP1a:`Esto certifica que`, certP1b:`se une voluntariamente a la Iglesia del Gato Verdadero y jura cuidar a un gato toda la vida: nunca faltar a la comida, sin jaulas, sin cariño forzado y un cuenco para callejeros.`,
   certP2:`Cuando el mérito esté completo, renacerá como gato: dormir todo el día, comer salchicha de pollo, recorrer el patio, no pagar pensión y nunca ser engañado por el mundo.`,
   certP3:`Si se va a mitad de camino: sin infierno, sin castigo divino, solo humano otra vez en la próxima vida. Su elección.`,
@@ -1514,6 +1553,7 @@ var ES = {
   _title:`Iglesia del Gato Verdadero · Cuida a un gato toda la vida, sé un gato en la próxima`,
   _desc:`Iglesia del Gato Verdadero: cuida a un gato toda tu vida y en la próxima podrás ser un gato. Líder kitty; ritual de ingreso: una salchicha de pollo.`,
   _pawAria:`Acariciar a la líder, mérito +1`,
+  _langNavLabel:`Elegir idioma`, _meritBarLabel:`Progreso del mérito`,
   _rankLabel:`Rango actual: `,
   _ranks:[`Humano ordinario`,`Creyente novato`,`Sirviente del gato`,`Esclavo senior del gato`,`Medio gato (teme el agua, ama el sol)`,`Gato verdadero (próxima vida asegurada)`],
   _meritGain:`Mérito +{n}. `, _meritLoss:`Mérito {n}. `,
@@ -1597,8 +1637,760 @@ var ES = {
   _eatNoPhoto:`Sin foto, la puntuación es conservadora. Fotografía la próxima comida.`,
   _eatToast:`🍚 Análisis de comida: {score} puntos, mérito {delta}`,
   _eatHistoryEmpty:`Aún sin registros; haz un análisis y aparecerá aquí.`,
-  _eatStateNames:{feast:`Comiendo con ganas`,slow:`Masticando despacio`,picky:`Exigente y dudoso`,clean:`Plato limpio`,sausage:`Éxtasis de salchicha`,wash:`Lavándose la cara después`},
+  _eatStateNames:{feast:`Comiendo con ganas`,slow:`Masticando despacio`,picky:`Exigente y dudosa`,clean:`Plato limpio`,sausage:`Éxtasis de salchicha`,wash:`Lavándose la cara después`},
   _langToast:`🐾 Cambiado a español`
+};
+
+/* ================= 한국어 ================= */
+var KO = {
+  strip:`십일조 없음 · 지옥 없음 · <b>탈퇴 벌칙: 다음 생에도 인간</b>`,
+  heroKicker:`어느 깊은 밤에 창립 · 성지는 마당`,
+  heroTitle:`진<span class="cat">묘</span>교`,
+  doctrine:`교리는 단 하나:<br>평생 고양이를 돌보면, <em>다음 생에는 고양이가 될 수 있다.</em>`,
+  heroSub:`천국은 죽은 뒤 올라가는 곳이 아닙니다. 다음 생에 하루 종일 자고, 배고프면 누군가 밥을 주고, 마당을 마음껏 뛰어다니며, 연금도 내지 않고, 세상에 속지도 않는 것입니다. 입교 의식은 닭고기 소시지 하나. 십일조는 고양이 사료 — 그것도 자기 고양이에게 주는 것입니다.`,
+  ctaJoin:`🐾 입교하기`, ctaHall:`먼저 공덕당에서 밥 주기`, ctaNext:`다음 생 미리보기`,
+  heroFacts:`<span><b>1</b> 명의 교주</span><span><b>1</b> 개의 교리</span><span><b>0</b> 개의 지옥</span><span><b>∞</b> 번의 낮잠</span>`,
+  altarAlt:`교주 kitty의 성상: 은백색 털, 큰 황록색 눈, 입가의 짙은 무늬, 붉은 방석에 앉아 있고 앞에 고양이 사료와 닭고기 소시지가 공물로 놓여 있다`,
+  altarCaption:`교주 <b>kitty</b> 성상 · 입가의 무늬는 타고난 것, 훔쳐 먹은 게 아닙니다`,
+  promiseH:`우리의 세 가지 약속`, promiseSub:`빈 약속 없음. 우리 약속은 고양이 사료 맛`,
+  promise1:`<p class="big">다음 생: 하루 종일 자기</p><p>남의 천국은 노래하고 일해야 합니다. 진묘교의 천국은 햇볕 드는 방석입니다. 깨서 기지개 켜고, 다시 잡니다. 가장 큰 꿈인 하루 종일 잠자기가 한 번에 이루어집니다.</p>`,
+  promise2:`<p class="big">배고프면 밥이 온다</p><p>이번 생에는 당신이 고양이에게 밥을 주고, 다음 생에는 인간이 당신에게 밥을 줍니다. 닭고기 소시지는 무한, 매일 식사에 간식까지. 공덕은 추상적이지 않습니다. 밥그릇에 기록됩니다.</p>`,
+  promise3:`<p class="big">자유, 우리 없음</p><p>우리도 목줄도 없습니다. 마당이 곧 세상입니다. 마음대로 놀기 — 교주가 매일 몸소 보여주는 삶이며, 신도는 다음 생에 그대로 받습니다.</p>`,
+  leaderH:`교주 kitty`,
+  leaderBody:`<p>은백색 털, 큰 황록색 눈, 입가의 개성 있는 무늬. 신전이 아니라 마당에 살고, 숭배는 받지 않으며, 밥때에만 나타납니다 — 이것이 진짜 신의 모습입니다. 당신이 찾을 때 그녀는 자고 있고, 그녀가 찾을 때 당신은 반드시 있어야 합니다.</p><p>그녀는 설교하지 않습니다. 하루 종일의 잠으로 고양이인 것이 얼마나 좋은지 보여줍니다.</p>`,
+  leaderQuote:`「야옹.」<br><span style="font-size:.55em;opacity:.75">— 교주의 가르침 전부. 각자 깨달을 것</span>`,
+  leaderList:`<li><b>좋아함</b><span>닭고기 소시지. 공식 입교 공물</span></li><li><b>싫어함</b><span>츄르와 계란. 벌은 없고, 그냥 돌아서 갑니다</span></li><li><b>행적</b><span>하루 종일 자고, 밥때에 나타나며, 많이 먹어도 살찌지 않음</span></li><li><b>성지</b><span>마당과 가구점. 겨울에는 둥지, 여름에는 그늘</span></li><li><b>기적</b><span>금붕어 두 마리를 먹은 적 있음. 교리로는 「해탈」</span></li>`,
+  rulesH:`진묘교 오계`, rulesSub:`계율은 적습니다. 고양이는 규칙을 싫어하니까요`,
+  rule1:`<h3>우리에 가두지 않기</h3><p>고양이는 자유롭습니다. 마당, 베란다, 방 하나를 통째로 주되 감옥은 주지 마세요. 이번 생에 준 자유는 다음 생에 돌아옵니다.</p>`,
+  rule2:`<h3>밥때를 놓치지 않기</h3><p>고양이는 늦어도 되지만 집사는 안 됩니다. 밥그릇은 가득, 물은 깨끗하게, 닭고기 소시지는 상비 — 매일의 수행은 염불보다 실재합니다.</p>`,
+  rule3:`<h3>억지로 친해지지 않기</h3><p>애교 부리고 싶을 때는 스스로 옵니다. 그렇지 않을 때 한 번 쓰다듬는 것도 월권입니다. 주인님의 뜻을 존중하는 것이 유일한 의례입니다.</p>`,
+  rule4:`<h3>평생 돌보기</h3><p>버리지 않고, 넘기지 않고, 이사·결혼·털 빠짐으로 흔들리지 않기. 교리는 분명합니다. 평생, 하루도 모자라면 안 됩니다.</p>`,
+  rule5:`<h3>길고양이에게 한 그릇 남기기</h3><p>자기 고양이는 교주, 길가의 고양이는 떠도는 수행자입니다. 문 앞에 한 그릇 더, 공덕부에 한 줄 더, 다음 생의 털빛이 더 빛납니다.</p>`,
+  hallH:`공덕당`, hallSub:`여기서 연습하세요. 진짜 공덕은 자기 고양이 밥 주기부터`,
+  meritH:`교주에게 공양하고 공덕 쌓기`, meritHint:`눌러서 공양하세요. 공덕 100이면 다음 생의 묘생을 미리 볼 수 있습니다.`,
+  meritUnit:`/ 100 공덕`,
+  barLabels:`<span>인간</span><span>집사</span><span>고양이 노예</span><span>반묘</span><span>진묘</span>`,
+  feedSausage:`🍗 닭고기 소시지`, feedFood:`🥣 사료 채우기`, feedPet:`✋ 머리 쓰다듬기`, feedStray:`🌙 밤에 길고양이 밥 주기`,
+  badgesLabel:`업적 배지`,
+  badgeFirst:`🐾 고양이 이름을 처음 들음`, badgeSausage:`🍗 소시지 공양자`, badgeStray:`🌙 밤의 수행자 밥 주기`,
+  badgeFortune:`🎋 고양이에게 점괘 뽑기`, badgeEat:`📸 먹방 분석가`, badgeClean:`✨ 완식의 사자`,
+  badgeOath:`📜 서약한 신도`, badgeFull:`😴 공덕 원만`,
+  fortuneH:`묘점 · 오늘의 운세`, fortuneHint:`정성스러워도 아니어도 효과 있습니다. 고양이는 신경 쓰지 않습니다.`,
+  fortuneInitial:`<div class="grade">점괘통이 여기 있습니다</div><p>고민을 떠올리고 하나 뽑아 보세요.</p><p class="plain">해석 원칙: 잘 수 있으면 자고, 먹을 수 있으면 먹기.</p>`,
+  drawBtn:`🐾 점괘 뽑기`,
+  eatH:`고양이 식사 공덕 분석`, eatSub:`주인님의 먹방을 찍으면 공덕이 그 자리에서 정산됩니다`,
+  eatPanelH:`먹방 현장 올리기`,
+  eatHint:`재미용 프로토타입: 선택한 상태와 사진 정보로 추정하며 실제 이미지 인식은 하지 않습니다. 사진은 이 페이지에서만 미리 보이며 업로드되지 않습니다.`,
+  uploadLabel:`눌러서 고양이 식사 사진 고르기`,
+  uploadHint:`사진 없이도 분석 가능. 증거 사진이면 보너스 점수`,
+  eatRemove:`사진 바꾸기`,
+  eatStateLabel:`주인님은 지금 어떤 상태인가요?`,
+  stateFeast:`🍚 허겁지겁 먹기`, stateSlow:`🍽️ 천천히 씹기`, statePicky:`🤔 편식하며 망설이기`,
+  stateClean:`✨ 완식`, stateSausage:`🍗 소시지 환희`, stateWash:`🐱 식후 세수`,
+  appetiteLabel:`식욕 강도`, cleanLabel:`완식 정도`,
+  eatAnalyzeBtn:`🔍 분석하고 공덕 정산하기`,
+  eatResultH:`분석 결과`, eatResultHint:`먹방 지수가 높을수록 공덕이 많이 들어옵니다. 편식하면 조금 깎입니다. 공물을 바꿔 다시 해 보세요.`,
+  eatInitial:`아직 분석이 없습니다. 상태를 고르고 분석을 누르세요. 교주가 직접 확인합니다.`,
+  eatHistoryLabel:`최근 먹방 기록`,
+  practiceH:`매일 수행`, practiceSub:`하나 끝내면 하나 누르기. 공덕은 즉시 도착`,
+  tasksH:`오늘의 수행`, tasksHint:`다섯 개 모두 하면 보너스 공덕 10. 고양이의 규칙: 매일 밥 주기.`,
+  task1:`🥣 사료와 물 채우기`, task2:`🧹 화장실 청소 / 성지 청소`, task3:`🪶 주인님과 10분 놀기`,
+  task4:`🚪 문·창문·안전 확인`, task5:`🌙 길고양이에게 한 그릇 남기기`,
+  meowH:`묘어 번역기`, meowHint:`말을 묘어로 번역합니다. 교주는 알아듣고 인간은 못 알아듣습니다.`,
+  meowPlaceholder:`예: 주인님, 소시지 왔어요. 와서 드세요`,
+  meowBtn:`🐾 묘어로 번역`, meowCopyBtn:`📋 묘어 복사`,
+  meowInitial:`야옹 야옹 야옹… (번역 결과가 여기에 나옵니다)`,
+  joinH:`입교 의식`, joinSub:`심사 없음. 교주가 자고 있어도 가능합니다`,
+  nameLabel:`당신의 이름 (또는 별명)`, namePlaceholder:`예: 첫 번째 신도`,
+  dharmaBtn:`🎲 떠오르지 않나요? 법명 뽑기`,
+  oathBtn:`서약하고 교적 받기`,
+  oathHint:`의식: 이름 입력 → 서약 → 집에 가서 고양이 밥 주기. 세 번째가 가장 중요합니다.`,
+  certTitle:`진묘교 교적`, certSub:`CERTIFICATE OF CAT`,
+  certP1a:`이에 증명합니다:`, certP1b:`은(는) 자발적으로 진묘교에 입교하여 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않고, 억지로 친해지지 않으며, 길고양이에게 한 그릇을 남깁니다.`,
+  certP2:`공덕이 원만해지면 다음 생에 고양이로 태어납니다. 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다니며, 연금을 내지 않고, 세상에 속지 않습니다.`,
+  certP3:`중간에 탈퇴해도 지옥은 없습니다 — 다음 생에도 인간일 뿐입니다. 본인 선택입니다.`,
+  copyBtn:`📋 서약문 복사`, downloadBtn:`🖼️ 교적 이미지 다운로드`,
+  copyNote:`친구에게 보내 다음 생 고양이 동료를 모집하세요`,
+  nextH:`다음 생 묘생 시뮬레이터`, nextSub:`환생 대우 미리보기. 공덕이 높을수록 대우가 좋습니다`,
+  simH:`묘생 취향 고르기`, simHint:`교주가 당신의 선택과 현재 공덕을 보고 다음 생을 마련합니다.`,
+  groupSpot:`😴 수면 성지`, spotCushion:`햇볕 드는 방석`, spotYard:`큰 마당`, spotBed:`집사의 침대`,
+  groupFood:`🍗 주식 신앙`, foodSausage:`닭고기 소시지`, foodCan:`캔 사료`, foodFish:`신선한 작은 생선`,
+  groupLife:`🌿 묘생 노선`, lifeRoam:`자유로운 방랑자`, lifeIndoor:`실내 군주`, lifeShop:`가게 감독`,
+  simBtn:`🐾 내 다음 생 묘생 생성`,
+  simResultH:`환생 미리보기`, simResultHint:`마음에 안 들면 다시 뽑기 — 다만 공덕이 낮으면 비슷하게 나옵니다.`,
+  simInitial:`다음 생이 아직 생성되지 않았습니다. 취향을 고르고 생성을 누르세요.`,
+  historyH:`교회사`, historySub:`뿌리는 오래됐고, 오늘 밤 창립`,
+  hist1:`<span class="when">기원전 3000년경 · 고대 이집트</span><h3>바스테트 여신, 고양이의 첫 신격화</h3><p>이집트인들은 고양이를 여신 바스테트의 화신으로 숭배했습니다. 고양이를 기르는 것이 신앙이었고, 고양이가 죽으면 가족은 눈썹을 밀어 애도했으며, 고양이 미라를 신전에 바쳤습니다. 축제에는 수십만 명이 모였습니다 — 인간은 옛날부터 누가 주인인지 알았고, 교리만 미완성이었습니다.</p>`,
+  hist2:`<span class="when">그 후 수천 년 · 전 세계</span><h3>방랑 수행자의 시대</h3><p>교명도 교적도 없이, 억만 집사가 조용히 주인님을 모셨습니다. 사료를 사고, 화장실을 청소하고, 침대 절반을 내주었습니다. 수행 중인지도 모르고, 고양이가 부르면 일어나야 한다는 것만 알았습니다.</p>`,
+  hist3:`<span class="when">2026년 12월 28일 새벽 · 지난(濟寧)의 마당</span><h3>진묘교 창립</h3><p>어느 깊은 밤 누군가 「고양이가 되면 얼마나 좋을까」 한숨 쉬다 깨달았습니다. 평생 고양이를 돌보면 다음 생에는 고양이가 될 수 있다. 교주 kitty는 당시 자고 있었고, 교주로 추대되어 반대하지 않았습니다 — 침묵은 동의, 그것이 고양이의 규칙입니다.</p>`,
+  hist4:`<span class="when">미래 · 다음 생</span><h3>전 신도, 고양이로 환생</h3><p>그때 본교는 최종 목표를 달성합니다. 신도가 남지 않습니다. 모두가 모심을 받는 쪽이 되기 때문입니다. 교리는 원을 닫고 공덕은 원만해집니다.</p>`,
+  compareH:`왜 진묘교인가`, compareSub:`셋을 비교해도 고양이의 승리`,
+  compareOther:`<h3>어떤 종교들</h3><dl><div><dt>천국</dt><dd>죽은 뒤 올라감, 규칙이 많음</dd></div><div><dt>십일조</dt><dd>수입의 10분의 1을 조직에</dd></div><div><dt>탈퇴 벌칙</dt><dd>지옥, 영원히</dd></div><div><dt>신의 모습</dt><dd>아무도 본 적 없음</dd></div><div><dt>입교 의식</dt><dd>겹겹의 심사와 충성 서약</dd></div></dl>`,
+  compareUs:`<h3>🐾 진묘교</h3><dl><div><dt>천국</dt><dd>다음 생에 고양이가 되어 하루 종일 자기</dd></div><div><dt>십일조</dt><dd>고양이 사료 — 자기 고양이에게 주는 것</dd></div><div><dt>탈퇴 벌칙</dt><dd>다음 생에도 인간, 그뿐</dd></div><div><dt>신의 모습</dt><dd>마당에 있고 밥때에 나타남</dd></div><div><dt>입교 의식</dt><dd>닭고기 소시지 하나 주기</dd></div></dl>`,
+  faqH:`신도 Q&amp;A`, faqSub:`교주는 답하지 않습니다. 교리가 답합니다`,
+  faq1:`<summary>아직 고양이가 없습니다. 입교할 수 있나요?</summary><p>네. 유기묘를 입양하거나 길고양이 밥 주기부터 공덕을 쌓으세요. 교리는 「평생 고양이를 돌보라」고만 하며 시작 날짜는 정하지 않습니다. 오늘부터가 딱 좋습니다.</p>`,
+  faq2:`<summary>저는 개파입니다. 배제되나요?</summary><p>아닙니다. 개파 신도는 다음 생에 아마 개가 됩니다. 충실하고 따뜻하니 그것도 나쁘지 않습니다. 다만 닭고기 소시지 공급은 보장하지 않습니다. 개 쪽과 협상하세요.</p>`,
+  faq3:`<summary>고양이가 안 친해요. 공덕 부족인가요?</summary><p>아닙니다. 고양이가 시크한 것은 천성이지 벌이 아닙니다. 마당에서 자고 밥때에 나타난다면 최고 수준의 인정입니다. 계속 밥 주세요. 공덕은 기록됩니다.</p>`,
+  faq4:`<summary>식사 분석에서 왜 공덕이 깎이나요?</summary><p>주인님이 편식했다는 것은 공물이 입맛에 안 맞았다는 뜻이라 교주가 조금 깎습니다. 닭고기 소시지로 바꾸고, 허겁지겁 먹거나 완식할 때 다시 분석하면 이자까지 돌아옵니다.</p>`,
+  faq5:`<summary>중간에 탈퇴해도 정말 지옥이 없나요?</summary><p>정말입니다. 최악의 결과는 다음 생에도 인간인 것입니다. 일하고, 연금을 내고, 세상에 속는 것. 잘 생각하세요 — 우주에서 가장 부드러운 벌칙입니다.</p>`,
+  faq6:`<summary>다음 생 털색을 고를 수 있나요?</summary><p>공덕이 찰수록 털빛이 빛납니다. 진심으로 평생 고양이를 돌본 사람은 다음 생에 가족에게 가장 사랑받는 고양이가 될 것입니다. 입가에 표식 무늬가 있을지도 모릅니다. 자세한 스타일은 교주가 마련합니다.</p>`,
+  faq7:`<summary>이 종교는 진심인가요?</summary><p>교리는 농담이고, 평생 고양이를 돌보는 것은 진심입니다. 그것을 진심으로 하면 다음 생은 고양이에게 맡기세요.</p>`,
+  footerCalli:`평생 고양이를 돌보면<br>다음 생에는 고양이`,
+  footerP:`진묘교 · 교주 kitty · 성지는 마당. 고양이가 있는 곳이 성지입니다.`,
+  footerTiny:`돈도 세금도 받지 않습니다. 닭고기 소시지만 — 자기 고양이에게 직접 주세요.`,
+  _title:`진묘교 · 평생 고양이를 돌보면 다음 생에는 고양이`,
+  _desc:`진묘교: 평생 고양이를 돌보면 다음 생에는 고양이가 될 수 있다. 교주 kitty, 입교 의식은 닭고기 소시지 하나.`,
+  _pawAria:`교주 쓰다듬기, 공덕 +1`,
+  _langNavLabel:`언어 선택`, _meritBarLabel:`공덕 진행도`,
+  _rankLabel:`현재 과위: `,
+  _ranks:[`평범한 인간`,`견습 신도`,`집사`,`베테랑 고양이 노예`,`반묘 (물을 무서워하고 햇볕을 좋아함)`,`진묘 (다음 생 확정)`],
+  _meritGain:`공덕 +{n}. `, _meritLoss:`공덕 {n}. `,
+  _feed_sausage:`닭고기 소시지 공양 성공. 교주의 눈이 빛났습니다.`,
+  _feed_food:`사료를 채웠습니다. 교주는 마지못해 만족 — 최고의 평가입니다.`,
+  _feed_pet:`살짝 머리를 쓰다듬었습니다. 교주는 피하지 않았습니다.`,
+  _feed_stray:`문 앞 길고양이에게 한 그릇 남겼습니다. 수행자들이 기억합니다.`,
+  _feed_paw:`멀리서 교주의 발바닥을 쓰다듬었습니다.`,
+  _feed_oath:`서약 완료, 교적 유효. 이제 집에 가서 고양이 밥을 주세요.`,
+  _feed_task:`오늘 수행 하나 완료. 교주가 고개를 끄덕였습니다 (사실 자는 중).`,
+  _feed_allTasks:`오늘 수행 개근! 교주가 직접 기록합니다.`,
+  _feed_meow:`묘어 전송 완료. 교주가 알아듣고 꼬리를 움직였습니다.`,
+  _feed_sim:`다음 생 묘생 생성 완료. 교주가 직접 마련했습니다.`,
+  _feed_dharma:`법명을 받았습니다. 이제 고양이 세계에 이름이 알려집니다.`,
+  _feed_eat:`먹방 분석 완료. 공덕은 공덕당에 정산됐습니다.`,
+  _fullMsg:`<b>공덕 원만!</b> 교주가 한쪽 눈을 뜨고 당신을 봤습니다 — 다음 생에 당신은 고양이입니다. 마당 있는 집을 고르세요.`,
+  _fullToast:`🐾 공덕 원만, 다음 생에는 고양이!`,
+  _pawToast:`공덕 +1 (현재 {n})`,
+  _feedMsgInitial:`교주는 자고 있지만 공덕은 기록됩니다.`,
+  _fortunes:[
+    [`대길`,`자연히 깰 때까지 자고, 밥때에 부름을 받습니다.`,`오늘은 드러눕는 날. 세상과 다투지 마세요.`],
+    [`길`,`닭고기 소시지도, 위시리스트 상승도 옵니다.`,`좋은 일은 밥그릇 안과 길 위에 있습니다. 천천히.`],
+    [`길`,`밥 준 고양이는 모두 기억합니다.`,`친절은 메아리칩니다. 고양이의 메아리는 조금 느릴 뿐.`],
+    [`중길`,`햇볕을 쬐면 고민 절반이 증발합니다.`,`나머지 절반은 낮잠으로 사라집니다. 교주에게 배우세요.`],
+    [`중길`,`세상이 속이면 한 번 욕하고 밥을 드세요.`,`욕한 뒤에는 고양이 밥 주기. 공덕을 끊지 마세요.`],
+    [`중길`,`가난할수록 안정을. 무료 복권을 매일 뽑으세요.`,`행동하지 않으면 운은 0입니다.`],
+    [`대길`,`다음 생 방석은 창가에 예약 완료.`,`이번 생에는 고양이를 잘 돌보면 됩니다. 나머지는 환생에게 맡기세요.`],
+    [`중길`,`고양이가 자고 있으면 집은 평화롭습니다.`,`평화가 곧 복입니다. 휘젓지 마세요.`],
+    [`길`,`마음대로 노세요. 마당이 하늘을 받치고 있습니다.`,`자유는 구호가 아니라 일상입니다.`],
+    [`중길`,`오늘은 우리를 피하고 캔을 여세요.`,`고양이에게도 자신에게도 친절하게.`]
+  ],
+  _fortunePlain:`해석: `,
+  _defaultName:`첫 번째 신도`,
+  _joinedToast:`🐾 환영합니다, {name}! 다음 생에 만나요, 고양이.`,
+  _certDate:`입교일: {date}`, _certDatePending:`입교일: 서약 대기 중`,
+  _oathCopy:`저, {name}은(는) 오늘 진묘교에 입교합니다. 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않으며, 길고양이에게 한 그릇을 남깁니다. 공덕이 원만해지는 날, 다음 생에 고양이로 태어납니다 — 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다닙니다. 야옹.`,
+  _copiedNote:`복사 완료. 신도를 모집하세요 🐾`, _copyToast:`서약문 복사 완료`,
+  _statusFmt:`🕐 {time} · 교주 상태: {status}`,
+  _status_deep:`깊이 잠듦, 깨우지 마세요`,
+  _status_dawn:`기지개를 켜고 마당 순찰 중`,
+  _status_morning:`햇볕 쬐며 아침밥 대기 중`,
+  _status_noon:`점심때, 정시에 등장`,
+  _status_afternoon:`그늘에서 낮잠 중`,
+  _status_evening:`저녁때, 눈이 빛남`,
+  _status_night:`야간 순찰 시작. 수행자들은 주의`,
+  _taskProgress:`오늘의 수행 {n}/5`,
+  _allTasksToast:`🐾 오늘 개근, 보너스 공덕 +10!`,
+  _badgeToast:`🏅 배지 해제: {name}`,
+  _meowUnit:`야옹`,
+  _meowEmpty:`먼저 주인님께 하고 싶은 말을 써 주세요`,
+  _meowCopied:`묘어 복사 완료. 주인님과 대화하세요`,
+  _dharma:[`야옹공`,`발톱명`,`둥근잠`,`밥와라`,`털순`,`마당생`,`소시지락`,`자유묘`,`햇볕`,`꼬리거사`],
+  _dharmaToast:`법명 「{name}」, 교주 직수`,
+  _simCoats:[`은백색, 입가에 표식 무늬 (교주 모델)`,`주황색, 햇볕 아래 황금빛`,`고등어 태비, 마당의 보이지 않는 영웅`,`순검정. 밤에는 눈만 보임`,`턱시도, 작은 정장 차림`,`삼색, 가족에게 가장 사랑받음`],
+  _simHomes:[`큰 마당이 있는 집. 겨울에는 둥지, 여름에는 그늘`,`방석이 늘 햇볕을 받는 남향 베란다`,`가구점 가족. 소파를 긁어도 용서받음`,`닭고기 소시지 무한인 할머니 집`,`캔 사료 자유인 젊은 집사의 집`],
+  _simTitles:[`평범한 집고양이`,`가족에게 가장 사랑받는 고양이`,`마당의 작은 폭군`,`교주의 직제자`],
+  _simIntro:`다음 생에 당신은 —`,
+  _simCoatLabel:`털색`, _simHomeLabel:`환생할 집`, _simDayLabel:`묘생 일상`,
+  _simSpot_cushion:`햇볕 드는 방석에서 자연히 깰 때까지 자기`,
+  _simSpot_yard:`마당을 순찰하며 주권 선언하기`,
+  _simSpot_bed:`집사 침대 한가운데 차지하기. 인간은 가장자리에서 잠`,
+  _simFood_sausage:`밥때에 나타나 닭고기 소시지 무한으로 먹기`,
+  _simFood_can:`캔 따는 소리에 순간이동하기`,
+  _simFood_fish:`신선한 작은 생선이 나오고 수염이 빛나기`,
+  _simLife_roam:`마음대로 놀기. 마당이 곧 세상`,
+  _simLife_indoor:`실내 군주. 소파가 왕좌, 인간은 신하`,
+  _simLife_shop:`가게 감독. 카운터에서 자며 복 부르기`,
+  _simNight:`밤에는 자유롭게 돌아다니고 새벽에 돌아와 잡니다. 연금 없음, 세상에 속지 않음.`,
+  _certCanvasTitle:`진묘교 교적`,
+  _certCanvas1:`이에 증명합니다: {name}은(는) 자발적으로 진묘교에 입교하여 평생 고양이를 돌볼 것을 서약합니다. 밥때를 놓치지 않고, 우리에 가두지 않고, 억지로 친해지지 않으며, 길고양이에게 한 그릇을 남깁니다.`,
+  _certCanvas2:`공덕이 원만해지면 다음 생에 고양이로 태어납니다. 하루 종일 자고, 닭고기 소시지를 먹고, 마당을 뛰어다니며, 연금을 내지 않고, 세상에 속지 않습니다.`,
+  _certCanvas3:`중간에 탈퇴해도 지옥은 없습니다 — 다음 생에도 인간일 뿐입니다. 본인 선택입니다.`,
+  _eatSteps:[`밥그릇과 주인님 식별 중…`,`씹는 리듬과 식욕 분석 중…`,`완식 정도 평가 중…`,`교주 확인, 공덕 정산 중…`],
+  _eatScoreLabel:`먹방 지수`,
+  _eatVerdicts:[`공물이 입맛에 안 맞아 주인님이 떠남`,`마지못해 몇 입. 메뉴 변경 필요`,`잘 먹고 있습니다. 집사 합격`,`적극적으로 먹습니다. 교주가 끄덕임`,`완식급 연기. 공덕 급상승`,`소시지급 환희. 교주 직전의 먹는 법`],
+  _eatAdvice:[`조언: 닭고기 소시지로 바꾸거나 식사 전 10분 놀아 주세요.`,`조언: 밥그릇을 조용한 구석에 두고 빤히 보지 마세요.`,`조언: 이 리듬을 유지하고 가끔 소시지를 추가하세요.`,`조언: 식후에는 세수와 잠을 방해하지 마세요.`,`조언: 촬영하세요. 이것이 포교 소재입니다.`,`조언: 이 먹는 모습은 모실 가치가 있습니다. 공덕 두 배가 가깝습니다.`],
+  _eatRowAppetite:`식욕`, _eatRowManners:`식사 예절`, _eatRowClean:`완식 정도`, _eatRowLeader:`교주 만족도`,
+  _eatDeltaPlus:`공덕 +{n}, 공덕당에 가산 (현재 {total})`,
+  _eatDeltaMinus:`공덕 {n}, 공덕당에서 차감 (현재 {total})`,
+  _eatPhotoBonus:`사진 증거: 보너스 점수.`,
+  _eatNoPhoto:`사진이 없어 점수가 보수적입니다. 다음 식사를 촬영하세요.`,
+  _eatToast:`🍚 먹방 분석: {score}점, 공덕 {delta}`,
+  _eatHistoryEmpty:`아직 기록이 없습니다. 분석하면 여기에 나타납니다.`,
+  _eatStateNames:{feast:`허겁지겁 먹기`,slow:`천천히 씹기`,picky:`편식하며 망설이기`,clean:`완식`,sausage:`소시지 환희`,wash:`식후 세수`},
+  _langToast:`🐾 한국어로 전환했습니다`
+};
+
+/* ================= Français ================= */
+var FR = {
+  strip:`Pas de dîme · Pas d'enfer · <b>Sanction en cas de départ : humain à nouveau dans la prochaine vie</b>`,
+  heroKicker:`Fondée au cœur d'une nuit · Terre sainte : la cour`,
+  heroTitle:`Église du <span class="cat">Vrai Chat</span>`,
+  doctrine:`Une seule doctrine :<br>prends soin d'un chat toute ta vie, <em>et dans la prochaine vie, tu pourras être un chat.</em>`,
+  heroSub:`Le paradis n'est pas de monter au ciel après la mort. C'est dormir toute la journée dans ta prochaine vie, être nourri quand tu as faim, parcourir la cour, ne payer aucune retraite et n'être jamais trompé par le monde. Le rituel d'adhésion est une saucisse de poulet. La dîme, ce sont des croquettes — pour ton propre chat.`,
+  ctaJoin:`🐾 Rejoindre l'Église`, ctaHall:`D'abord nourrir le chat`, ctaNext:`Aperçu de ma prochaine vie`,
+  heroFacts:`<span><b>1</b> cheffe</span><span><b>1</b> doctrine</span><span><b>0</b> enfer</span><span><b>∞</b> siestes</span>`,
+  altarAlt:`Portrait sacré de la cheffe kitty : pelage blanc argenté, grands yeux jaune-vert, une tache sombre près de la bouche, assise sur un coussin rouge avec croquettes et saucisse de poulet en offrandes`,
+  altarCaption:`La cheffe <b>kitty</b> · la tache près de sa bouche est naturelle, ce n'est pas de la nourriture volée`,
+  promiseH:`Nos trois promesses`, promiseSub:`Pas de promesses en l'air — les nôtres ont le goût des croquettes`,
+  promise1:`<p class="big">Prochaine vie : dormir toute la journée</p><p>Les autres paradis te font chanter et travailler. Le nôtre est un coussin au soleil : se réveiller, s'étirer, se rendormir. Le plus grand rêve — dormir toute la journée — exaucé en une étape.</p>`,
+  promise2:`<p class="big">Faim ? La nourriture arrive</p><p>Dans cette vie, tu nourris le chat ; dans la prochaine, un humain te nourrit. Saucisse de poulet à volonté, repas quotidiens et extras. Le mérite n'est pas abstrait : il se garde dans la gamelle.</p>`,
+  promise3:`<p class="big">Liberté, sans cage</p><p>Ni cage, ni laisse. La cour est le monde. Fais ce que tu veux — la cheffe le démontre chaque jour, et les fidèles reçoivent la même prochaine vie.</p>`,
+  leaderH:`La cheffe kitty`,
+  leaderBody:`<p>Pelage blanc argenté, grands yeux jaune-vert et une tache distinctive près de la bouche. Elle ne vit pas dans un temple mais dans la cour. Elle n'accepte aucune adoration et n'apparaît qu'à l'heure des repas — exactement comme une vraie déesse : quand tu la cherches, elle dort ; quand elle te cherche, tu ferais mieux d'être là.</p><p>Elle ne prêche jamais. Elle te montre, par une journée entière de sommeil, combien il est bon d'être un chat.</p>`,
+  leaderQuote:`« Miaou. »<br><span style="font-size:.55em;opacity:.75">— l'enseignement complet de la cheffe ; à interpréter soi-même</span>`,
+  leaderList:`<li><b>Adore</b><span>La saucisse de poulet. L'offrande officielle d'adhésion</span></li><li><b>Déteste</b><span>Les friandises à lécher et les œufs. Pas de punition, elle s'en va, c'est tout</span></li><li><b>Habitudes</b><span>Dort toute la journée, apparaît aux repas, mange beaucoup, reste mince</span></li><li><b>Terre sainte</b><span>La cour et le magasin de meubles ; un nid en hiver, de l'ombre en été</span></li><li><b>Miracle</b><span>A un jour mangé deux poissons rouges. La doctrine dit : c'était une libération</span></li>`,
+  rulesH:`Les cinq préceptes`, rulesSub:`Peu de règles, car les chats détestent les règles`,
+  rule1:`<h3>Pas de cage</h3><p>Un chat est libre. Donne-lui une cour, un balcon, une pièce entière — jamais une prison. La liberté que tu donnes dans cette vie te reviendra dans la prochaine.</p>`,
+  rule2:`<h3>Ne jamais manquer le repas</h3><p>Le chat peut être en retard ; l'humain, non. Gamelle pleine, eau propre, saucisse de poulet prête — la pratique quotidienne, plus réelle que les prières.</p>`,
+  rule3:`<h3>Ne jamais forcer l'affection</h3><p>Quand elle veut des câlins, elle viendra ; quand elle n'en veut pas, un seul toucher est une intrusion. Respecter la volonté du chat est notre seul rituel.</p>`,
+  rule4:`<h3>En prendre soin toute sa vie</h3><p>Pas d'abandon, pas de cession, pas d'hésitation pour un déménagement, un mariage ou des poils. La doctrine est claire : toute une vie, pas un jour de moins.</p>`,
+  rule5:`<h3>Laisser une gamelle aux chats errants</h3><p>Ton chat est la cheffe ; les chats des rues sont des cultivateurs errants. Une gamelle de plus à la porte, une ligne de plus dans le registre du mérite, un pelage plus brillant dans la prochaine vie.</p>`,
+  hallH:`Salle du Mérite`, hallSub:`Entraîne-toi ici ; le vrai mérite commence en nourrissant ton propre chat`,
+  meritH:`Offrir à la cheffe, gagner du mérite`, meritHint:`Touche pour faire des offrandes. Atteins 100 de mérite pour un aperçu de ta prochaine vie de chat.`,
+  meritUnit:`/ 100 de mérite`,
+  barLabels:`<span>Humain</span><span>Serviteur</span><span>Esclave du chat</span><span>Demi-chat</span><span>Vrai chat</span>`,
+  feedSausage:`🍗 Saucisse de poulet`, feedFood:`🥣 Remplir la gamelle`, feedPet:`✋ Caresser la tête`, feedStray:`🌙 Nourrir un errant la nuit`,
+  badgesLabel:`Badges de réussite`,
+  badgeFirst:`🐾 Premier nom du chat entendu`, badgeSausage:`🍗 Donateur de saucisse`, badgeStray:`🌙 Nourrisseur nocturne des errants`,
+  badgeFortune:`🎋 A interrogé le chat`, badgeEat:`📸 Analyste des repas`, badgeClean:`✨ Envoyé de l'assiette vide`,
+  badgeOath:`📜 Fidèle assermenté`, badgeFull:`😴 Mérite accompli`,
+  fortuneH:`Oracle du chat · aujourd'hui`, fortuneHint:`Sincère ou non, ça marche. Le chat s'en moque.`,
+  fortuneInitial:`<div class="grade">Les bâtonnets sont prêts</div><p>Pense à ton souci, puis tires-en un.</p><p class="plain">Règle de lecture : dors si tu peux, mange si tu peux.</p>`,
+  drawBtn:`🐾 Tirer un oracle`,
+  eatH:`Analyse du mérite des repas du chat`, eatSub:`Photographie ton chat en train de manger ; le mérite se règle sur-le-champ`,
+  eatPanelH:`Ajouter la scène du repas`,
+  eatHint:`Un prototype ludique : estimé à partir de l'état choisi et des infos de la photo — aucune vraie reconnaissance d'image. Ta photo n'est affichée que sur cette page, jamais envoyée.`,
+  uploadLabel:`Touche pour choisir une photo de ton chat qui mange`,
+  uploadHint:`Fonctionne sans photo ; avec une preuve, points bonus`,
+  eatRemove:`Changer de photo`,
+  eatStateLabel:`Que fait ton chat en ce moment ?`,
+  stateFeast:`🍚 Mange de bon cœur`, stateSlow:`🍽️ Mâche lentement`, statePicky:`🤔 Difficile et hésitante`,
+  stateClean:`✨ Assiette vide`, stateSausage:`🍗 Extase de saucisse`, stateWash:`🐱 Se lave le visage après`,
+  appetiteLabel:`Appétit`, cleanLabel:`Assiette terminée`,
+  eatAnalyzeBtn:`🔍 Analyser et régler le mérite`,
+  eatResultH:`Résultat de l'analyse`, eatResultHint:`Plus le score de repas est élevé, plus le mérite augmente. Être difficile coûte un peu — change l'offrande et réessaie.`,
+  eatInitial:`Pas encore d'analyse. Choisis un état et touche analyser ; la cheffe vérifiera elle-même.`,
+  eatHistoryLabel:`Repas récents`,
+  practiceH:`Pratique quotidienne`, practiceSub:`Une de finie, une de touchée ; le mérite arrive aussitôt`,
+  tasksH:`Pratique du jour`, tasksHint:`Les cinq terminées donnent un bonus de 10 de mérite. La règle du chat : nourrir chaque jour.`,
+  task1:`🥣 Remplir nourriture et eau`, task2:`🧹 Nettoyer la litière / la terre sainte`, task3:`🪶 Jouer 10 minutes avec ton chat`,
+  task4:`🚪 Vérifier portes, fenêtres et sécurité`, task5:`🌙 Laisser une gamelle à un errant`,
+  meowH:`Traducteur miaou`, meowHint:`Transforme tes mots en langue chat. La cheffe comprend ; les humains, non.`,
+  meowPlaceholder:`ex. Ta saucisse est là, viens manger`,
+  meowBtn:`🐾 Traduire en miaou`, meowCopyBtn:`📋 Copier le miaou`,
+  meowInitial:`Miaou miaou miaou… (la traduction apparaîtra ici)`,
+  joinH:`Rituel d'adhésion`, joinSub:`Aucune approbation requise ; fonctionne pendant que la cheffe dort`,
+  nameLabel:`Ton nom (ou surnom)`, namePlaceholder:`ex. Premier Fidèle`,
+  dharmaBtn:`🎲 Pas d'idée ? Tirer un nom de dharma`,
+  oathBtn:`Jurer et recevoir l'adhésion`,
+  oathHint:`Rituel : saisir le nom → jurer → rentrer nourrir le chat. La troisième étape compte le plus.`,
+  certTitle:`Adhésion à l'Église du Vrai Chat`, certSub:`CERTIFICATE OF CAT`,
+  certP1a:`Ceci certifie que`, certP1b:`rejoint volontairement l'Église du Vrai Chat et jure de prendre soin d'un chat toute sa vie : ne jamais manquer le repas, pas de cage, pas d'affection forcée, et une gamelle pour les errants.`,
+  certP2:`Quand le mérite sera accompli, la renaissance se fera en chat : dormir toute la journée, manger de la saucisse de poulet, parcourir la cour, ne payer aucune retraite et n'être jamais trompé par le monde.`,
+  certP3:`En cas de départ en cours de route : pas d'enfer, pas de punition divine — juste humain à nouveau dans la prochaine vie. À chacun son choix.`,
+  copyBtn:`📋 Copier le serment`, downloadBtn:`🖼️ Télécharger l'image du certificat`,
+  copyNote:`Envoie-le à un ami ; recrute-le pour la prochaine vie de chat`,
+  nextH:`Simulateur de prochaine vie de chat`, nextSub:`Aperçu de ta renaissance — plus de mérite, meilleur traitement`,
+  simH:`Choisis tes préférences de vie de chat`, simHint:`La cheffe organisera ta prochaine vie selon tes choix et ton mérite actuel.`,
+  groupSpot:`😴 Lieu saint du sommeil`, spotCushion:`Coussin ensoleillé`, spotYard:`Grande cour`, spotBed:`Le lit de l'humain`,
+  groupFood:`🍗 Foi alimentaire`, foodSausage:`Saucisse de poulet`, foodCan:`Nourriture en boîte`, foodFish:`Petit poisson frais`,
+  groupLife:`🌿 Voie de vie de chat`, lifeRoam:`Errant libre`, lifeIndoor:`Monarque d'intérieur`, lifeShop:`Superviseur de magasin`,
+  simBtn:`🐾 Générer ma prochaine vie de chat`,
+  simResultH:`Aperçu de la renaissance`, simResultHint:`Pas satisfait ? Retire — mais avec peu de mérite, les retirages se ressemblent.`,
+  simInitial:`Ta prochaine vie n'est pas encore générée. Choisis tes préférences et touche générer.`,
+  historyH:`Histoire de l'Église`, historySub:`Racines anciennes, fondée cette nuit`,
+  hist1:`<span class="when">vers 3000 av. J.-C. · Égypte ancienne</span><h3>Bastet : la première divinisation du chat</h3><p>Les Égyptiens adoraient le chat comme la déesse Bastet ; garder un chat était un culte, les familles se rasaient les sourcils en deuil et des momies de chats étaient offertes dans les temples. Des centaines de milliers de personnes assistaient à sa fête — les humains ont toujours su qui est le patron ; seule la doctrine était incomplète.</p>`,
+  hist2:`<span class="when">Les millénaires suivants · Partout dans le monde</span><h3>L'ère des errants</h3><p>Ni nom d'église ni adhésion, et pourtant des milliards de serviteurs servaient en silence leurs chats : acheter la nourriture, nettoyer la litière, céder la moitié du lit. Ils ne savaient pas qu'ils cultivaient ; ils savaient seulement que quand le chat appelle, on se lève.</p>`,
+  hist3:`<span class="when">28 déc. 2026, au petit matin · Une cour à Jining</span><h3>L'Église du Vrai Chat est fondée</h3><p>Au cœur d'une nuit, quelqu'un soupira : « Être un chat doit être merveilleux », et s'éveilla : prends soin d'un chat toute ta vie et dans la prochaine tu deviendras un chat. La cheffe kitty dormait, fut élue cheffe et ne s'y opposa pas — le silence vaut consentement ; c'est la manière des chats.</p>`,
+  hist4:`<span class="when">L'avenir · Prochaine vie</span><h3>Tous les fidèles renés en chats</h3><p>Alors l'Église atteindra son but final : il ne restera aucun fidèle, car tous seront devenus ceux que l'on sert. La doctrine boucle sa boucle ; le mérite est accompli.</p>`,
+  compareH:`Pourquoi choisir l'Église du Vrai Chat`, compareSub:`Compare-en trois, le chat gagne`,
+  compareOther:`<h3>Certaines autres églises</h3><dl><div><dt>Paradis</dt><dd>Monter après la mort, beaucoup de règles</dd></div><div><dt>Dîme</dt><dd>Dix pour cent des revenus à l'organisation</dd></div><div><dt>Sanction de départ</dt><dd>L'enfer, pour toujours</dd></div><div><dt>À quoi ressemble dieu</dt><dd>Personne ne l'a vu</dd></div><div><dt>Rituel d'adhésion</dt><dd>Des couches d'examen et de serments de loyauté</dd></div></dl>`,
+  compareUs:`<h3>🐾 Église du Vrai Chat</h3><dl><div><dt>Paradis</dt><dd>Être un chat dans la prochaine vie, dormir toute la journée</dd></div><div><dt>Dîme</dt><dd>Des croquettes — pour ton propre chat</dd></div><div><dt>Sanction de départ</dt><dd>Humain à nouveau dans la prochaine vie, c'est tout</dd></div><div><dt>À quoi ressemble dieu</dt><dd>Dans la cour, apparaît à l'heure des repas</dd></div><div><dt>Rituel d'adhésion</dt><dd>Donner une saucisse de poulet</dd></div></dl>`,
+  faqH:`Questions des fidèles`, faqSub:`La cheffe ne répond pas ; la doctrine, si`,
+  faq1:`<summary>Je n'ai pas encore de chat. Puis-je rejoindre ?</summary><p>Oui. Adopte-en un, ou commence par nourrir les errants pour gagner du mérite. La doctrine dit seulement « prends soin d'un chat toute ta vie » — pas à partir de quel jour. Commencer aujourd'hui est parfait.</p>`,
+  faq2:`<summary>Je suis plutôt chien. Serai-je exclu ?</summary><p>Non. Les fidèles chiens seront probablement des chiens dans la prochaine vie — fidèles et chaleureux, c'est bien aussi. Nous ne garantissons juste pas l'approvisionnement en saucisse de poulet ; négocie avec les chiens.</p>`,
+  faq3:`<summary>Mon chat n'est pas affectueux. Mon mérite est-il insuffisant ?</summary><p>Non. La distance est la nature féline, pas une punition. Si elle dort dans ta cour et apparaît aux repas, c'est la plus haute reconnaissance. Continue de la nourrir ; le mérite est enregistré.</p>`,
+  faq4:`<summary>Pourquoi l'analyse des repas m'a-t-elle retiré du mérite ?</summary><p>Ton chat a été difficile, l'offrande n'était pas à son goût, alors la cheffe retire un peu. Apporte de la saucisse de poulet, attends qu'elle mange de bon cœur ou vide l'assiette, analyse à nouveau, et le mérite reviendra avec les intérêts.</p>`,
+  faq5:`<summary>Partir en cours de route — vraiment pas d'enfer ?</summary><p>Vraiment. Le pire résultat est d'être humain à nouveau dans la prochaine vie : travail, cotisations retraite, être trompé par le monde. Réfléchis bien — c'est la sanction la plus douce de l'univers.</p>`,
+  faq6:`<summary>Puis-je choisir ma couleur de pelage dans la prochaine vie ?</summary><p>Plus ton mérite est plein, plus le pelage brille. Quelqu'un qui prend vraiment soin d'un chat toute sa vie sera probablement le chat le plus gâté de la famille, peut-être avec une tache signature près de la bouche. Le style exact est organisé par la cheffe.</p>`,
+  faq7:`<summary>Cette Église est-elle sérieuse ?</summary><p>La doctrine est une blague ; prendre soin d'un chat toute sa vie est sérieux. Prends cette partie au sérieux et laisse la prochaine vie au chat.</p>`,
+  footerCalli:`Prends soin d'un chat toute ta vie<br>Sois un chat dans la prochaine`,
+  footerP:`Église du Vrai Chat · Cheffe kitty · La terre sainte est la cour ; là où il y a un chat, il y a une terre sainte.`,
+  footerTiny:`Nous ne prenons ni argent ni impôt, seulement de la saucisse de poulet — donne-la directement à ton chat.`,
+  _title:`Église du Vrai Chat · Prends soin d'un chat toute ta vie, sois un chat dans la prochaine`,
+  _desc:`Église du Vrai Chat : prends soin d'un chat toute ta vie et dans la prochaine, tu pourras être un chat. Cheffe kitty ; rituel d'adhésion : une saucisse de poulet.`,
+  _pawAria:`Caresser la cheffe, mérite +1`,
+  _langNavLabel:`Choisir la langue`, _meritBarLabel:`Progression du mérite`,
+  _rankLabel:`Rang actuel : `,
+  _ranks:[`Humain ordinaire`,`Fidèle novice`,`Serviteur du chat`,`Esclave du chat vétéran`,`Demi-chat (craint l'eau, aime le soleil)`,`Vrai chat (prochaine vie assurée)`],
+  _meritGain:`Mérite +{n}. `, _meritLoss:`Mérite {n}. `,
+  _feed_sausage:`Saucisse de poulet offerte ; les yeux de la cheffe ont brillé.`,
+  _feed_food:`Gamelle remplie ; la cheffe est satisfaite à contrecœur — le plus grand éloge.`,
+  _feed_pet:`Une douce caresse. Elle ne s'est pas dérobée.`,
+  _feed_stray:`Une gamelle laissée pour l'errant à la porte ; les errants se souviennent de toi.`,
+  _feed_paw:`Tu as caressé la patte de la cheffe de loin.`,
+  _feed_oath:`Serment accompli, adhésion active. Maintenant, rentre nourrir le chat.`,
+  _feed_task:`Une pratique terminée ; la cheffe a hoché la tête (en fait elle dort).`,
+  _feed_allTasks:`Présence complète aujourd'hui ! La cheffe l'enregistre personnellement.`,
+  _feed_meow:`Miaou envoyé ; la cheffe a compris et remué la queue.`,
+  _feed_sim:`Prochaine vie de chat générée, organisée par la cheffe elle-même.`,
+  _feed_dharma:`Nom de dharma accordé ; tu es maintenant connu dans le monde des chats.`,
+  _feed_eat:`Analyse des repas terminée ; mérite réglé dans la Salle du Mérite.`,
+  _fullMsg:`<b>Mérite accompli !</b> La cheffe a ouvert un œil et t'a regardé — dans la prochaine vie, tu es un chat. Choisis un foyer avec une cour.`,
+  _fullToast:`🐾 Mérite accompli — chat dans la prochaine vie !`,
+  _pawToast:`Mérite +1 (maintenant {n})`,
+  _feedMsgInitial:`La cheffe dort, mais le mérite est enregistré quand même.`,
+  _fortunes:[
+    [`Grande fortune`,`Dors jusqu'à te réveiller naturellement ; on t'appellera pour manger.`,`Aujourd'hui : reste allongé. Évite : te disputer avec le monde.`],
+    [`Bonne fortune`,`La saucisse de poulet viendra, et la liste de souhaits montera.`,`Les bonnes choses sont dans la gamelle et sur le chemin. Lentement.`],
+    [`Bonne fortune`,`Chaque chat que tu as nourri se souvient de toi.`,`La bonté a un écho ; l'écho d'un chat est juste lent.`],
+    [`Assez bonne`,`Prends le soleil ; la moitié de tes soucis s'évapore.`,`L'autre moitié disparaît après une sieste. Apprends de la cheffe.`],
+    [`Moyenne`,`Si le monde te trompe, jure une fois, puis mange.`,`Après avoir juré, nourris le chat. Le mérite ne doit pas se rompre.`],
+    [`Moyenne`,`Plus tu es pauvre, plus reste stable : tire des tickets gratuits chaque jour.`,`La chance est nulle si tu n'agis jamais.`],
+    [`Grande fortune`,`Ton coussin de la prochaine vie est réservé, près de la fenêtre.`,`Prends bien soin du chat dans cette vie ; laisse le reste à la renaissance.`],
+    [`Assez bonne`,`Le chat dort, donc le foyer est en paix.`,`La paix est la bénédiction. Ne remue rien.`],
+    [`Bonne fortune`,`Fais ce que tu veux ; la cour soutient le ciel.`,`La liberté n'est pas un slogan, c'est la vie quotidienne.`],
+    [`Moyenne`,`Aujourd'hui, évite les cages ; ouvre plutôt une boîte.`,`Sois gentil avec le chat et avec toi-même.`]
+  ],
+  _fortunePlain:`Lecture : `,
+  _defaultName:`Premier Fidèle`,
+  _joinedToast:`🐾 Bienvenue, {name} ! À la prochaine vie, chat.`,
+  _certDate:`Adhésion : {date}`, _certDatePending:`Adhésion : serment en attente`,
+  _oathCopy:`Moi, {name}, je rejoins aujourd'hui l'Église du Vrai Chat. Je jure de prendre soin d'un chat toute ma vie : ne jamais manquer le repas, pas de cage, une gamelle pour les errants. Quand le mérite sera accompli, je renaîtrai en chat — dormir toute la journée, manger de la saucisse de poulet, parcourir la cour. Miaou.`,
+  _copiedNote:`Copié — recrute des fidèles 🐾`, _copyToast:`Serment copié`,
+  _statusFmt:`🕐 {time} · État de la cheffe : {status}`,
+  _status_deep:`profondément endormie, ne pas déranger`,
+  _status_dawn:`s'étire et patrouille dans la cour`,
+  _status_morning:`prend le soleil, attend le petit-déjeuner`,
+  _status_noon:`heure du déjeuner — apparaît à l'heure`,
+  _status_afternoon:`sieste à l'ombre`,
+  _status_evening:`heure du dîner, les yeux brillent`,
+  _status_night:`patrouille de nuit ; errants, attention`,
+  _taskProgress:`Pratique du jour {n}/5`,
+  _allTasksToast:`🐾 Présence complète — bonus de 10 de mérite !`,
+  _badgeToast:`🏅 Badge débloqué : {name}`,
+  _meowUnit:`miaou`,
+  _meowEmpty:`Écris d'abord quelque chose à dire à ton chat`,
+  _meowCopied:`Miaou copié — va parler à ton chat`,
+  _dharma:[`Miaou-Vide`,`Patte-Claire`,`Sommeil-Rond`,`Nourriture-Vient`,`Pelage-Doux`,`Né-de-la-Cour`,`Joie-Saucisse`,`Sans-Cage`,`Bain-de-Soleil`,`Ermite-Queue`],
+  _dharmaToast:`Nom de dharma « {name} », accordé par la cheffe`,
+  _simCoats:[`blanc argenté avec tache signature près de la bouche (édition cheffe)`,`orange, doré à la lumière du soleil`,`tigré, le héros invisible de la cour`,`noir pur ; la nuit, seuls deux yeux`,`smoking, portant un petit costume`,`tricolore, le plus gâté de la famille`],
+  _simHomes:[`un foyer avec une grande cour ; nid en hiver, ombre en été`,`un balcon orienté sud où le coussin reçoit toujours le soleil`,`une famille de magasin de meubles ; griffe le canapé et sois pardonné`,`le foyer d'une grand-mère avec saucisse de poulet sans fin`,`le foyer d'un jeune serviteur avec liberté des boîtes`],
+  _simTitles:[`Chat domestique ordinaire`,`Le chat le plus gâté de la famille`,`Petit tyran de la cour`,`Disciple personnelle de la cheffe`],
+  _simIntro:`Dans la prochaine vie, tu es —`,
+  _simCoatLabel:`Pelage`, _simHomeLabel:`Foyer de renaissance`, _simDayLabel:`Routine de vie de chat`,
+  _simSpot_cushion:`Dormir sur un coussin ensoleillé jusqu'à se réveiller naturellement`,
+  _simSpot_yard:`Patrouiller dans la cour et déclarer sa souveraineté`,
+  _simSpot_bed:`Occuper le centre du lit de l'humain ; les humains dorment au bord`,
+  _simFood_sausage:`Apparaître à l'heure des repas ; saucisse de poulet sans limite`,
+  _simFood_can:`Entendre une boîte s'ouvrir et se téléporter aussitôt`,
+  _simFood_fish:`Petit poisson frais servi ; les moustaches brillent`,
+  _simLife_roam:`Fais ce que tu veux ; la cour est le monde`,
+  _simLife_indoor:`Monarque d'intérieur ; le canapé est le trône, les humains sont sujets`,
+  _simLife_shop:`Superviseur de magasin, dormant sur le comptoir pour la chance`,
+  _simNight:`Parcourir la nuit, rentrer à l'aube pour dormir. Pas de retraite, pas d'être trompé par le monde.`,
+  _certCanvasTitle:`Adhésion à l'Église du Vrai Chat`,
+  _certCanvas1:`Ceci certifie que {name} rejoint volontairement l'Église du Vrai Chat et jure de prendre soin d'un chat toute sa vie : ne jamais manquer le repas, pas de cage, pas d'affection forcée, et une gamelle pour les errants.`,
+  _certCanvas2:`Quand le mérite sera accompli, la renaissance se fera en chat : dormir toute la journée, manger de la saucisse de poulet, parcourir la cour, ne payer aucune retraite et n'être jamais trompé par le monde.`,
+  _certCanvas3:`En cas de départ en cours de route : pas d'enfer — juste humain à nouveau dans la prochaine vie. À chacun son choix.`,
+  _eatSteps:[`Identification de la gamelle et du chat…`,`Analyse du rythme de mastication et de l'appétit…`,`Évaluation de l'assiette vide…`,`La cheffe vérifie ; règlement du mérite…`],
+  _eatScoreLabel:`Score de repas`,
+  _eatVerdicts:[`Offrande rejetée ; le chat s'en va`,`Quelques bouchées à contrecœur ; change le menu`,`Mange bien ; le serviteur réussit`,`Mange avec appétit ; la cheffe hoche la tête`,`Performance d'assiette vide ; le mérite grimpe`,`Extase niveau saucisse ; le style propre de la cheffe`],
+  _eatAdvice:[`Conseil : apporte de la saucisse de poulet, ou joue dix minutes avant les repas.`,`Conseil : mets la gamelle dans un coin tranquille et ne fixe pas du regard.`,`Conseil : garde ce rythme ; ajoute de la saucisse parfois.`,`Conseil : après le repas, laisse-la se laver le visage et dormir.`,`Conseil : photographie ça — c'est du matériel missionnaire.`,`Conseil : ce style de repas mérite un autel ; le double mérite est proche.`],
+  _eatRowAppetite:`Appétit`, _eatRowManners:`Manières à table`, _eatRowClean:`Assiette terminée`, _eatRowLeader:`Satisfaction de la cheffe`,
+  _eatDeltaPlus:`Mérite +{n}, ajouté à la Salle du Mérite (maintenant {total})`,
+  _eatDeltaMinus:`Mérite {n}, retiré dans la Salle du Mérite (maintenant {total})`,
+  _eatPhotoBonus:`Preuve photo : points bonus.`,
+  _eatNoPhoto:`Sans photo, le score est prudent. Photographie le prochain repas.`,
+  _eatToast:`🍚 Analyse des repas : {score} points, mérite {delta}`,
+  _eatHistoryEmpty:`Aucun enregistrement pour l'instant ; lance une analyse et elle apparaîtra ici.`,
+  _eatStateNames:{feast:`Mange de bon cœur`,slow:`Mâche lentement`,picky:`Difficile et hésitante`,clean:`Assiette vide`,sausage:`Extase de saucisse`,wash:`Se lave le visage après`},
+  _langToast:`🐾 Passage au français`
+};
+
+/* ================= Русский ================= */
+var RU = {
+  strip:`Без десятины · Без ада · <b>Наказание за уход: в следующей жизни снова человек</b>`,
+  heroKicker:`Основана глубокой ночью · Святая земля — двор`,
+  heroTitle:`Церковь <span class="cat">Истинной Кошки</span>`,
+  doctrine:`Учение только одно:<br>заботься о кошке всю жизнь — <em>и в следующей жизни сможешь стать кошкой.</em>`,
+  heroSub:`Рай — это не подъём на небо после смерти. Это спать весь день в следующей жизни, получать еду, когда голоден, бегать по двору, не платить пенсионные взносы и никогда не быть обманутым миром. Ритуал вступления — одна куриная сосиска. Десятина — кошачий корм, причём для твоей собственной кошки.`,
+  ctaJoin:`🐾 Вступить в церковь`, ctaHall:`Сначала покормить кошку`, ctaNext:`Предпросмотр следующей жизни`,
+  heroFacts:`<span><b>1</b> глава</span><span><b>1</b> учение</span><span><b>0</b> адов</span><span><b>∞</b> дрём</span>`,
+  altarAlt:`Священный портрет главы kitty: серебристо-белая шерсть, большие жёлто-зелёные глаза, тёмное пятно у рта, сидит на красной подушке, перед ней кошачий корм и куриная сосиска в качестве подношений`,
+  altarCaption:`Глава <b>kitty</b> · пятно у её рта врождённое, а не украденная еда`,
+  promiseH:`Наши три обещания`, promiseSub:`Никаких пустых обещаний — наши пахнут кошачьим кормом`,
+  promise1:`<p class="big">Следующая жизнь: спать весь день</p><p>Чужой рай заставляет петь и работать. Наш — подушка на солнце: проснуться, потянуться, спать дальше. Самая большая мечта — спать весь день — сбывается в один шаг.</p>`,
+  promise2:`<p class="big">Голоден? Еда придёт</p><p>В этой жизни ты кормишь кошку; в следующей человек кормит тебя. Куриная сосиска без конца, ежедневные трапезы и добавки. Заслуги не абстрактны — они хранятся в миске.</p>`,
+  promise3:`<p class="big">Свобода, без клеток</p><p>Ни клетки, ни поводка. Двор — это мир. Делай что хочешь — глава показывает это каждый день, и верующие получат ту же следующую жизнь.</p>`,
+  leaderH:`Глава kitty`,
+  leaderBody:`<p>Серебристо-белая шерсть, большие жёлто-зелёные глаза и особое пятно у рта. Она живёт не в храме, а во дворе. Не принимает поклонения и появляется только к трапезам — именно так ведёт себя истинная богиня: когда ты её ищешь, она спит; когда она ищет тебя, лучше будь на месте.</p><p>Она никогда не проповедует. Целым днём сна она показывает, как хорошо быть кошкой.</p>`,
+  leaderQuote:`«Мяу».<br><span style="font-size:.55em;opacity:.75">— всё учение главы; толкуй сам</span>`,
+  leaderList:`<li><b>Любит</b><span>Куриную сосиску. Официальное подношение при вступлении</span></li><li><b>Не любит</b><span>Лакомства-пасты и яйца. Наказания нет, она просто уходит</span></li><li><b>Привычки</b><span>Спит весь день, появляется к трапезам, ест много, остаётся стройной</span></li><li><b>Святая земля</b><span>Двор и мебельный магазин; гнездо зимой, тень летом</span></li><li><b>Чудо</b><span>Однажды съела двух золотых рыбок. Учение гласит: это было освобождение</span></li>`,
+  rulesH:`Пять заповедей`, rulesSub:`Правил мало, потому что кошки не любят правила`,
+  rule1:`<h3>Без клеток</h3><p>Кошка свободна. Дай ей двор, балкон, целую комнату — никогда тюрьму. Свобода, которую ты даёшь в этой жизни, вернётся в следующей.</p>`,
+  rule2:`<h3>Никогда не опаздывать к трапезе</h3><p>Кошка может опоздать; человек — нет. Миска полна, вода чиста, куриная сосиска готова — ежедневная практика, реальнее молитв.</p>`,
+  rule3:`<h3>Никогда не навязывать ласку</h3><p>Когда она захочет ласки, она придёт; когда не захочет, одно прикосновение — вторжение. Уважать волю кошки — наш единственный ритуал.</p>`,
+  rule4:`<h3>Заботиться всю жизнь</h3><p>Не бросать, не передавать, не колебаться из-за переезда, брака или шерсти. Учение ясно: вся жизнь, ни днём меньше.</p>`,
+  rule5:`<h3>Оставлять миску бездомным кошкам</h3><p>Твоя кошка — глава; уличные кошки — странствующие подвижники. Ещё одна миска у двери, ещё одна строка в книге заслуг, шерсть ярче в следующей жизни.</p>`,
+  hallH:`Зал Заслуг`, hallSub:`Тренируйся здесь; настоящие заслуги начинаются с кормления своей кошки`,
+  meritH:`Подносить главе, накапливать заслуги`, meritHint:`Нажимай, чтобы делать подношения. Достигни 100 заслуг для предпросмотра следующей кошачьей жизни.`,
+  meritUnit:`/ 100 заслуг`,
+  barLabels:`<span>Человек</span><span>Слуга</span><span>Раб кошки</span><span>Полукошка</span><span>Истинная кошка</span>`,
+  feedSausage:`🍗 Куриная сосиска`, feedFood:`🥣 Наполнить миску`, feedPet:`✋ Погладить голову`, feedStray:`🌙 Покормить бездомную ночью`,
+  badgesLabel:`Значки достижений`,
+  badgeFirst:`🐾 Впервые услышал имя кошки`, badgeSausage:`🍗 Даритель сосиски`, badgeStray:`🌙 Ночной кормилец странников`,
+  badgeFortune:`🎋 Спросил кошку`, badgeEat:`📸 Аналитик трапез`, badgeClean:`✨ Посланник чистой тарелки`,
+  badgeOath:`📜 Присягнувший верующий`, badgeFull:`😴 Заслуги полны`,
+  fortuneH:`Кошачий оракул · сегодня`, fortuneHint:`Искренне или нет — работает. Кошке всё равно.`,
+  fortuneInitial:`<div class="grade">Палочки готовы</div><p>Подумай о своей заботе и вытяни одну.</p><p class="plain">Правило толкования: спи, если можешь; ешь, если можешь.</p>`,
+  drawBtn:`🐾 Вытянуть оракул`,
+  eatH:`Анализ заслуг кошачьей трапезы`, eatSub:`Сфотографируй кошку за едой — заслуги рассчитаются на месте`,
+  eatPanelH:`Загрузить сцену трапезы`,
+  eatHint:`Игровой прототип: оценка по выбранному состоянию и данным фото — без настоящего распознавания изображений. Фото показывается только на этой странице и никуда не отправляется.`,
+  uploadLabel:`Нажми, чтобы выбрать фото кошки за едой`,
+  uploadHint:`Работает и без фото; с доказательством — бонусные баллы`,
+  eatRemove:`Сменить фото`,
+  eatStateLabel:`Что твоя кошка делает сейчас?`,
+  stateFeast:`🍚 Ест с аппетитом`, stateSlow:`🍽️ Жуёт медленно`, statePicky:`🤔 Привередничает и сомневается`,
+  stateClean:`✨ Чистая тарелка`, stateSausage:`🍗 Сосисочный экстаз`, stateWash:`🐱 Умывается после еды`,
+  appetiteLabel:`Аппетит`, cleanLabel:`Тарелка доедена`,
+  eatAnalyzeBtn:`🔍 Анализировать и рассчитать заслуги`,
+  eatResultH:`Результат анализа`, eatResultHint:`Чем выше балл трапезы, тем больше заслуг. Привередливость стоит немного — смени подношение и попробуй снова.`,
+  eatInitial:`Анализа ещё нет. Выбери состояние и нажми анализировать; глава проверит сама.`,
+  eatHistoryLabel:`Недавние трапезы`,
+  practiceH:`Ежедневная практика`, practiceSub:`Одно сделал — одно нажал; заслуги приходят сразу`,
+  tasksH:`Практика на сегодня`, tasksHint:`Все пять выполненных дают бонус 10 заслуг. Правило кошки: кормить каждый день.`,
+  task1:`🥣 Наполнить еду и воду`, task2:`🧹 Убрать лоток / святую землю`, task3:`🪶 Поиграть с кошкой 10 минут`,
+  task4:`🚪 Проверить двери, окна и безопасность`, task5:`🌙 Оставить миску бездомной кошке`,
+  meowH:`Переводчик на мяу`, meowHint:`Преврати слова в кошачий язык. Глава понимает; люди — нет.`,
+  meowPlaceholder:`напр. Твоя сосиска здесь, иди есть`,
+  meowBtn:`🐾 Перевести на мяу`, meowCopyBtn:`📋 Скопировать мяу`,
+  meowInitial:`Мяу мяу мяу… (перевод появится здесь)`,
+  joinH:`Ритуал вступления`, joinSub:`Одобрение не требуется; работает, пока глава спит`,
+  nameLabel:`Твоё имя (или прозвище)`, namePlaceholder:`напр. Первый Верующий`,
+  dharmaBtn:`🎲 Нет идей? Вытянуть имя дхармы`,
+  oathBtn:`Присягнуть и получить членство`,
+  oathHint:`Ритуал: ввести имя → присягнуть → пойти домой и покормить кошку. Третий шаг важнее всего.`,
+  certTitle:`Членство в Церкви Истинной Кошки`, certSub:`CERTIFICATE OF CAT`,
+  certP1a:`Настоящим удостоверяется, что`, certP1b:`добровольно вступает в Церковь Истинной Кошки и клянётся заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, без навязанной ласки и с миской для бездомных.`,
+  certP2:`Когда заслуги будут полны, последует перерождение кошкой: спать весь день, есть куриную сосиску, бегать по двору, не платить пенсионные взносы и никогда не быть обманутым миром.`,
+  certP3:`При уходе на полпути: никакого ада, никакого божественного наказания — просто в следующей жизни снова человек. Выбор за каждым.`,
+  copyBtn:`📋 Скопировать клятву`, downloadBtn:`🖼️ Скачать изображение удостоверения`,
+  copyNote:`Отправь другу; завербуй его в следующую кошачью жизнь`,
+  nextH:`Симулятор следующей кошачьей жизни`, nextSub:`Предпросмотр перерождения — больше заслуг, лучше обращение`,
+  simH:`Выбери предпочтения кошачьей жизни`, simHint:`Глава устроит твою следующую жизнь по твоему выбору и текущим заслугам.`,
+  groupSpot:`😴 Святое место сна`, spotCushion:`Солнечная подушка`, spotYard:`Большой двор`, spotBed:`Кровать человека`,
+  groupFood:`🍗 Пищевая вера`, foodSausage:`Куриная сосиска`, foodCan:`Консервы`, foodFish:`Свежая рыбка`,
+  groupLife:`🌿 Путь кошачьей жизни`, lifeRoam:`Свободный странник`, lifeIndoor:`Домашний монарх`, lifeShop:`Надзиратель магазина`,
+  simBtn:`🐾 Сгенерировать мою следующую кошачью жизнь`,
+  simResultH:`Предпросмотр перерождения`, simResultHint:`Не нравится? Перетяни — но при малых заслугах перетягивания похожи.`,
+  simInitial:`Твоя следующая жизнь ещё не сгенерирована. Выбери предпочтения и нажми сгенерировать.`,
+  historyH:`История церкви`, historySub:`Древние корни, основана этой ночью`,
+  hist1:`<span class="when">ок. 3000 г. до н. э. · Древний Египет</span><h3>Бастет: первое обожествление кошки</h3><p>Египтяне почитали кошку как богиню Бастет; держать кошку было поклонением, семьи брили брови в трауре, а мумии кошек приносили в храмы. Сотни тысяч приходили на её праздник — люди всегда знали, кто главный; неполным было только учение.</p>`,
+  hist2:`<span class="when">Следующие тысячелетия · Весь мир</span><h3>Эпоха странников</h3><p>Без названия церкви и членства миллиарды слуг тихо служили своим кошкам: покупали еду, убирали лоток, отдавали половину кровати. Они не знали, что подвизаются; они знали только: когда кошка зовёт, ты встаёшь.</p>`,
+  hist3:`<span class="when">28 дек. 2026, глубокая ночь · Двор в Цзинине</span><h3>Основана Церковь Истинной Кошки</h3><p>Глубокой ночью кто-то вздохнул: «Быть кошкой, должно быть, здорово», — и пробудился: заботься о кошке всю жизнь, и в следующей станешь кошкой. Глава kitty спала, была избрана главой и не возразила — молчание означает согласие; таков кошачий обычай.</p>`,
+  hist4:`<span class="when">Будущее · Следующая жизнь</span><h3>Все верующие перерождаются кошками</h3><p>Тогда церковь достигнет конечной цели: верующих не останется, потому что все станут теми, кому служат. Учение замкнёт круг; заслуги будут полны.</p>`,
+  compareH:`Почему Церковь Истинной Кошки`, compareSub:`Сравни три — кошка побеждает`,
+  compareOther:`<h3>Некоторые другие церкви</h3><dl><div><dt>Рай</dt><dd>Вверх после смерти, много правил</dd></div><div><dt>Десятина</dt><dd>Десять процентов дохода организации</dd></div><div><dt>Наказание за уход</dt><dd>Ад, навсегда</dd></div><div><dt>Как выглядит бог</dt><dd>Никто не видел</dd></div><div><dt>Ритуал вступления</dt><dd>Слои проверок и клятв верности</dd></div></dl>`,
+  compareUs:`<h3>🐾 Церковь Истинной Кошки</h3><dl><div><dt>Рай</dt><dd>Быть кошкой в следующей жизни, спать весь день</dd></div><div><dt>Десятина</dt><dd>Кошачий корм — для твоей собственной кошки</dd></div><div><dt>Наказание за уход</dt><dd>В следующей жизни снова человек, и всё</dd></div><div><dt>Как выглядит бог</dt><dd>Во дворе, появляется к трапезам</dd></div><div><dt>Ритуал вступления</dt><dd>Дать одну куриную сосиску</dd></div></dl>`,
+  faqH:`Вопросы верующих`, faqSub:`Глава не отвечает; отвечает учение`,
+  faq1:`<summary>У меня ещё нет кошки. Можно вступить?</summary><p>Да. Возьми кошку из приюта или начни кормить бездомных, чтобы накапливать заслуги. Учение говорит только «заботься о кошке всю жизнь» — не с какого дня. Начать сегодня — идеально.</p>`,
+  faq2:`<summary>Я собачник. Меня исключат?</summary><p>Нет. Верующие-собачники в следующей жизни, вероятно, станут собаками — верными и тёплыми, тоже неплохо. Мы просто не гарантируем поставки куриной сосиски; договаривайся с собаками.</p>`,
+  faq3:`<summary>Моя кошка не ласковая. Мне не хватает заслуг?</summary><p>Нет. Дистанция — кошачья природа, а не наказание. Если она спит в твоём дворе и появляется к трапезам, это высшее признание. Продолжай кормить; заслуги записываются.</p>`,
+  faq4:`<summary>Почему анализ трапезы вычел мои заслуги?</summary><p>Твоя кошка привередничала, подношение не пришлось ей по вкусу, поэтому глава вычитает немного. Принеси куриную сосиску, дождись еды с аппетитом или чистой тарелки, проанализируй снова — и заслуги вернутся с процентами.</p>`,
+  faq5:`<summary>Уход на полпути — правда без ада?</summary><p>Правда. Худший результат — в следующей жизни снова человек: работа, пенсионные взносы, быть обманутым миром. Подумай хорошо — это самое мягкое наказание во вселенной.</p>`,
+  faq6:`<summary>Можно выбрать окрас в следующей жизни?</summary><p>Чем полнее заслуги, тем ярче шерсть. Тот, кто по-настоящему заботится о кошке всю жизнь, вероятно станет самой избалованной кошкой семьи, возможно с фирменным пятном у рта. Точный стиль устроит глава.</p>`,
+  faq7:`<summary>Эта церковь всерьёз?</summary><p>Учение — шутка; заботиться о кошке всю жизнь — всерьёз. Отнесись к этой части серьёзно и оставь следующую жизнь кошке.</p>`,
+  footerCalli:`Заботься о кошке всю жизнь<br>Стань кошкой в следующей`,
+  footerP:`Церковь Истинной Кошки · Глава kitty · Святая земля — двор; где есть кошка, там святая земля.`,
+  footerTiny:`Мы не берём ни денег, ни налогов, только куриную сосиску — дай её напрямую своей кошке.`,
+  _title:`Церковь Истинной Кошки · Заботься о кошке всю жизнь, стань кошкой в следующей`,
+  _desc:`Церковь Истинной Кошки: заботься о кошке всю жизнь — и в следующей сможешь стать кошкой. Глава kitty; ритуал вступления: одна куриная сосиска.`,
+  _pawAria:`Погладить главу, заслуги +1`,
+  _langNavLabel:`Выбрать язык`, _meritBarLabel:`Прогресс заслуг`,
+  _rankLabel:`Текущий ранг: `,
+  _ranks:[`Обычный человек`,`Верующий-новичок`,`Слуга кошки`,`Старший раб кошки`,`Полукошка (боится воды, любит солнце)`,`Истинная кошка (следующая жизнь обеспечена)`],
+  _meritGain:`Заслуги +{n}. `, _meritLoss:`Заслуги {n}. `,
+  _feed_sausage:`Куриная сосиска поднесена; глаза главы загорелись.`,
+  _feed_food:`Миска наполнена; глава неохотно довольна — высшая похвала.`,
+  _feed_pet:`Нежное поглаживание. Она не увернулась.`,
+  _feed_stray:`Миска оставлена бездомной кошке у двери; странники помнят тебя.`,
+  _feed_paw:`Ты погладил лапу главы издалека.`,
+  _feed_oath:`Клятва завершена, членство активно. Теперь иди домой и покорми кошку.`,
+  _feed_task:`Одна практика выполнена; глава кивнула (на самом деле спит).`,
+  _feed_allTasks:`Полная посещаемость сегодня! Глава записывает лично.`,
+  _feed_meow:`Мяу отправлено; глава поняла и дёрнула хвостом.`,
+  _feed_sim:`Следующая кошачья жизнь сгенерирована, устроена самой главой.`,
+  _feed_dharma:`Имя дхармы даровано; теперь тебя знают в кошачьем мире.`,
+  _feed_eat:`Анализ трапезы завершён; заслуги рассчитаны в Зале Заслуг.`,
+  _fullMsg:`<b>Заслуги полны!</b> Глава открыла один глаз и посмотрела на тебя — в следующей жизни ты кошка. Выбери дом с двором.`,
+  _fullToast:`🐾 Заслуги полны — кошка в следующей жизни!`,
+  _pawToast:`Заслуги +1 (сейчас {n})`,
+  _feedMsgInitial:`Глава спит, но заслуги всё равно записываются.`,
+  _fortunes:[
+    [`Великая удача`,`Спи, пока не проснёшься сам; тебя позовут есть.`,`Сегодня: лежи плашмя. Избегай: спорить с миром.`],
+    [`Удача`,`Куриная сосиска придёт, и список желаний вырастет.`,`Хорошее — в миске и в пути. Медленно.`],
+    [`Удача`,`Каждая кошка, которую ты кормил, помнит тебя.`,`Доброта имеет эхо; эхо кошки просто медленное.`],
+    [`Неплохо`,`Позагорай; половина забот испарится.`,`Другая половина исчезнет после дрёмы. Учись у главы.`],
+    [`Средне`,`Если мир тебя обманывает, выругайся раз, потом ешь.`,`После ругани покорми кошку. Заслуги не должны прерываться.`],
+    [`Средне`,`Чем беднее, тем устойчивее: тяни бесплатные билеты каждый день.`,`Удача равна нулю, если никогда не действовать.`],
+    [`Великая удача`,`Твоя подушка следующей жизни забронирована, у окна.`,`Просто хорошо заботься о кошке в этой жизни; остальное оставь перерождению.`],
+    [`Неплохо`,`Кошка спит, значит дома мир.`,`Мир — это благословение. Ничего не вороши.`],
+    [`Удача`,`Делай что хочешь; двор держит небо.`,`Свобода — не лозунг, а повседневность.`],
+    [`Средне`,`Сегодня избегай клеток; открой вместо этого консервы.`,`Будь добр к кошке и к себе.`]
+  ],
+  _fortunePlain:`Толкование: `,
+  _defaultName:`Первый Верующий`,
+  _joinedToast:`🐾 Добро пожаловать, {name}! До следующей жизни, кошка.`,
+  _certDate:`Вступление: {date}`, _certDatePending:`Вступление: клятва ожидается`,
+  _oathCopy:`Я, {name}, сегодня вступаю в Церковь Истинной Кошки. Клянусь заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, с миской для бездомных. Когда заслуги будут полны, я перерожусь кошкой — спать весь день, есть куриную сосиску, бегать по двору. Мяу.`,
+  _copiedNote:`Скопировано — вербуй верующих 🐾`, _copyToast:`Клятва скопирована`,
+  _statusFmt:`🕐 {time} · Состояние главы: {status}`,
+  _status_deep:`крепко спит, не беспокоить`,
+  _status_dawn:`потягивается и патрулирует двор`,
+  _status_morning:`загорает, ждёт завтрака`,
+  _status_noon:`время обеда — появляется вовремя`,
+  _status_afternoon:`дрёма в тени`,
+  _status_evening:`время ужина, глаза горят`,
+  _status_night:`ночной патруль; странники, внимание`,
+  _taskProgress:`Практика на сегодня {n}/5`,
+  _allTasksToast:`🐾 Полная посещаемость — бонус 10 заслуг!`,
+  _badgeToast:`🏅 Значок разблокирован: {name}`,
+  _meowUnit:`мяу`,
+  _meowEmpty:`Сначала напиши что-нибудь своей кошке`,
+  _meowCopied:`Мяу скопировано — иди говорить с кошкой`,
+  _dharma:[`Мяу-Пустота`,`Светлая-Лапка`,`Круглый-Сон`,`Еда-Идёт`,`Гладкая-Шерсть`,`Рождённый-Двором`,`Радость-Сосиски`,`Без-Клетки`,`Солнцепоклонник`,`Отшельник-Хвост`],
+  _dharmaToast:`Имя дхармы «{name}», даровано главой`,
+  _simCoats:[`серебристо-белая с фирменным пятном у рта (издание главы)`,`рыжая, золотая на солнце`,`полосатая, невидимый герой двора`,`чисто чёрная; ночью только два глаза`,`смокинг, носит маленький костюм`,`трёхцветная, самая избалованная в семье`],
+  _simHomes:[`дом с большим двором; гнездо зимой, тень летом`,`балкон на юг, где подушка всегда на солнце`,`семья мебельного магазина; царапай диван — и простят`,`дом бабушки с бесконечной куриной сосиской`,`дом молодого слуги со свободой консервов`],
+  _simTitles:[`Обычная домашняя кошка`,`Самая избалованная кошка семьи`,`Маленький тиран двора`,`Личная ученица главы`],
+  _simIntro:`В следующей жизни ты —`,
+  _simCoatLabel:`Шерсть`, _simHomeLabel:`Дом перерождения`, _simDayLabel:`Распорядок кошачьей жизни`,
+  _simSpot_cushion:`Спать на солнечной подушке, пока не проснёшься сам`,
+  _simSpot_yard:`Патрулировать двор и заявлять о суверенитете`,
+  _simSpot_bed:`Занять центр кровати человека; люди спят с краю`,
+  _simFood_sausage:`Появляться к трапезам; куриная сосиска без предела`,
+  _simFood_can:`Услышать открытие консервов и мгновенно телепортироваться`,
+  _simFood_fish:`Свежая рыбка подана; усы блестят`,
+  _simLife_roam:`Делай что хочешь; двор — это мир`,
+  _simLife_indoor:`Домашний монарх; диван — трон, люди — подданные`,
+  _simLife_shop:`Надзиратель магазина, спит на прилавке ради удачи`,
+  _simNight:`Бродить ночью, возвращаться на рассвете спать. Без пенсионных взносов, без обмана миром.`,
+  _certCanvasTitle:`Членство в Церкви Истинной Кошки`,
+  _certCanvas1:`Настоящим удостоверяется, что {name} добровольно вступает в Церковь Истинной Кошки и клянётся заботиться о кошке всю жизнь: никогда не опаздывать к трапезе, без клеток, без навязанной ласки и с миской для бездомных.`,
+  _certCanvas2:`Когда заслуги будут полны, последует перерождение кошкой: спать весь день, есть куриную сосиску, бегать по двору, не платить пенсионные взносы и никогда не быть обманутым миром.`,
+  _certCanvas3:`При уходе на полпути: никакого ада — просто в следующей жизни снова человек. Выбор за каждым.`,
+  _eatSteps:[`Распознавание миски и кошки…`,`Анализ ритма жевания и аппетита…`,`Оценка чистой тарелки…`,`Глава проверяет; расчёт заслуг…`],
+  _eatScoreLabel:`Балл трапезы`,
+  _eatVerdicts:[`Подношение отвергнуто; кошка уходит`,`Несколько неохотных кусочков; смени меню`,`Ест хорошо; слуга проходит`,`Ест с аппетитом; глава кивает`,`Выступление чистой тарелки; заслуги растут`,`Экстаз уровня сосиски; собственный стиль главы`],
+  _eatAdvice:[`Совет: принеси куриную сосиску или поиграй десять минут перед едой.`,`Совет: поставь миску в тихий угол и не смотри пристально.`,`Совет: держи этот ритм; иногда добавляй сосиску.`,`Совет: после еды дай ей умыться и поспать.`,`Совет: сфотографируй это — это миссионерский материал.`,`Совет: такой стиль еды заслуживает алтаря; двойные заслуги близки.`],
+  _eatRowAppetite:`Аппетит`, _eatRowManners:`Манеры за столом`, _eatRowClean:`Тарелка доедена`, _eatRowLeader:`Удовлетворённость главы`,
+  _eatDeltaPlus:`Заслуги +{n}, добавлено в Зал Заслуг (сейчас {total})`,
+  _eatDeltaMinus:`Заслуги {n}, вычтено в Зале Заслуг (сейчас {total})`,
+  _eatPhotoBonus:`Фотодоказательство: бонусные баллы.`,
+  _eatNoPhoto:`Без фото балл осторожный. Сфотографируй следующую трапезу.`,
+  _eatToast:`🍚 Анализ трапезы: {score} баллов, заслуги {delta}`,
+  _eatHistoryEmpty:`Записей пока нет; проведи анализ, и он появится здесь.`,
+  _eatStateNames:{feast:`Ест с аппетитом`,slow:`Жуёт медленно`,picky:`Привередничает и сомневается`,clean:`Чистая тарелка`,sausage:`Сосисочный экстаз`,wash:`Умывается после еды`},
+  _langToast:`🐾 Переключено на русский`
+};
+
+/* ================= Português ================= */
+var PT = {
+  strip:`Sem dízimo · Sem inferno · <b>Punição por sair: humano de novo na próxima vida</b>`,
+  heroKicker:`Fundada no meio da noite · Terra santa: o quintal`,
+  heroTitle:`Igreja do <span class="cat">Gato Verdadeiro</span>`,
+  doctrine:`Uma só doutrina:<br>cuide de um gato a vida inteira, <em>e na próxima vida você poderá ser um gato.</em>`,
+  heroSub:`O céu não é subir depois de morrer. É dormir o dia todo na próxima vida, ser alimentado quando tiver fome, correr pelo quintal, não pagar aposentadoria e nunca ser enganado pelo mundo. O ritual de entrada é uma salsicha de frango. O dízimo é ração — para o seu próprio gato.`,
+  ctaJoin:`🐾 Entrar para a Igreja`, ctaHall:`Primeiro alimentar o gato`, ctaNext:`Prévia da minha próxima vida`,
+  heroFacts:`<span><b>1</b> líder</span><span><b>1</b> doutrina</span><span><b>0</b> infernos</span><span><b>∞</b> sonecas</span>`,
+  altarAlt:`Retrato sagrado da líder kitty: pelagem branco-prateada, grandes olhos verde-amarelados, uma mancha escura ao lado da boca, sentada em uma almofada vermelha com ração e salsicha de frango como oferendas`,
+  altarCaption:`Líder <b>kitty</b> · a mancha ao lado da boca é natural, não é comida roubada`,
+  promiseH:`Nossas três promessas`, promiseSub:`Sem promessas vazias — as nossas têm gosto de ração`,
+  promise1:`<p class="big">Próxima vida: dormir o dia todo</p><p>Outros céus fazem você cantar e trabalhar. O nosso é uma almofada ao sol: acordar, espreguiçar, dormir de novo. O maior sonho — dormir o dia todo — realizado em um passo.</p>`,
+  promise2:`<p class="big">Fome? A comida chega</p><p>Nesta vida você alimenta o gato; na próxima, um humano alimenta você. Salsicha de frango sem fim, refeições diárias e extras. O mérito não é abstrato: fica guardado na tigela.</p>`,
+  promise3:`<p class="big">Liberdade, sem gaiolas</p><p>Sem gaiola, sem coleira. O quintal é o mundo. Faça o que quiser — a líder demonstra isso todos os dias, e os fiéis recebem a mesma próxima vida.</p>`,
+  leaderH:`Líder kitty`,
+  leaderBody:`<p>Pelagem branco-prateada, grandes olhos verde-amarelados e uma mancha inconfundível ao lado da boca. Ela não mora em um templo, mas no quintal. Não aceita adoração e só aparece na hora das refeições — exatamente como uma verdadeira deusa: quando você a procura, ela dorme; quando ela procura você, é melhor você estar lá.</p><p>Ela nunca prega. Mostra, com um dia inteiro de sono, como é bom ser um gato.</p>`,
+  leaderQuote:`“Miau.”<br><span style="font-size:.55em;opacity:.75">— todo o ensinamento da líder; interprete você mesmo</span>`,
+  leaderList:`<li><b>Adora</b><span>Salsicha de frango. A oferenda oficial de entrada</span></li><li><b>Não gosta</b><span>Petiscos cremosos e ovos. Sem punição, ela só vai embora</span></li><li><b>Hábitos</b><span>Dorme o dia todo, aparece nas refeições, come muito, continua magra</span></li><li><b>Terra santa</b><span>O quintal e a loja de móveis; ninho no inverno, sombra no verão</span></li><li><b>Milagre</b><span>Uma vez comeu dois peixinhos dourados. A doutrina diz: foi libertação</span></li>`,
+  rulesH:`Os cinco preceitos`, rulesSub:`Poucas regras, porque gatos não gostam de regras`,
+  rule1:`<h3>Sem gaiolas</h3><p>Um gato é livre. Dê a ela um quintal, uma varanda, um cômodo inteiro — nunca uma prisão. A liberdade que você dá nesta vida volta na próxima.</p>`,
+  rule2:`<h3>Nunca falte à refeição</h3><p>O gato pode atrasar; o humano, não. Tigela cheia, água limpa, salsicha de frango pronta — a prática diária, mais real que rezar.</p>`,
+  rule3:`<h3>Nunca force o carinho</h3><p>Quando ela quiser carinho, ela vem; quando não quiser, um toque é invasão. Respeitar a vontade do gato é nosso único ritual.</p>`,
+  rule4:`<h3>Cuide a vida inteira</h3><p>Sem abandonar, sem passar adiante, sem hesitar por mudança, casamento ou pelos. A doutrina é clara: a vida inteira, nem um dia a menos.</p>`,
+  rule5:`<h3>Deixe uma tigela para os gatos de rua</h3><p>Seu gato é a líder; os gatos da rua são cultivadores errantes. Uma tigela a mais na porta, uma linha a mais no livro do mérito, pelagem mais brilhante na próxima vida.</p>`,
+  hallH:`Salão do Mérito`, hallSub:`Pratique aqui; o mérito de verdade começa alimentando seu próprio gato`,
+  meritH:`Oferecer à líder, ganhar mérito`, meritHint:`Toque para fazer oferendas. Chegue a 100 de mérito para a prévia da sua próxima vida de gato.`,
+  meritUnit:`/ 100 de mérito`,
+  barLabels:`<span>Humano</span><span>Servo</span><span>Escravo do gato</span><span>Meio gato</span><span>Gato verdadeiro</span>`,
+  feedSausage:`🍗 Salsicha de frango`, feedFood:`🥣 Encher a tigela`, feedPet:`✋ Acariciar a cabeça`, feedStray:`🌙 Alimentar um gato de rua à noite`,
+  badgesLabel:`Distintivos de conquista`,
+  badgeFirst:`🐾 Ouviu o nome do gato pela primeira vez`, badgeSausage:`🍗 Doador de salsicha`, badgeStray:`🌙 Alimentador noturno dos errantes`,
+  badgeFortune:`🎋 Perguntou ao gato`, badgeEat:`📸 Analista de refeições`, badgeClean:`✨ Enviado do prato limpo`,
+  badgeOath:`📜 Fiel juramentado`, badgeFull:`😴 Mérito completo`,
+  fortuneH:`Oráculo do gato · hoje`, fortuneHint:`Sincero ou não, funciona. O gato não se importa.`,
+  fortuneInitial:`<div class="grade">Os palitos estão prontos</div><p>Pense no seu problema e tire um.</p><p class="plain">Regra de leitura: durma se puder, coma se puder.</p>`,
+  drawBtn:`🐾 Tirar um oráculo`,
+  eatH:`Análise de mérito das refeições do gato`, eatSub:`Fotografe seu gato comendo; o mérito é liquidado na hora`,
+  eatPanelH:`Enviar a cena da refeição`,
+  eatHint:`Um protótipo divertido: estimado pelo estado escolhido e pelas informações da foto — sem reconhecimento real de imagem. Sua foto só aparece nesta página, nunca é enviada.`,
+  uploadLabel:`Toque para escolher uma foto do seu gato comendo`,
+  uploadHint:`Funciona sem foto; com prova, pontos bônus`,
+  eatRemove:`Trocar foto`,
+  eatStateLabel:`O que seu gato está fazendo agora?`,
+  stateFeast:`🍚 Comendo com vontade`, stateSlow:`🍽️ Mastigando devagar`, statePicky:`🤔 Exigente e hesitante`,
+  stateClean:`✨ Prato limpo`, stateSausage:`🍗 Êxtase de salsicha`, stateWash:`🐱 Lavando o rosto depois`,
+  appetiteLabel:`Apetite`, cleanLabel:`Prato terminado`,
+  eatAnalyzeBtn:`🔍 Analisar e liquidar mérito`,
+  eatResultH:`Resultado da análise`, eatResultHint:`Quanto maior a pontuação da refeição, mais mérito. Ser exigente custa um pouco — troque a oferenda e tente de novo.`,
+  eatInitial:`Ainda sem análise. Escolha um estado e toque em analisar; a líder vai conferir pessoalmente.`,
+  eatHistoryLabel:`Refeições recentes`,
+  practiceH:`Prática diária`, practiceSub:`Terminou uma, toque em uma; o mérito chega na hora`,
+  tasksH:`Prática de hoje`, tasksHint:`As cinco concluídas dão bônus de 10 de mérito. A regra do gato: alimentar todos os dias.`,
+  task1:`🥣 Encher comida e água`, task2:`🧹 Limpar a caixa de areia / terra santa`, task3:`🪶 Brincar 10 minutos com seu gato`,
+  task4:`🚪 Conferir portas, janelas e segurança`, task5:`🌙 Deixar uma tigela para um gato de rua`,
+  meowH:`Tradutor para miau`, meowHint:`Transforme suas palavras em língua de gato. A líder entende; os humanos, não.`,
+  meowPlaceholder:`ex. Sua salsicha chegou, vem comer`,
+  meowBtn:`🐾 Traduzir para miau`, meowCopyBtn:`📋 Copiar miau`,
+  meowInitial:`Miau miau miau… (a tradução aparece aqui)`,
+  joinH:`Ritual de entrada`, joinSub:`Sem aprovação; funciona enquanto a líder dorme`,
+  nameLabel:`Seu nome (ou apelido)`, namePlaceholder:`ex. Primeiro Fiel`,
+  dharmaBtn:`🎲 Sem ideia? Tirar um nome dharma`,
+  oathBtn:`Jurar e receber a filiação`,
+  oathHint:`Ritual: digitar o nome → jurar → ir para casa alimentar o gato. O terceiro passo é o que importa.`,
+  certTitle:`Filiação à Igreja do Gato Verdadeiro`, certSub:`CERTIFICATE OF CAT`,
+  certP1a:`Isto certifica que`, certP1b:`entra voluntariamente para a Igreja do Gato Verdadeiro e jura cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, sem carinho forçado e com uma tigela para os gatos de rua.`,
+  certP2:`Quando o mérito estiver completo, o renascimento será como gato: dormir o dia todo, comer salsicha de frango, correr pelo quintal, não pagar aposentadoria e nunca ser enganado pelo mundo.`,
+  certP3:`Se sair no meio do caminho: sem inferno, sem punição divina — só humano de novo na próxima vida. A escolha é de cada um.`,
+  copyBtn:`📋 Copiar o juramento`, downloadBtn:`🖼️ Baixar imagem do certificado`,
+  copyNote:`Envie para um amigo; recrute-o para a próxima vida de gato`,
+  nextH:`Simulador da próxima vida de gato`, nextSub:`Prévia do seu renascimento — mais mérito, melhor tratamento`,
+  simH:`Escolha suas preferências de vida de gato`, simHint:`A líder organizará sua próxima vida conforme suas escolhas e seu mérito atual.`,
+  groupSpot:`😴 Lugar sagrado para dormir`, spotCushion:`Almofada ensolarada`, spotYard:`Quintal grande`, spotBed:`A cama do humano`,
+  groupFood:`🍗 Fé alimentar`, foodSausage:`Salsicha de frango`, foodCan:`Comida enlatada`, foodFish:`Peixinho fresco`,
+  groupLife:`🌿 Caminho da vida de gato`, lifeRoam:`Errante livre`, lifeIndoor:`Monarca de interior`, lifeShop:`Supervisor de loja`,
+  simBtn:`🐾 Gerar minha próxima vida de gato`,
+  simResultH:`Prévia do renascimento`, simResultHint:`Não gostou? Tire de novo — mas com pouco mérito, os resultados se parecem.`,
+  simInitial:`Sua próxima vida ainda não foi gerada. Escolha as preferências e toque em gerar.`,
+  historyH:`História da Igreja`, historySub:`Raízes antigas, fundada esta noite`,
+  hist1:`<span class="when">c. 3000 a.C. · Egito Antigo</span><h3>Bastet: a primeira divinização do gato</h3><p>Os egípcios adoravam o gato como a deusa Bastet; ter um gato era adoração, as famílias raspavam as sobrancelhas em luto e múmias de gatos eram oferecidas nos templos. Centenas de milhares iam ao festival dela — os humanos sempre souberam quem manda; só a doutrina estava incompleta.</p>`,
+  hist2:`<span class="when">Os milênios seguintes · Mundo inteiro</span><h3>A era dos errantes</h3><p>Sem nome de igreja nem filiação, bilhões de servos serviam em silêncio aos seus gatos: comprar ração, limpar a areia, entregar metade da cama. Não sabiam que cultivavam; só sabiam que, quando o gato chama, você se levanta.</p>`,
+  hist3:`<span class="when">28 dez 2026, madrugada · Um quintal em Jining</span><h3>Funda-se a Igreja do Gato Verdadeiro</h3><p>No meio da noite, alguém suspirou: “Ser um gato deve ser ótimo”, e despertou: cuide de um gato a vida inteira e na próxima você se tornará um gato. A líder kitty dormia, foi eleita líder e não se opôs — silêncio é consentimento; esse é o costume dos gatos.</p>`,
+  hist4:`<span class="when">O futuro · Próxima vida</span><h3>Todos os fiéis renascidos como gatos</h3><p>Então a Igreja alcançará seu objetivo final: não restará nenhum fiel, porque todos terão se tornado aqueles que são servidos. A doutrina fecha o círculo; o mérito se completa.</p>`,
+  compareH:`Por que escolher a Igreja do Gato Verdadeiro`, compareSub:`Compare três, o gato vence`,
+  compareOther:`<h3>Algumas outras igrejas</h3><dl><div><dt>Céu</dt><dd>Subir depois de morrer, muitas regras</dd></div><div><dt>Dízimo</dt><dd>Dez por cento da renda para a organização</dd></div><div><dt>Punição por sair</dt><dd>Inferno, para sempre</dd></div><div><dt>Como deus se parece</dt><dd>Ninguém viu</dd></div><div><dt>Ritual de entrada</dt><dd>Camadas de exame e juramentos de lealdade</dd></div></dl>`,
+  compareUs:`<h3>🐾 Igreja do Gato Verdadeiro</h3><dl><div><dt>Céu</dt><dd>Ser gato na próxima vida, dormir o dia todo</dd></div><div><dt>Dízimo</dt><dd>Ração — para o seu próprio gato</dd></div><div><dt>Punição por sair</dt><dd>Humano de novo na próxima vida, só isso</dd></div><div><dt>Como deus se parece</dt><dd>No quintal, aparece na hora das refeições</dd></div><div><dt>Ritual de entrada</dt><dd>Dar uma salsicha de frango</dd></div></dl>`,
+  faqH:`Perguntas dos fiéis`, faqSub:`A líder não responde; a doutrina, sim`,
+  faq1:`<summary>Ainda não tenho gato. Posso entrar?</summary><p>Pode. Adote um, ou comece alimentando gatos de rua para ganhar mérito. A doutrina só diz “cuide de um gato a vida inteira” — não a partir de que dia. Começar hoje é perfeito.</p>`,
+  faq2:`<summary>Sou de cachorros. Serei excluído?</summary><p>Não. Fiéis de cachorros provavelmente serão cachorros na próxima vida — leais e calorosos, também é bom. Só não garantimos o fornecimento de salsicha de frango; negocie com os cachorros.</p>`,
+  faq3:`<summary>Meu gato não é carinhoso. Falta-me mérito?</summary><p>Não. A distância é natureza felina, não punição. Se ela dorme no seu quintal e aparece nas refeições, esse é o maior reconhecimento. Continue alimentando; o mérito é registrado.</p>`,
+  faq4:`<summary>Por que a análise de refeições tirou meu mérito?</summary><p>Seu gato foi exigente, a oferenda não era do gosto dela, então a líder desconta um pouco. Traga salsicha de frango, espere ela comer com vontade ou limpar o prato, analise de novo e o mérito volta com juros.</p>`,
+  faq5:`<summary>Sair no meio do caminho — de verdade sem inferno?</summary><p>De verdade. O pior resultado é ser humano de novo na próxima vida: trabalho, aposentadoria, ser enganado pelo mundo. Pense bem — é a punição mais suave do universo.</p>`,
+  faq6:`<summary>Posso escolher minha cor de pelagem na próxima vida?</summary><p>Quanto mais completo o mérito, mais brilhante a pelagem. Quem cuida de verdade de um gato a vida inteira provavelmente será o gato mais mimado da família, talvez com uma mancha característica ao lado da boca. O estilo exato é organizado pela líder.</p>`,
+  faq7:`<summary>Esta Igreja é séria?</summary><p>A doutrina é uma brincadeira; cuidar de um gato a vida inteira é sério. Leve essa parte a sério e deixe a próxima vida para o gato.</p>`,
+  footerCalli:`Cuide de um gato a vida inteira<br>Seja um gato na próxima`,
+  footerP:`Igreja do Gato Verdadeiro · Líder kitty · A terra santa é o quintal; onde há um gato, há terra santa.`,
+  footerTiny:`Não aceitamos dinheiro nem impostos, só salsicha de frango — dê diretamente ao seu gato.`,
+  _title:`Igreja do Gato Verdadeiro · Cuide de um gato a vida inteira, seja um gato na próxima`,
+  _desc:`Igreja do Gato Verdadeiro: cuide de um gato a vida inteira e na próxima você poderá ser um gato. Líder kitty; ritual de entrada: uma salsicha de frango.`,
+  _pawAria:`Acariciar a líder, mérito +1`,
+  _langNavLabel:`Escolher idioma`, _meritBarLabel:`Progresso do mérito`,
+  _rankLabel:`Posto atual: `,
+  _ranks:[`Humano comum`,`Fiel novato`,`Servo do gato`,`Escravo veterano do gato`,`Meio gato (teme água, ama o sol)`,`Gato verdadeiro (próxima vida garantida)`],
+  _meritGain:`Mérito +{n}. `, _meritLoss:`Mérito {n}. `,
+  _feed_sausage:`Salsicha de frango oferecida; os olhos da líder brilharam.`,
+  _feed_food:`Tigela enchida; a líder está satisfeita a contragosto — o maior elogio.`,
+  _feed_pet:`Um carinho suave. Ela não se esquivou.`,
+  _feed_stray:`Uma tigela deixada para o gato de rua na porta; os errantes lembram de você.`,
+  _feed_paw:`Você acariciou a pata da líder de longe.`,
+  _feed_oath:`Juramento concluído, filiação ativa. Agora vá para casa alimentar o gato.`,
+  _feed_task:`Uma prática concluída; a líder assentiu (na verdade dorme).`,
+  _feed_allTasks:`Presença completa hoje! A líder registra pessoalmente.`,
+  _feed_meow:`Miau enviado; a líder entendeu e mexeu o rabo.`,
+  _feed_sim:`Próxima vida de gato gerada, organizada pela própria líder.`,
+  _feed_dharma:`Nome dharma concedido; agora você é conhecido no mundo dos gatos.`,
+  _feed_eat:`Análise de refeições concluída; mérito liquidado no Salão do Mérito.`,
+  _fullMsg:`<b>Mérito completo!</b> A líder abriu um olho e olhou para você — na próxima vida, você é um gato. Escolha um lar com quintal.`,
+  _fullToast:`🐾 Mérito completo — gato na próxima vida!`,
+  _pawToast:`Mérito +1 (agora {n})`,
+  _feedMsgInitial:`A líder dorme, mas o mérito é registrado mesmo assim.`,
+  _fortunes:[
+    [`Grande fortuna`,`Durma até acordar naturalmente; alguém chamará para comer.`,`Hoje: fique deitado. Evite: discutir com o mundo.`],
+    [`Boa fortuna`,`A salsicha de frango virá, e a lista de desejos subirá.`,`As coisas boas estão na tigela e no caminho. Devagar.`],
+    [`Boa fortuna`,`Todo gato que você alimentou lembra de você.`,`A bondade tem eco; o eco de um gato só é lento.`],
+    [`Razoavelmente boa`,`Pegue sol; metade dos problemas evapora.`,`A outra metade some depois de uma soneca. Aprenda com a líder.`],
+    [`Regular`,`Se o mundo enganar você, xingue uma vez e depois coma.`,`Depois de xingar, alimente o gato. O mérito não deve quebrar.`],
+    [`Regular`,`Quanto mais pobre, mais firme: tire bilhetes grátis todos os dias.`,`A sorte é zero se você nunca agir.`],
+    [`Grande fortuna`,`Sua almofada da próxima vida está reservada, perto da janela.`,`Só cuide bem do gato nesta vida; deixe o resto para o renascimento.`],
+    [`Razoavelmente boa`,`O gato dorme, então o lar está em paz.`,`A paz é a bênção. Não mexa em nada.`],
+    [`Boa fortuna`,`Faça o que quiser; o quintal sustenta o céu.`,`Liberdade não é slogan, é a vida diária.`],
+    [`Regular`,`Hoje evite gaiolas; abra uma lata.`,`Seja gentil com o gato e com você mesmo.`]
+  ],
+  _fortunePlain:`Leitura: `,
+  _defaultName:`Primeiro Fiel`,
+  _joinedToast:`🐾 Bem-vindo, {name}! Até a próxima vida, gato.`,
+  _certDate:`Entrada: {date}`, _certDatePending:`Entrada: aguardando juramento`,
+  _oathCopy:`Eu, {name}, entro hoje para a Igreja do Gato Verdadeiro. Juro cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, uma tigela para os gatos de rua. Quando o mérito estiver completo, renascerei como gato — dormir o dia todo, comer salsicha de frango, correr pelo quintal. Miau.`,
+  _copiedNote:`Copiado — recrute fiéis 🐾`, _copyToast:`Juramento copiado`,
+  _statusFmt:`🕐 {time} · Estado da líder: {status}`,
+  _status_deep:`dormindo profundamente, não perturbe`,
+  _status_dawn:`espreguiçando-se e patrulhando o quintal`,
+  _status_morning:`pegando sol, esperando o café da manhã`,
+  _status_noon:`hora do almoço — aparece pontualmente`,
+  _status_afternoon:`soneca na sombra`,
+  _status_evening:`hora do jantar, olhos brilhando`,
+  _status_night:`patrulha noturna; errantes, atenção`,
+  _taskProgress:`Prática de hoje {n}/5`,
+  _allTasksToast:`🐾 Presença completa — bônus de 10 de mérito!`,
+  _badgeToast:`🏅 Distintivo desbloqueado: {name}`,
+  _meowUnit:`miau`,
+  _meowEmpty:`Escreva primeiro algo para dizer ao seu gato`,
+  _meowCopied:`Miau copiado — vá conversar com seu gato`,
+  _dharma:[`Miau-Vazio`,`Pata-Clara`,`Sono-Redondo`,`Comida-Vem`,`Pelagem-Macia`,`Nascido-do-Quintal`,`Alegria-Salsicha`,`Sem-Gaiola`,`Banho-de-Sol`,`Eremita-Rabo`],
+  _dharmaToast:`Nome dharma “{name}”, concedido pela líder`,
+  _simCoats:[`branco-prateada com mancha característica ao lado da boca (edição líder)`,`laranja, dourada à luz do sol`,`tigrada, a heroína invisível do quintal`,`preta pura; à noite só dois olhos`,`frajola, vestindo um terninho`,`tricolor, a mais mimada da família`],
+  _simHomes:[`um lar com quintal grande; ninho no inverno, sombra no verão`,`uma varanda voltada para o norte onde a almofada sempre pega sol`,`uma família de loja de móveis; arranhe o sofá e será perdoado`,`o lar de uma avó com salsicha de frango sem fim`,`o lar de um servo jovem com liberdade de latas`],
+  _simTitles:[`Gato doméstico comum`,`O gato mais mimado da família`,`Pequeno tirano do quintal`,`Discípula pessoal da líder`],
+  _simIntro:`Na próxima vida, você é —`,
+  _simCoatLabel:`Pelagem`, _simHomeLabel:`Lar do renascimento`, _simDayLabel:`Rotina da vida de gato`,
+  _simSpot_cushion:`Dormir em uma almofada ensolarada até acordar naturalmente`,
+  _simSpot_yard:`Patrulhar o quintal e declarar soberania`,
+  _simSpot_bed:`Ocupar o centro da cama do humano; os humanos dormem na beirada`,
+  _simFood_sausage:`Aparecer na hora das refeições; salsicha de frango sem limite`,
+  _simFood_can:`Ouvir uma lata abrir e se teletransportar na hora`,
+  _simFood_fish:`Peixinho fresco servido; bigodes brilhando`,
+  _simLife_roam:`Faça o que quiser; o quintal é o mundo`,
+  _simLife_indoor:`Monarca de interior; o sofá é o trono, os humanos são súditos`,
+  _simLife_shop:`Supervisor de loja, dormindo no balcão para dar sorte`,
+  _simNight:`Percorrer a noite, voltar ao amanhecer para dormir. Sem aposentadoria, sem ser enganado pelo mundo.`,
+  _certCanvasTitle:`Filiação à Igreja do Gato Verdadeiro`,
+  _certCanvas1:`Isto certifica que {name} entra voluntariamente para a Igreja do Gato Verdadeiro e jura cuidar de um gato a vida inteira: nunca faltar à refeição, sem gaiolas, sem carinho forçado e com uma tigela para os gatos de rua.`,
+  _certCanvas2:`Quando o mérito estiver completo, o renascimento será como gato: dormir o dia todo, comer salsicha de frango, correr pelo quintal, não pagar aposentadoria e nunca ser enganado pelo mundo.`,
+  _certCanvas3:`Se sair no meio do caminho: sem inferno — só humano de novo na próxima vida. A escolha é de cada um.`,
+  _eatSteps:[`Identificando tigela e gato…`,`Analisando ritmo de mastigação e apetite…`,`Avaliando o prato limpo…`,`A líder confere; liquidando mérito…`],
+  _eatScoreLabel:`Pontuação da refeição`,
+  _eatVerdicts:[`Oferenda rejeitada; o gato vai embora`,`Algumas mordidas a contragosto; troque o cardápio`,`Comendo bem; o servo passa`,`Comendo com vontade; a líder assente`,`Atuação de prato limpo; o mérito dispara`,`Êxtase nível salsicha; o estilo próprio da líder`],
+  _eatAdvice:[`Dica: traga salsicha de frango, ou brinque dez minutos antes das refeições.`,`Dica: coloque a tigela em um canto tranquilo e não fique olhando.`,`Dica: mantenha esse ritmo; adicione salsicha às vezes.`,`Dica: depois da refeição, deixe-a lavar o rosto e dormir.`,`Dica: fotografe isso — é material missionário.`,`Dica: esse estilo de comer merece um altar; o mérito em dobro está perto.`],
+  _eatRowAppetite:`Apetite`, _eatRowManners:`Modos à mesa`, _eatRowClean:`Prato terminado`, _eatRowLeader:`Satisfação da líder`,
+  _eatDeltaPlus:`Mérito +{n}, adicionado ao Salão do Mérito (agora {total})`,
+  _eatDeltaMinus:`Mérito {n}, descontado no Salão do Mérito (agora {total})`,
+  _eatPhotoBonus:`Prova fotográfica: pontos bônus.`,
+  _eatNoPhoto:`Sem foto, a pontuação é conservadora. Fotografe a próxima refeição.`,
+  _eatToast:`🍚 Análise de refeições: {score} pontos, mérito {delta}`,
+  _eatHistoryEmpty:`Ainda sem registros; faça uma análise e ela aparece aqui.`,
+  _eatStateNames:{feast:`Comendo com vontade`,slow:`Mastigando devagar`,picky:`Exigente e hesitante`,clean:`Prato limpo`,sausage:`Êxtase de salsicha`,wash:`Lavando o rosto depois`},
+  _langToast:`🐾 Alterado para português`
 };
 
 /* ================= 繁體中文 ================= */
@@ -1615,15 +2407,15 @@ var TW = {
   promiseH:`本教的三個承諾`, promiseSub:`不畫餅，餅是貓糧味的`,
   promise1:`<p class="big">下輩子，睡整天</p><p>別人的天堂要唱詩、要勞動。真貓教的天堂就是一張曬得到太陽的墊子，睡醒了伸個懶腰，繼續睡。最大的夢想，整天睡覺，一步到位。</p>`,
   promise2:`<p class="big">餓了，飯自來</p><p>這輩子你餵貓，下輩子輪到鏟屎官餵你。雞肉腸管夠，貓糧一天一頓還有加餐。功德不是虛的，是記在飯碗裡的。</p>`,
-  promise3:`<p class="big">自由，不設防</p><p>不關籠子，不拴繩子，院子有多大，世界就有多大。想咋玩咋玩——這是教主親自示範的生活方式，信徒下輩子同款。</p>`,
+  promise3:`<p class="big">自由，不設防</p><p>不關籠子，不拴繩子，院子有多大，世界就有多大。想怎麼玩就怎麼玩——這是教主親自示範的生活方式，信徒下輩子同款。</p>`,
   leaderH:`教主 kitty`,
   leaderBody:`<p>白銀色毛髮，一雙大大的黃綠眼睛，嘴邊一塊與眾不同的花紋。她不住神廟，住在院子裡；不接受朝拜，只在飯點出現——這正是真神的樣子：你找她的時候她在睡覺，她找你的時候你必須在。</p><p>她從不布道。她用一整天的睡眠告訴你：當貓有多爽。</p>`,
   leaderQuote:`「喵。」<br><span style="font-size:.55em;opacity:.75">—— 教主全部的教誨，信徒自行領悟</span>`,
-  leaderList:`<li><b>聖好</b><span>雞肉腸。尤其喜歡，入教供品以此為準</span></li><li><b>聖厭</b><span>貓條和雞蛋。供錯了不降罪，只是扭頭走開</span></li><li><b>聖行</b><span>睡一整天，飯點準時現身，吃得多還不胖</span></li><li><b>聖地</b><span>院子與家具店，冬天有窩，夏天有陰涼</span></li><li><b>聖跡</b><span>曾吃掉兩條金魚。教義解釋：那是超度</span></li>`,
+  leaderList:`<li><b>聖好</b><span>雞肉腸。尤其喜歡，入教供品以此為準</span></li><li><b>聖厭</b><span>貓條和雞蛋。供錯了不降罪，只是轉頭走開</span></li><li><b>聖行</b><span>睡一整天，飯點準時現身，吃得多還不胖</span></li><li><b>聖地</b><span>院子與家具店，冬天有窩，夏天有陰涼</span></li><li><b>聖跡</b><span>曾吃掉兩條金魚。教義解釋：那是超度</span></li>`,
   rulesH:`真貓教五戒`, rulesSub:`戒律不多，因為貓不喜歡規矩`,
   rule1:`<h3>不關籠子</h3><p>貓是自由的。給她院子、陽台或一整間屋，唯獨不給她一座牢。信徒這輩子給的自由，下輩子都會還回來。</p>`,
   rule2:`<h3>飯點必到</h3><p>貓可以遲到，鏟屎官不可以。糧碗常滿，水常清，雞肉腸常備——這是每日的功課，比念經實在。</p>`,
-  rule3:`<h3>不強迫親近</h3><p>她想貼貼的時候自然會來，她不想的時候，摸一下都是僭越。尊重主子的意願，是本教唯一的禮儀。</p>`,
+  rule3:`<h3>不強迫親近</h3><p>她想撒嬌的時候自然會來，她不想的時候，摸一下都是僭越。尊重主子的意願，是本教唯一的禮儀。</p>`,
   rule4:`<h3>養就養一輩子</h3><p>不棄養，不轉手，不因為搬家、結婚、掉毛就動搖。教義說得很清楚：一輩子，少一天都不算數。</p>`,
   rule5:`<h3>對流浪貓留一碗飯</h3><p>自家主子是教主，路邊的貓是散修。門口多放一碗糧，功德簿上多記一筆，下輩子的毛色都亮一點。</p>`,
   hallH:`功德堂`, hallSub:`先練練手，正式功德從餵自家貓算起`,
@@ -1633,25 +2425,25 @@ var TW = {
   feedSausage:`🍗 雞肉腸`, feedFood:`🥣 添貓糧`, feedPet:`✋ 摸摸頭`, feedStray:`🌙 夜餵流浪貓`,
   badgesLabel:`成就徽章`,
   badgeFirst:`🐾 初聞貓名`, badgeSausage:`🍗 雞肉腸供奉者`, badgeStray:`🌙 夜餵散修`,
-  badgeFortune:`🎋 搖籤問貓`, badgeEat:`📸 乾飯分析師`, badgeClean:`✨ 光盤使者`,
+  badgeFortune:`🎋 搖籤問貓`, badgeEat:`📸 吃飯分析師`, badgeClean:`✨ 完食使者`,
   badgeOath:`📜 宣誓入教`, badgeFull:`😴 功德圓滿`,
   fortuneH:`貓籤 · 今日運勢`, fortuneHint:`心誠則靈。不誠也靈，貓不在乎。`,
   fortuneInitial:`<div class="grade">籤筒在此</div><p>默念你的煩惱，然後搖一籤。</p><p class="plain">解籤原則：能睡則睡，能吃則吃。</p>`,
   drawBtn:`🐾 搖一籤`,
-  eatH:`貓咪吃飯功德分析`, eatSub:`拍下主子乾飯的樣子，功德當場結算`,
-  eatPanelH:`上傳乾飯現場`,
+  eatH:`貓咪吃飯功德分析`, eatSub:`拍下主子吃飯的樣子，功德當場結算`,
+  eatPanelH:`上傳吃飯現場`,
   eatHint:`趣味原型：結合你選擇的狀態與照片資訊估算，不做真實圖像識別。照片只在本頁預覽，不會上傳。`,
   uploadLabel:`點這裡選擇貓咪吃飯照片`,
   uploadHint:`沒有照片也能分析，有圖有真相，額外加分`,
   eatRemove:`換一張`,
   eatStateLabel:`主子現在是什麼狀態？`,
-  stateFeast:`🍚 大口乾飯`, stateSlow:`🍽️ 細嚼慢嚥`, statePicky:`🤔 挑食猶豫`,
-  stateClean:`✨ 光盤行動`, stateSausage:`🍗 雞肉腸狂喜`, stateWash:`🐱 飯後洗臉`,
-  appetiteLabel:`食慾強度`, cleanLabel:`光盤程度`,
+  stateFeast:`🍚 大口吃飯`, stateSlow:`🍽️ 細嚼慢嚥`, statePicky:`🤔 挑食猶豫`,
+  stateClean:`✨ 完食行動`, stateSausage:`🍗 雞肉腸狂喜`, stateWash:`🐱 飯後洗臉`,
+  appetiteLabel:`食慾強度`, cleanLabel:`完食程度`,
   eatAnalyzeBtn:`🔍 開始分析，結算功德`,
-  eatResultH:`分析結果`, eatResultHint:`乾飯指數越高，功德到帳越多；挑食會扣一點，換個供品再來。`,
+  eatResultH:`分析結果`, eatResultHint:`吃飯指數越高，功德到帳越多；挑食會扣一點，換個供品再來。`,
   eatInitial:`還沒有分析。選好狀態，點一下分析，教主親自過目。`,
-  eatHistoryLabel:`最近的乾飯記錄`,
+  eatHistoryLabel:`最近的吃飯記錄`,
   practiceH:`每日修行`, practiceSub:`做完一項點一項，功德當場到帳`,
   tasksH:`今日功課`, tasksHint:`五項全勤，額外獎勵 10 功德。貓的規矩：每天都要餵。`,
   task1:`🥣 添糧換水，糧碗常滿`, task2:`🧹 清理貓砂 / 打掃聖地`, task3:`🪶 陪主子玩十分鐘`,
@@ -1665,7 +2457,7 @@ var TW = {
   dharmaBtn:`🎲 沒想好？搖一個法號`,
   oathBtn:`宣誓入教，領取教籍`,
   oathHint:`儀式流程：填名 → 宣誓 → 回家餵貓。第三步最重要，前兩步是走個過場。`,
-  certTitle:`真貓教教籍`,
+  certTitle:`真貓教教籍`, certSub:`貓之證書`,
   certP1a:`茲證明`, certP1b:`自願加入真貓教，誓願養貓一輩子：飯點必到，不關籠子，不強迫親近，對流浪貓留一碗飯。`,
   certP2:`待功德圓滿，下輩子投胎為貓：睡整天，吃雞肉腸，院子隨便跑，不交養老金，不被世界欺騙。`,
   certP3:`若中途退出，不下地獄，不遭天譴——只是下輩子還當人，自己看著辦。`,
@@ -1691,7 +2483,7 @@ var TW = {
   faq1:`<summary>我現在沒貓，能入教嗎？</summary><p>能。先領養一隻，或者先從餵流浪貓開始攢功德。教義只說「養貓一輩子」，沒說從哪天開始算——從今天開始，正好。</p>`,
   faq2:`<summary>我是狗派，會被排斥嗎？</summary><p>不會。狗派信徒下輩子大概率當狗，忠誠熱情，也不錯。只是本教不保證雞肉腸的供應，狗那邊自己談。</p>`,
   faq3:`<summary>貓不親我，是不是我功德不夠？</summary><p>不是。貓不親人是天性，不是懲罰。她願意在你家院子裡睡覺、飯點準時出現，就已經是最高級別的認可了。繼續餵，功德照記。</p>`,
-  faq4:`<summary>吃飯分析為什麼扣我功德？</summary><p>主子挑食，說明供品不合口味，教主當然要扣一點。換上雞肉腸，等她大口乾飯或光盤，再分析一遍，功德連本帶利回來。</p>`,
+  faq4:`<summary>吃飯分析為什麼扣我功德？</summary><p>主子挑食，說明供品不合口味，教主當然要扣一點。換上雞肉腸，等她大口吃飯或完食，再分析一遍，功德連本帶利回來。</p>`,
   faq5:`<summary>中途退出，真的不下地獄？</summary><p>真的。最壞的結果就是下輩子還當人：還要上班、交養老金、被世界欺騙。想清楚了再退——這已經是全宇宙最溫柔的懲罰了。</p>`,
   faq6:`<summary>下輩子當貓，能選毛色嗎？</summary><p>功德越滿，毛色越亮。認真養貓一輩子的人，下輩子大概率是那種被全家寵著、嘴邊還有塊標誌性花紋的貓。具體款式由教主親自安排。</p>`,
   faq7:`<summary>這教是認真的嗎？</summary><p>教義是開玩笑的，養貓一輩子是認真的。只要你把這件事當真，下輩子的事，交給貓。</p>`,
@@ -1701,6 +2493,7 @@ var TW = {
   _title:`真貓教 · 養貓一輩子，下輩子當貓`,
   _desc:`真貓教：只要養貓養一輩子，下輩子就可以當一隻貓。教主 kitty，入教儀式是餵一根雞肉腸。`,
   _pawAria:`摸摸教主，功德加一`,
+  _langNavLabel:`選擇語言`, _meritBarLabel:`功德進度`,
   _rankLabel:`當前果位：`,
   _ranks:[`普通人類`,`見習信徒`,`鏟屎官`,`資深貓奴`,`半貓（開始怕水、愛曬太陽）`,`真貓（下輩子穩了）`],
   _meritGain:`功德 +{n}。`, _meritLoss:`功德 {n}。`,
@@ -1715,21 +2508,21 @@ var TW = {
   _feed_meow:`貓語已發出，教主聽懂了，尾巴動了一下。`,
   _feed_sim:`下輩子貓生已生成，教主親自安排的。`,
   _feed_dharma:`法號已賜下，從此你在貓界有名有姓。`,
-  _feed_eat:`乾飯分析完成，功德已結算到功德堂。`,
+  _feed_eat:`吃飯分析完成，功德已結算到功德堂。`,
   _fullMsg:`<b>功德圓滿！</b>教主睜開一隻眼睛看了你一眼——下輩子，你是一隻貓了。記得選個有院子的人家。`,
   _fullToast:`🐾 功德圓滿，下輩子當貓！`,
   _pawToast:`功德 +1（當前 {n}）`,
   _feedMsgInitial:`教主正在睡覺，但功德照記不誤。`,
   _fortunes:[
     [`上上籤`,`睡到自然醒，飯點有人喊。`,`今日宜：躺平。忌：跟世界較勁。`],
-    [`上籤`,`雞肉腸會有的，願望單也會漲的。`,`好事在飯碗裡，也在路上，慢慢來。`],
+    [`上籤`,`雞肉腸會有的，願望清單也會漲的。`,`好事在飯碗裡，也在路上，慢慢來。`],
     [`上籤`,`你餵過的貓，都記得你。`,`善意有回音，只是貓的回音比較慢。`],
     [`中上籤`,`曬曬太陽，煩惱蒸發一半。`,`另一半睡一覺就沒了，學學教主。`],
     [`中籤`,`世界欺騙你，你就罵一句，然後吃飯。`,`罵完記得餵貓，功德不能斷。`],
-    [`中籤`,`越沒錢越要穩住，免費的彩票天天抽。`,`運氣這東西，不行動概率是零。`],
+    [`中籤`,`越沒錢越要穩住，免費彩券天天抽。`,`運氣這東西，不行動機率是零。`],
     [`上上籤`,`下輩子的墊子已經給你留好了，靠窗。`,`這輩子把貓養好就行，剩下的交給輪迴。`],
     [`中上籤`,`貓在睡覺，說明家裡太平。`,`太平就是福，別折騰。`],
-    [`上籤`,`想咋玩咋玩，天塌下來有院子頂著。`,`自由不是口號，是日常。`],
+    [`上籤`,`想怎麼玩就怎麼玩，天塌下來有院子頂著。`,`自由不是口號，是日常。`],
     [`中籤`,`今日忌關籠子，宜開罐頭。`,`對貓好一點，對自己也好一點。`]
   ],
   _fortunePlain:`解籤：`,
@@ -1765,7 +2558,7 @@ var TW = {
   _simFood_sausage:`飯點準時出現，雞肉腸管夠`,
   _simFood_can:`聽見開罐頭的聲音，瞬間閃現`,
   _simFood_fish:`新鮮小魚上桌，吃得鬍鬚發亮`,
-  _simLife_roam:`想咋玩咋玩，院子有多大世界就有多大`,
+  _simLife_roam:`想怎麼玩就怎麼玩，院子有多大世界就有多大`,
   _simLife_indoor:`室內君王，沙發是王座，人類是臣民`,
   _simLife_shop:`店鋪監督，睡在櫃檯上招財`,
   _simNight:`夜裡隨便逛，天亮回家睡覺。不交養老金，不被世界欺騙。`,
@@ -1773,24 +2566,24 @@ var TW = {
   _certCanvas1:`茲證明 {name} 自願加入真貓教，誓願養貓一輩子：飯點必到，不關籠子，不強迫親近，對流浪貓留一碗飯。`,
   _certCanvas2:`待功德圓滿，下輩子投胎為貓：睡整天，吃雞肉腸，院子隨便跑，不交養老金，不被世界欺騙。`,
   _certCanvas3:`若中途退出，不下地獄——只是下輩子還當人，自己看著辦。`,
-  _eatSteps:[`正在識別飯碗與主子……`,`分析咀嚼節奏與食慾……`,`評估光盤程度……`,`請教主過目，結算功德……`],
-  _eatScoreLabel:`乾飯指數`,
-  _eatVerdicts:[`供品不合口味，主子扭頭就走`,`勉強動了幾口，需要換菜單`,`吃得不錯，鏟屎官合格`,`乾飯積極，教主點頭`,`光盤級表現，功德大漲`,`雞肉腸級狂喜，教主親傳吃法`],
+  _eatSteps:[`正在識別飯碗與主子……`,`分析咀嚼節奏與食慾……`,`評估完食程度……`,`請教主過目，結算功德……`],
+  _eatScoreLabel:`吃飯指數`,
+  _eatVerdicts:[`供品不合口味，主子轉頭就走`,`勉強動了幾口，需要換菜單`,`吃得不錯，鏟屎官合格`,`吃飯積極，教主點頭`,`完食級表現，功德大漲`,`雞肉腸級狂喜，教主親傳吃法`],
   _eatAdvice:[`建議：換上雞肉腸，或先陪玩十分鐘再開飯。`,`建議：把糧碗放到安靜角落，別在旁邊盯著看。`,`建議：保持這個節奏，偶爾加餐雞肉腸。`,`建議：飯後別打擾，讓她洗臉睡覺。`,`建議：拍下來，這就是傳教素材。`,`建議：此等吃相值得供起來，功德翻倍指日可待。`],
-  _eatRowAppetite:`食慾強度`, _eatRowManners:`用餐禮儀`, _eatRowClean:`光盤程度`, _eatRowLeader:`教主滿意度`,
+  _eatRowAppetite:`食慾強度`, _eatRowManners:`用餐禮儀`, _eatRowClean:`完食程度`, _eatRowLeader:`教主滿意度`,
   _eatDeltaPlus:`功德 +{n}，已計入功德堂（當前 {total}）`,
   _eatDeltaMinus:`功德 {n}，已從功德堂扣除（當前 {total}）`,
   _eatPhotoBonus:`有圖有真相，額外加分。`,
-  _eatNoPhoto:`無照片分析，分數略保守。下次拍下乾飯現場。`,
-  _eatToast:`🍚 乾飯分析完成：{score} 分，功德 {delta}`,
+  _eatNoPhoto:`無照片分析，分數略保守。下次拍下吃飯現場。`,
+  _eatToast:`🍚 吃飯分析完成：{score} 分，功德 {delta}`,
   _eatHistoryEmpty:`暫無記錄，分析一次就會出現在這裡。`,
-  _eatStateNames:{feast:`大口乾飯`,slow:`細嚼慢嚥`,picky:`挑食猶豫`,clean:`光盤行動`,sausage:`雞肉腸狂喜`,wash:`飯後洗臉`},
+  _eatStateNames:{feast:`大口吃飯`,slow:`細嚼慢嚥`,picky:`挑食猶豫`,clean:`完食行動`,sausage:`雞肉腸狂喜`,wash:`飯後洗臉`},
   _langToast:`🐾 已切換為繁體中文`
 };
 
 /* ================= app logic ================= */
-var LANGS = {"zh-CN":null,"zh-TW":TW,"en":EN,"ja":JA,"de":DE,"es":ES};
-var LOCALES = {"zh-CN":"zh-CN","zh-TW":"zh-TW","en":"en-US","ja":"ja-JP","de":"de-DE","es":"es-ES"};
+var LANGS = {"zh-CN":null,"zh-TW":TW,"en":EN,"ja":JA,"de":DE,"es":ES,"ko":KO,"fr":FR,"pt":PT,"ru":RU};
+var LOCALES = {"zh-CN":"zh-CN","zh-TW":"zh-TW","en":"en-US","ja":"ja-JP","de":"de-DE","es":"es-ES","ko":"ko-KR","fr":"fr-FR","pt":"pt-BR","ru":"ru-RU"};
 var cur = "zh-CN";
 var merit = 0, celebrated = false;
 var sausageCount = 0;
@@ -1934,6 +2727,12 @@ document.documentElement.lang = lang;
 document.title = t("_title");
 var meta = document.querySelector('meta[name="description"]');
 if (meta) meta.setAttribute("content", t("_desc"));
+var ogT = document.querySelector('meta[property="og:title"]');
+if (ogT) ogT.setAttribute("content", t("_title"));
+var ogD = document.querySelector('meta[property="og:description"]');
+if (ogD) ogD.setAttribute("content", t("_desc"));
+$("langNav").setAttribute("aria-label", t("_langNavLabel"));
+$("barWrap").setAttribute("aria-label", t("_meritBarLabel"));
 var d = LANGS[lang];
 Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
 var k = el.getAttribute("data-i18n");
@@ -1959,7 +2758,14 @@ if (fortuneIdx >= 0) renderFortune();
 if (simData) renderSim();
 if (meowSource) renderMeow();
 if (lastEat) renderEatResult();
-if (!silent) showToast(t("_langToast"));
+if (!silent){
+showToast(t("_langToast"));
+try{
+var qs = new URLSearchParams(window.location.search);
+qs.set("lang", lang);
+window.history.replaceState(null, "", "?" + qs.toString() + window.location.hash);
+}catch(e){}
+}
 }
 Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function(btn){
 btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang"));});
@@ -2132,7 +2938,7 @@ showToast(t("_allTasksToast"));
 /* ---- meow translator ---- */
 function renderMeow(){
 var unit = t("_meowUnit");
-var punct = "，。！？、；：,.!?;:…—·「」『』（）()\"'“”‘’";
+var punct = "，。！？、；：,.!?;:…—·「」『』（）()\"'“”‘’«»¿¡";
 var tokens = [];
 Array.prototype.forEach.call(meowSource, function(ch){
 if (/\s/.test(ch)) tokens.push(" ");
@@ -2225,6 +3031,14 @@ return lines;
 $("downloadBtn").addEventListener("click", function(){
 var name = joinedName || $("believerName").value.trim() || t("_defaultName");
 var date = (joinedDate || new Date()).toLocaleDateString(LOCALES[cur], {year: "numeric", month: "long", day: "numeric"});
+var serifStack = cur === "ja"? "'Noto Serif JP', serif"
+: cur === "ko"? "'Noto Serif KR', serif"
+: cur === "zh-TW"? "'Noto Serif TC', 'Noto Serif SC', serif"
+: (cur === "zh-CN"? "'Noto Serif SC', serif": "'Noto Serif', Georgia, serif");
+var sansStack = cur === "ja"? "'Noto Sans JP', sans-serif"
+: cur === "ko"? "'Noto Sans KR', sans-serif"
+: cur === "zh-TW"? "'Noto Sans TC', sans-serif"
+: (cur === "zh-CN"? "'Noto Sans SC', sans-serif": "'Noto Sans', sans-serif");
 var canvas = document.createElement("canvas");
 canvas.width = 1200; canvas.height = 800;
 var ctx = canvas.getContext("2d");
@@ -2235,18 +3049,18 @@ ctx.fillStyle = "rgba(183,55,42,0.08)";
 ctx.font = "340px 'Ma Shan Zheng', serif";
 ctx.textAlign = "right"; ctx.fillText("猫", 1160, 760);
 ctx.textAlign = "center"; ctx.fillStyle = "#0d3d38";
-ctx.font = "900 58px 'Noto Serif SC', Georgia, serif";
+ctx.font = "900 58px " + serifStack;
 wrapText(ctx, t("_certCanvasTitle"), 1000).forEach(function(line, i){ ctx.fillText(line, 600, 150 + i * 68);});
-ctx.fillStyle = "#55665c"; ctx.font = "26px 'Noto Sans SC', sans-serif";
-ctx.fillText("CERTIFICATE OF CAT", 600, 215);
+ctx.fillStyle = "#55665c"; ctx.font = "26px " + sansStack;
+ctx.fillText(t("certSub"), 600, 215);
 ctx.textAlign = "left"; ctx.fillStyle = "#1c2a23";
-ctx.font = "32px 'Noto Serif SC', Georgia, serif";
+ctx.font = "32px " + serifStack;
 var y = 300;
 [fmt(t("_certCanvas1"), {name: name}), t("_certCanvas2"), t("_certCanvas3")].forEach(function(para){
 wrapText(ctx, para, 980).forEach(function(line){ ctx.fillText(line, 110, y); y += 48;});
 y += 22;
 });
-ctx.fillStyle = "#55665c"; ctx.font = "27px 'Noto Sans SC', sans-serif";
+ctx.fillStyle = "#55665c"; ctx.font = "27px " + sansStack;
 ctx.fillText(fmt(t("_certDate"), {date: date}), 110, 700);
 ctx.save();
 ctx.translate(1010, 665); ctx.rotate(-0.09);
@@ -2276,7 +3090,7 @@ $("simResult").innerHTML =
 '<p class="sim-title">🐾 ' + title + '</p>' +
 '<dl><div><dt>' + t("_simCoatLabel") + '</dt><dd>' + t("_simCoats")[simData.coat] + '</dd></div>' +
 '<div><dt>' + t("_simHomeLabel") + '</dt><dd>' + t("_simHomes")[simData.home] + '</dd></div></dl>' +
-'<p style="font-weight:900;font-family:\'Noto Serif SC\',serif;margin:.4rem 0 0">' + t("_simDayLabel") + '</p>' +
+'<p style="font-weight:900;font-family:var(--serif);margin:.4rem 0 0">' + t("_simDayLabel") + '</p>' +
 '<ul><li>🌅 ' + t("_simSpot_" + simData.spot) + '</li>' +
 '<li>🍗 ' + t("_simFood_" + simData.food) + '</li>' +
 '<li>🌿 ' + t("_simLife_" + simData.life) + '</li>' +
@@ -2293,7 +3107,24 @@ renderSim();
 if (!simDone){ simDone = true; addMerit(5, "_feed_sim", this);}
 });
 
-applyLang("zh-CN", true);
+function detectLang(){
+try{
+var q = new URLSearchParams(window.location.search).get("lang");
+if (q && Object.prototype.hasOwnProperty.call(LANGS, q)) return q;
+}catch(e){}
+var prefs = (navigator.languages && navigator.languages.length)? navigator.languages: [navigator.language || ""];
+for (var i = 0; i < prefs.length; i++){
+var p = String(prefs[i] || "").toLowerCase();
+if (p.indexOf("zh") === 0){
+if (p.indexOf("tw") >= 0 || p.indexOf("hk") >= 0 || p.indexOf("mo") >= 0 || p.indexOf("hant") >= 0) return "zh-TW";
+return "zh-CN";
+}
+var base = p.split("-")[0];
+if (Object.prototype.hasOwnProperty.call(LANGS, base)) return base;
+}
+return "en";
+}
+applyLang(detectLang(), true);
 })();
 </script>
 </body>
